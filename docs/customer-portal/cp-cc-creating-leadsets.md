@@ -115,38 +115,6 @@ This section has information on the Leadsets. You can also `Add Leadset` . <br><
 
 3. Follow the same process as described in the **Upload via File/Upload via URL** section, starting from **Step 2** through to the final step.
 
-#### Single Lead
+### New Bulk Upload
 
-The `Single lead` option allows users to manually add an individual lead by entering their contact information, personal details, location, and other relevant attributes. <br><img src="/customer-portal/img/newleadset11.png" width= "600" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
-
-The following table describes the available fields:
-
-| Field            | Description                                                                                    |
-| ---------------- | ---------------------------------------------------------------------------------------------- |
-| **Phone**            | Enter the lead's primary phone number. This is a mandatory field.                              |
-| **Status**           | Select the current status of the lead from the available options.                              |
-| **First Name**       | Enter the lead's first name.                                                                   |
-| **Last Name**        | Enter the lead's last name or surname.                                                         |
-| **Middle Initial**   | Enter the middle initial of the lead.                                                          |
-| **Title**            | Enter the lead's professional or personal title, such as Mr., Mrs., Dr., or a job designation. |
-| **Gender**           | Specify the lead's gender.                                                                     |
-| **Date of Birth**    | Enter the lead's date of birth in `YYYY-MM-DD` format.                                         |
-| **Email**            | Enter the lead's email address.                                                                |
-| **Alt Phone**        | Enter an alternative contact number for the lead.                                              |
-| **Phone Code**       | Enter the international dialing code associated with the phone number.                         |
-| **Address 1**        | Enter the primary street address of the lead.                                                  |
-| **Address 2**        | Enter additional address details, such as an apartment, suite, or building number.             |
-| **Address 3**        | Enter any further address information, if applicable.                                          |
-| **City**             | Enter the city where the lead is located.                                                      |
-| **State**            | Enter the state or region associated with the lead's address.                                  |
-| **Province**         | Enter the province or administrative region where the lead resides.                            |
-| **Postal Code**      | Enter the postal or ZIP code of the lead's location.                                           |
-| **Country Code**     | Enter the country code associated with the lead's location.                                    |
-| **Vendor Lead Code** | Enter the lead identification code provided by the lead vendor, if applicable.                 |
-| **Source ID**        | Enter the identifier used to track the source from which the lead originated.                  |
-| **Security Phrase**  | Enter the security phrase associated with the lead, if applicable.                             |
-| **Business**         | Enter the name of the company or business associated with the lead.                            |
-| **Rank**             | Specify the lead's priority or ranking using the available numeric control.                    |
-| **GMT Offset Now**   | Specify the GMT offset associated with the lead's current time zone.                           |
-| **User**             | Enter or associate the user assigned to the lead.                                              |
-| **Comments**         | Add additional notes, remarks, or relevant information about the lead.                         |
+[Click here](/customer/did/#bulk-upload) to use the **New Bulk Upload** Feature.
