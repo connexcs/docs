@@ -48,27 +48,34 @@ In the [**Flags**](https://docs.connexcs.com/setup/advanced/prefix-set/#flags) f
 
 ### 3.1 Setting Capped Rate
 
-1. Go to **Management > Customer > Customer [Name] > Routing > Price Limits > Capped Rate**.
+1. Go to **Management > Customer > Customer [Name] > Routing > Price Management > Capped Rate**.
 2. You can specify an amount and prevent callers from making calls above the specified amount.
 
-### 3.2 Setting Block Connect Cost
+### 3.2 Setting Profit Assurance
 
-1. Go to **Management > Customer > Customer [Name] > Routing > Price Limits > Blocked Connect Cost**.
+1. Go to **Management > Customer > Customer [Name] > Routing > Price Management > Profit Assurance**.
+2. You can either **Enable** or **Disable** this option. If the provider buy rate for a route exceeds the customer sell rate, the call is blocked before it connects, helping prevent negative-margin calls.
+
+### 3.3 Setting Block Connect Cost
+
+1. Go to **Management > Customer > Customer [Name] > Routing > Price Management > Blocked Connect Cost**.
 2. You can either **Enable** or **Disable** this option. It helps you block calls with connection costs.
 
-### 3.3 Setting the FTC DNC Report ANI Block (USA)
+<img src= "/guides/img/spam3.png" width= "1000" style="border: 2px solid #4472C4; border-radius: 8px;">
 
-1. Go to **Management > Customer > Customer [Name] > Routing > Price Limits > FTC DNC Report ANI Block (USA)**.
-2. You can either **Enable** or **Disable** this option. It's a list of phone numbers provided by the FTC reported as spam.
+### 3.4 Setting the FTC DNC Report ANI Block (USA)
 
-### 3.4 Setting the DNO
+1. Go to Management > Customer > Customer [Name] > Routing > Security & Controls > FTC DNC Report ANI Block (USA).
+2. You can either Enable or Disable this option. It's a list of phone numbers provided by the FTC reported as spam.
 
-1. Go to **Management > Customer > Customer [Name] > Routing > Price Limits > DNO**.
-2. You can either **Enable** or **Disable** this option. These are the number ranges that don't exist.
+### 3.5 Setting the DNO
+
+1. Go to Management > Customer > Customer [Name] > Routing > Security & Controls > DNO.
+2. You can either Enable or Disable this option. These are the number ranges that don't exist.
 
 [Click here](https://docs.connexcs.com/dnc/#us-dno-requirements-in-connexcs) to checkout the DNO blocking ConnexCS DNO requirements.
 
-<img src= "/guides/img/spam3.png" width= "1000" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/guides/img/spamftc.png" width= "1000" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ## 4. Performance (ASR+) based Call Blocking
 
@@ -100,8 +107,10 @@ Here, we're blocking a particular route on a Carrier Rate Card.
 
 You can lock into a particular Carrier.
 
-1. Go to **Management > Customer > Customer [Name] > Routing > Locks > Lock**.
+1. Go to **Management > Customer > Customer [Name] > Routing > Advanced > Lock**.
 2. Click on the dropdown menu to select from available Carrier Rate Cards.
+
+<img src= "/guides/img/spamadvanced.png" width= "1000" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ### 6.2 Using a DNC List
 
@@ -243,7 +252,7 @@ For example, if a number range begins with ^449, which is an expensive range of 
        + **Regulatory Blocking**:  It helps in blocking calls that are reported by government regulatory authorities.
 
  | **Methods of Blocking**| **Blocking Type**| **What does it block?**| **Where you can block?** |
-|--------------------------------------------------------------|----------------------------------------------------------------|--------------------------------------|--------------------------|
+|-------------------------|------------------|------------------------|--------------------------|
 | **Dial Strings**| Security, Commercial, Regulatory, Strategic, Performance based | Destination | Route|
 | **Prefix Set in Routing**| Security, Commercial, Regulatory, Strategic, Performance based | Destination| Route, Shared|
 | **Prefix set Global Block**| Security, Commercial, Regulatory, Strategic, Performance based | Destination, CLI| Globally |
