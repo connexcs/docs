@@ -859,7 +859,7 @@ It's an effective and quicker way to check a customer's audio quality and call p
 
 ### Overview
 
-The **AI Agent** allows integration of AI agents into your call flow using two methods:
+The **AI Agent** feature supports two integration methods:
 
 * **File ID Method**: References a pre-configured agent created in the IDE.
 * **Embedded Instructions Method**: Directly embeds instructions for the AI agent within the XML.
@@ -912,8 +912,7 @@ graph TD
     </Response>
     ```
 
-!!! note "App Script Method removed"
-    The App Script Method, which let an AI agent call functions from a ScriptForge app (using `cxLLM` and the `appId` attribute on `<LLM-Agent>`), is not supported in the new ScriptForge and has been removed. Use the File ID or Embedded Instructions method instead.
+**App Script Method removed:** the new ScriptForge doesn't support the App Script Method, which let an `<LLM-Agent>` call functions from a ScriptForge app through `cxLLM` and the `appId` attribute. Use the File ID or Embedded Instructions method instead.
 
 ## Condition Field
 

@@ -7,7 +7,7 @@
 <strong>Difficulty</strong>: Intermediate<br>
 <strong>Time Required</strong>: Approximately 15–20 minutes<br>
 <strong>Prerequisites</strong>: Access to the ConnexCS Apps Platform IDE, familiarity with basic data-storage concepts (key-value pairs) and how your application will use lightweight state or lookup tables<br>
-<strong>Related Topics</strong>: <a href="https://docs.connexcs.com/apps/architecture/database/">Databases – Types & Usage</a>, <a href="https://docs.connexcs.com/apps/architecture/scriptforge/">ScriptForge</a>, <a href="https://docs.connexcs.com/apps/architecture/cxKV/">cxKV API Reference</a><br>
+<strong>Related Topics</strong>: <a href="https://docs.connexcs.com/apps/architecture/database/">Databases</a>, <a href="https://docs.connexcs.com/apps/architecture/scriptforge/">ScriptForge</a>, <a href="https://docs.connexcs.com/apps/architecture/cxKV/">cxKV API Reference</a><br>
 <strong>Next Steps</strong>: Identify key-value data → create Store in IDE → define keys/values → access in app logic → document naming and retention rules<br>
 
 </details>
@@ -33,17 +33,17 @@ The Key Value Store is globally synced. You can manage keys in the IDE, or read 
 
 <img src= "/apps/img/key1.png" width="500" style="border: 2px solid #4472C4; border-radius: 8px;">
 
-3. Enter the **Key**, **Value** and click on `Save`.
+3. Enter the **Key** and **Value**, then select `Save`.
 
 <img src= "/apps/img/key2.png" width="350" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 4. The created **Key Value** will be visible on the IDE panel under **Global :material-menu-right: Database :material-menu-right: Key Value Store** tab.
 
-5. Click on your created **Key Value**.
+5. Select your created **Key Value**.
 
 <img src= "/apps/img/key3.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
-6. Click on **load** to see the **value** you entered.
+6. Select **load** to see the **value** you entered.
 
 <img src= "/apps/img/key4.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
@@ -67,5 +67,4 @@ export async function main(data) {
 
 The `cxKV` module also provides atomic counters (`incr`), locks (`lock`), and functions to list keys and check storage usage and quota.
 
-!!! info "API reference"
-    For the full list of functions and parameters, see the [cxKV API reference](cxKV.md).
+For the full list of functions and parameters, see the [cxKV API reference](cxKV.md).

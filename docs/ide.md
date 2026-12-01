@@ -40,7 +40,7 @@ Configure domain-level settings, including application-level mappings. [Click he
 
 ### Key Value Store
 
-Store configuration parameters or dynamic values in a key-value format. [Click here](https://docs.connexcs.com/apps/architecture/key-value/) for more information.
+Store configuration parameters or dynamic values in a key-value format. For more information, see [Key Value Store](https://docs.connexcs.com/apps/architecture/key-value/).
 
 ### Page Builder
 

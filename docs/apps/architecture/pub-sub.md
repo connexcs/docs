@@ -5,7 +5,7 @@
 <strong>Category</strong>: Applications Platform / Messaging<br>
 <strong>Audience</strong>: Engineers, Developers, DevOps & Integration Teams<br>
 <strong>Difficulty</strong>: Beginner to Intermediate<br>
-<strong>Time Required</strong>: Approximately 15–20 minutes<br>
+<strong>Time Required</strong>: 15–20 minutes<br>
 <strong>Prerequisites</strong>: Access to the ConnexCS Apps IDE and familiarity with ScriptForge<br>
 <strong>Related Topics</strong>: <a href="https://docs.connexcs.com/apps/architecture/cxPubSub/">cxPubSub API Reference</a>, <a href="https://docs.connexcs.com/apps/architecture/cxWebSocket/">cxWebSocket API Reference</a>, <a href="https://docs.connexcs.com/apps/architecture/scriptforge/">ScriptForge</a><br>
 <strong>Next Steps</strong>: Choose channel names and event IDs for your application, then use <code>publish</code> and <code>subscribe</code> from <code>cxPubSub</code> in your ScriptForge scripts<br>
@@ -20,10 +20,9 @@ A **Pub/Sub** bus, short for **Publish/Subscribe** bus, is a messaging system th
 
 * **Subscribers**: Register to receive specific types of events. They're notified and receive the published messages whenever an event relevant to their interests occurs.
 
-Pub/Sub in ScriptForge is provided by the `cxPubSub` module. Publishers and subscribers communicate through a named **channel** and an **event ID**. A subscriber can listen for one event ID, or use `'*'` to receive every event on the channel.
+The `cxPubSub` module provides Pub/Sub in ScriptForge. Publishers and subscribers communicate through a named **channel** and an **event ID**. A subscriber can listen for one event ID, or use `'*'` to receive every event on the channel.
 
-!!! info "API reference"
-    For the full list of functions and parameters, see the [cxPubSub API reference](cxPubSub.md).
+For the full list of functions and parameters, see the [cxPubSub API reference](cxPubSub.md).
 
 ## Example: Server Side Chat Application
 
