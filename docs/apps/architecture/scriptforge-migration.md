@@ -115,6 +115,36 @@ export async function main() {
 
 ---
 
+## `cxOriginate` Outbound Calls
+
+`cxOriginate` is replaced by the `originate` function in `cxCallControl`.
+
+**Old Pattern:**
+
+```js
+const cxOriginate = require('cxOriginate');
+async function main() {
+    const call = await cxOriginate.originate(1234, 'myServerName', '441234567890', '1122334455', '160', {});
+}
+```
+
+**New Pattern:**
+
+```js
+import { C5 } from "cxCallControl";
+export async function main() {
+    const c5 = await C5(['am1fs1']);
+    const callEmitter = await c5.originate(1234, 'myServerName', '160', '1122334455', '441234567890', {});
+}
+```
+
+**Changes Required:**
+- Replace `cxOriginate` with `originate` from `cxCallControl`
+- Swap the 3rd and 5th arguments. The old order was `(companyId, serverAlias, destination, cli, extension, vars)`. The new order is `(companyId, class4ServerAlias, internalDestination, cli, destinationNumber, vars)`
+- Add `export` keyword to `main` function
+
+---
+
 ## AI Call Control (AI)
 
 **Old Pattern:**
