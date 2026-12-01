@@ -39,8 +39,8 @@ export async function main(data) {
 	await subscribe('chat', room, (message) => socket.send(message));
 
 	// Publish every message the client sends to the room
-	socket.on('message', async (event) => {
-		await publish('chat', room, { text: event.data });
+	socket.on('data', async (event) => {
+		await publish('chat', room, event.data);
 	});
 
 	// Keep the connection open until the client disconnects
