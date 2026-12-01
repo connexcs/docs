@@ -134,13 +134,14 @@ async function main() {
 import { C5 } from "cxCallControl";
 export async function main() {
     const c5 = await C5(['am1fs1']);
-    const callEmitter = await c5.originate(1234, 'myServerName', '160', '1122334455', '441234567890', {});
+    const callEmitter = await c5.originate(1234, 'myServerName', '441234567890', '1122334455', '160', {});
 }
 ```
 
 **Changes Required:**
 - Replace `cxOriginate` with `originate` from `cxCallControl`
-- Swap the 3rd and 5th arguments. The old order was `(companyId, serverAlias, destination, cli, extension, vars)`. The new order is `(companyId, class4ServerAlias, internalDestination, cli, destinationNumber, vars)`
+- Keep the arguments in the same order. Only the parameter names changed: `(companyId, class4ServerAlias, internalDestination, cli, destinationNumber, vars)`
+- Pass the PBX server names to `C5([...])`. With an empty list, `C5()` picks a random PBX server on the account
 - Add `export` keyword to `main` function
 
 ---
