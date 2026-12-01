@@ -140,7 +140,7 @@ export async function main() {
 
 **Changes Required:**
 - Replace `cxOriginate` with `originate` from `cxCallControl`
-- Keep the arguments in the same order. Only the parameter names changed: `(companyId, class4ServerAlias, internalDestination, cli, destinationNumber, vars)`
+- Keep the arguments in the same order. The parameter names changed, but their positions didn't: `(companyId, class4ServerAlias, internalDestination, cli, destinationNumber, vars)`
 - Pass the PBX server names to `C5([...])`. With an empty list, `C5()` picks a random PBX server on the account
 - Add `export` keyword to `main` function
 
