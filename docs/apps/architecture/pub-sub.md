@@ -2,13 +2,13 @@
 
 <details> <summary><strong>Document Metadata</strong></summary> <br>
 
-<strong>Category</strong>: Applications Platform / Project Management & Organization<br>
+<strong>Category</strong>: Applications Platform / Messaging<br>
 <strong>Audience</strong>: Engineers, Developers, DevOps & Integration Teams<br>
 <strong>Difficulty</strong>: Beginner to Intermediate<br>
-<strong>Time Required</strong>: Approximately 15–20 minutes (to create a new Project and understand workflow)<br>
-<strong>Prerequisites</strong>: Access to ConnexCS Apps IDE, account privileges to create Projects and Applications<br>
-<strong>Related Topics</strong>: <a href="https://docs.connexcs.com/apps/architecture/app/">Applications – App Structure & Creation</a>, <a href="https://docs.connexcs.com/apps/architecture/architecture/">Apps Architecture Overview</a>, <a href="https://docs.connexcs.com/apps/architecture/architecture/#version-locking-vs-continuous-integration">Versioning & Deployment Workflow</a><br>
-<strong>Next Steps</strong>: After creating a Project, add one or more applications under it; define versioning/branching strategy; for each app, configure environment variables, Pub/Sub channels, and associate components (pages, scripts, databases) — then publish and track under the Project umbrella<br>
+<strong>Time Required</strong>: Approximately 15–20 minutes<br>
+<strong>Prerequisites</strong>: Access to the ConnexCS Apps IDE and familiarity with ScriptForge<br>
+<strong>Related Topics</strong>: <a href="https://docs.connexcs.com/apps/architecture/cxPubSub/">cxPubSub API Reference</a>, <a href="https://docs.connexcs.com/apps/architecture/cxWebSocket/">cxWebSocket API Reference</a>, <a href="https://docs.connexcs.com/apps/architecture/scriptforge/">ScriptForge</a><br>
+<strong>Next Steps</strong>: Choose channel names and event IDs for your application, then use <code>publish</code> and <code>subscribe</code> from <code>cxPubSub</code> in your ScriptForge scripts<br>
 
 </details>
 
@@ -20,20 +20,38 @@ A **Pub/Sub** bus, short for **Publish/Subscribe** bus, is a messaging system th
 
 * **Subscribers**: Register to receive specific types of events. They're notified and receive the published messages whenever an event relevant to their interests occurs.
 
-We explain an example of Pub/Sub bus which is a **Server Side Chat Application**.
+Pub/Sub in ScriptForge is provided by the `cxPubSub` module. Publishers and subscribers communicate through a named **channel** and an **event ID**. A subscriber can listen for one event ID, or use `'*'` to receive every event on the channel.
+
+!!! info "API reference"
+    For the full list of functions and parameters, see the [cxPubSub API reference](cxPubSub.md).
+
+## Example: Server Side Chat Application
+
+This example combines `cxPubSub` with [`cxWebSocket`](cxWebSocket.md) to relay chat messages between every client connected to the same chat room.
 
 ```js linenums="1"
-    function main(_, ws) { // defines main function
-	const ws = this.scriptForge('myScriptForge')//ScriptForge integration
-	const {publish, subscribe} = require('cxPubSub');//Pub/Sub Messaging:
-	subscribe('chat', data => ws.send(data))//Subscribing to 'chat' topic
-	wc.on('data', data => publish('chat', data))//Publishing to 'chat' topic
-	}
+import { subscribe, publish } from 'cxPubSub';
+import * as socket from 'cxWebSocket';
+
+export async function main(data) {
+	const room = data.room || 'lobby';
+
+	// Forward every message published to this room to the connected client
+	await subscribe('chat', room, (message) => socket.send(message));
+
+	// Publish every message the client sends to the room
+	socket.on('message', async (event) => {
+		await publish('chat', room, { text: event.data });
+	});
+
+	// Keep the connection open until the client disconnects
+	return await socket.waitForClose();
+}
 ```
 
 Thus, this code:
 
-1. Establishes a WebSocket connection through ScriptForge.
-2. Integrates with a Pub/Sub messaging system.
-3. Subscribes to the 'chat' topic to receive messages and forward them over the WebSocket.
-4. Listens for incoming data on the WebSocket and publishes it to the 'chat' topic, making it accessible to other parts of the application that might be interested in chat messages.
+1. Imports the `cxPubSub` and `cxWebSocket` modules.
+2. Subscribes to the `chat` channel for the chosen room, and forwards each message to the client over the WebSocket.
+3. Listens for incoming messages on the WebSocket and publishes them to the `chat` channel, so every other subscriber in the same room receives them.
+4. Keeps the WebSocket open until the client disconnects.

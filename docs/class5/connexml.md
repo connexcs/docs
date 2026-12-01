@@ -926,14 +926,13 @@ graph TD
     **App Script Example (within the IDE):**
 
     ```js linenums="1"
-        const llm = require('cxLLM');
         // Retrieves the current day of the week
-        function dayOfWeek() {
+        export function dayOfWeek() {
             return 'Monday';
         }
 
         // Transfers the call to a specified person
-        function transfer({name}) {
+        export function transfer({name}) {
             console.log(`We are going to transfer the call to ${name}`);
             return {action: 'transfer', data: {number: '160'}};
         }

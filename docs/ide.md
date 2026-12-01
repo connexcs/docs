@@ -40,7 +40,7 @@ Configure domain-level settings, including application-level mappings. [Click he
 
 ### Key Value Store
 
-Store configuration parameters or dynamic values in a key-value format. [Click here](https://docs.connexcs.com/apps/architecture/key-value/) for more information. for more information. for more information.
+Store configuration parameters or dynamic values in a key-value format. [Click here](https://docs.connexcs.com/apps/architecture/key-value/) for more information.
 
 ### Page Builder
 
@@ -232,13 +232,13 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
 11. **ScriptForge Settings: DID ENV Setup: DID Query**
 
       ```js
-      const cxRest = require('cxRest')
+      import cxRest from 'cxRest'
       const api = cxRest.auth(process.env.cx_api_user)
 
       const didMaskSize = process.env.did_mask_size
       const currency = process.env.currency
 
-      async function main(data) {
+      export async function main(data) {
 	      const res = await query(data)
 	      console.log('current time', new Date().toLocaleString())
 	      return JSON.stringify(res)
@@ -344,20 +344,6 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
 	      return result
       }
 
-
-      async function main () {
-	      const abc = (await api.get(`did?id=3557782`))
-	      return abc
-	      // const order = {
-	      // _company: {
-	      // company_id: 49051
-	      // }
-	      // }
-	      // const customer = await getCustomer(order)
-	      // return customer
-	      // const accountBalance = Number(customer.credit)
-	      // return accountBalance
-      }
       ```
 
 12. Define the `Data source settings` under `Form Attributes`.
