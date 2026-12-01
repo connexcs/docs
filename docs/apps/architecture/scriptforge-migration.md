@@ -117,7 +117,7 @@ export async function main() {
 
 ## `cxOriginate` Outbound Calls
 
-`cxOriginate` is replaced by the `originate` function in `cxCallControl`.
+Use the `originate` function in `cxCallControl` instead of `cxOriginate`.
 
 **Old Pattern:**
 
