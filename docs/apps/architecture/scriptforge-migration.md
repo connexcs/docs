@@ -122,7 +122,7 @@ export async function main() {
 ```js
 const {AI} = require('cxCallControl');
 async function main() {
-    const ai = await AI(['am1fs1']);
+    const ai = await AI();
     const callEmitter = await ai.originate(...);
 }
 ```
@@ -132,7 +132,7 @@ async function main() {
 ```js
 import { AI } from "cxCallControl";
 export async function main() {
-    const ai = await AI(['am1fs1']);
+    const ai = await AI();
     const callEmitter = await ai.originate(...);
 }
 ```
@@ -176,7 +176,9 @@ export async function processJob(data) {
 
 ---
 
-## cxUserspace Data Storage
+## cxUserspace Data Storage (removed)
+
+`cxUserspace` is **not available** in the new ScriptForge runtime. Scripts that import it will fail to load.
 
 **Old Pattern:**
 
@@ -187,19 +189,10 @@ async function main() {
 }
 ```
 
-**New Pattern:**
-
-```js
-import { get, create, update, random, sql } from 'cxUserspace';
-export async function main() {
-    const record = await get(...);
-    const createdRecord = await create(...);
-}
-```
-
 **Changes Required:**
-- Change `require` to ES module `import`
-- Add `export` keyword to `main` function
+- Remove the `cxUserspace` import
+- Store simple values with [`cxKV`](#cxkv-key-value-storage) instead
+- Read and write platform data through [`cxRest`](#cxrest-api-calls) instead
 
 ---
 
@@ -235,8 +228,8 @@ export async function main() {
 **Old Pattern:**
 
 ```js
-const auth = require('cxRest');
-const api = auth("api@test.com");
+const cxRest = require('cxRest');
+const api = cxRest.auth("api@test.com");
 
 async function main() {
     const customers = await api.get('customer');
@@ -246,16 +239,18 @@ async function main() {
 **New Pattern:**
 
 ```js
-import auth from 'cxRest';
+import cxRest from 'cxRest';
 
 export async function main() {
-    const api = auth(process.env.CX_API_USER);
+    const api = cxRest.auth('your-api-token');
     const customers = await api.get('customer');
 }
 ```
 
 **Changes Required:**
 - Change `require` to ES module `import`
+- Keep calling `cxRest.auth(...)`. The default export is the `cxRest` class, not a function, so `auth(...)` on its own does not work
+- Pass an API token to `cxRest.auth()` instead of an API user's email address. Email addresses are no longer accepted
 - Add `export` keyword to `main` function
 
 ---
@@ -314,7 +309,9 @@ export async function main(data) {
 
 ---
 
-## Knex Database Queries
+## Knex Database Queries (removed)
+
+Direct database access is **not available** in the new ScriptForge runtime. `cxUserspace.knex()` has been removed, and there is no `cxKysely` module.
 
 **Old Pattern:**
 
@@ -325,23 +322,9 @@ async function main() {
 }
 ```
 
-**New Pattern:**
-
-```js
-import { Kysely } from 'https://esm.sh/kysely?bundle=true';
-import { ConnexCSDialect } from 'cxKysely';
-
-export async function main() {
-    const db = new Kysely({dialect: new ConnexCSDialect({})});
-    const users = await db.selectFrom('1002_mydatabase').select(['address1']).execute();
-}
-```
-
 **Changes Required:**
-- Change `require` to ES module `import`
-- Use `Kysely` instead of `knex`
-- Use URL import for Kysely library
-- Add `export` keyword
+- Remove the `knex` call and the `cxUserspace` import
+- Move the data to [`cxKV`](#cxkv-key-value-storage), or access it through [`cxRest`](#cxrest-api-calls)
 
 ---
 
