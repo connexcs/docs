@@ -859,7 +859,7 @@ It's an effective and quicker way to check a customer's audio quality and call p
 
 ### Overview
 
-The **AI Agent** feature supports two integration methods:
+You can add an AI assistant to your call flow using one of two methods:
 
 * **File ID Method**: References a pre-configured agent created in the IDE.
 * **Embedded Instructions Method**: Directly embeds instructions for the AI agent within the XML.
