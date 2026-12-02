@@ -28,6 +28,8 @@ For the full list of functions and parameters, see the [cxPubSub API reference](
 
 This example combines `cxPubSub` with [`cxWebSocket`](cxWebSocket.md) to relay chat messages between every client connected to the same chat room.
 
+Before you start, set the script's **App Type** to **App+** in the script settings. App+ supports persistent WebSocket connections and the `cxWebSocket` and `cxPubSub` modules.
+
 ```js linenums="1"
 import { subscribe, publish } from 'cxPubSub';
 import * as socket from 'cxWebSocket';
@@ -40,7 +42,11 @@ export async function main(data) {
 
 	// Publish every message the client sends to the room
 	socket.on('data', async (event) => {
-		await publish('chat', room, event.data);
+		// Router WebSockets put the message in event.data.
+		// Function WebSockets put the message fields on the event itself.
+		const { eventId, ...fields } = event;
+		const message = 'data' in event ? event.data : fields;
+		await publish('chat', room, message);
 	});
 
 	// Keep the connection open until the client disconnects

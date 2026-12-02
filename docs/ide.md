@@ -258,12 +258,11 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
 	      }
 	      const failedOrders = []
 	      // Update DID ownership to the provided customer
-	      order.cart.forEach(async cartItem => {
+	      for (const cartItem of order.cart) {
 		      try {
 			      const res = await api.put(`did/${cartItem.did_id}`, { customer_id: customer.id })
 			      if (res.status !== 'OK') {
-				      failedOrders.push(cartItem)
-				      throw new Error(`Failed to Complete orders.${JSON.stringify(failedOrders)}--- ${JSON.stringify(e)}`)
+				      throw new Error(`DID update returned status ${res.status}`)
 			      }
 			      const didDetails = (await api.get(`did?id=${cartItem.did_id}`))
 			      await updatePaymentRecords({
@@ -275,9 +274,9 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
 			      })
 		      } catch (e) {
 			      failedOrders.push(cartItem)
-			      throw new Error(`Failed to Complete orders.${JSON.stringify(failedOrders)}--- ${JSON.stringify(e)}`)
+			      throw new Error(`Failed to Complete orders.${JSON.stringify(failedOrders)}--- ${e.message}`)
 		      }
-	      })
+	      }
 	      return { status: 'OK' }
       }
 
