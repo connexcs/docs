@@ -36,7 +36,7 @@ Define and manage structured data storage for your applications. [Click here](ht
 
 ### Domain
 
-Configure domain-level settings, including application-level mappings. [Click here](https://docs.connexcs.com/apps/architecture/domain/) for more information..
+Configure domain-level settings, including application-level mappings. [Click here](https://docs.connexcs.com/apps/architecture/domain/) for more information.
 
 ### Key Value Store
 
@@ -44,7 +44,7 @@ Store configuration parameters or dynamic values in a key-value format. For more
 
 ### Page Builder
 
-Build custom web pages and interfaces with a visual editor. [Click here](https://docs.connexcs.com/apps/page-builder/) for more information. for more information.
+Build custom web pages and interfaces with a visual editor. [Click here](https://docs.connexcs.com/apps/page-builder/) for more information.
 
 Various [drag and drop components](https://docs.connexcs.com/apps/components/alert/) of the page builder help you build the UI.
 
@@ -113,7 +113,7 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
          4. **Default**: Marks this as the default value (used when no override is provided).
 8. Create `Environmental Variables` for the following:
       1. The `currency` environmental variable is a configuration setting that defines which currency the application should use by default. <br><img src= "/misc/img/ide7.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
-      2. The`cx_api_user` environmental variable is used to store the username (or identifier) for API authentication within the application. <br><img src= "/misc/img/ide8.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+      2. The `cx_api_user` environmental variable is used to store the username (or identifier) for API authentication within the application. <br><img src= "/misc/img/ide8.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
       3. The `did_mask_size` environmental variable defines how many digits of a DID (phone number) should be masked/hidden.<br><img src= "/misc/img/ide9.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 9. **ScriptForge Settings: DID ENV Setup**
@@ -128,7 +128,7 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
       * @param {string} data.class5_server - The Class 5 server value to be set.
       * @returns {Promise<Object>} A promise that resolves to an object with a status property indicating the result.
       */
-      async function saveEnv({ envValue }) {
+      export async function saveEnv({ envValue }) {
 	      try {
 		      for (const [key, value] of Object.entries(envValue)) {
 			   await setEnvVar(key, `${value}`)
@@ -149,7 +149,7 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
       * - api_user {string}: The value of the cx_api_user environment variable.
       * - class5_server {string}: The value of the C5SERVER environment variable.
       */
-      async function loadEnvValues() {
+      export async function loadEnvValues() {
 	      const vars = await getEnvVars()
 	      return {
 		      api_user: vars.cx_api_user,
@@ -159,7 +159,7 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
       }
       ```
 
-10. Next step is to build the `UI` using `Page Builder`. This is for config screen to save infomation in `ENV`. This UI is a **form built using Page Builder components** to allow users to **view and update environment variables** for the application.
+10. Next step is to build the `UI` using `Page Builder`. This is for config screen to save information in `ENV`. This UI is a **form built using Page Builder components** to allow users to **view and update environment variables** for the application.
 
       1. **Container (env_card)**: A layout/card component that groups all fields together. Provides structure and visual separation.
       2. **Field: API User**:
@@ -232,8 +232,8 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
 11. **ScriptForge Settings: DID ENV Setup: DID Query**
 
       ```js
-      import cxRest from 'cxRest'
-      const api = cxRest.auth(process.env.cx_api_user)
+      import auth from 'cxRest'
+      const api = auth(process.env.cx_api_user)
 
       const didMaskSize = process.env.did_mask_size
       const currency = process.env.currency
@@ -249,7 +249,7 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
 	      return packages
       }
 
-      async function checkoutCart (order) {
+      export async function checkoutCart (order) {
 	      let customer = null
 	      try {
 		      customer = await getCustomer(order)
@@ -285,7 +285,7 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
        * Check if the customer can afford all the items in the cart
        * @return {Boolean} - Whether the customer can afford the cart or not
       */
-      async function isOrderAffordable (order) {
+      export async function isOrderAffordable (order) {
 	      const customer = await getCustomer(order)
 	      const accountBalance = Number(customer.credit) + Number(customer.debit_limit)
 	      const cartTotalCost = order.cart.reduce((totalCost, cartItem) => {
@@ -301,7 +301,7 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
 	      return await api.get(`customer/${order._company.company_id}`)
       }
 
-      async function query(qry) {
+      export async function query(qry) {
 	      const vars = await getEnvVars()
 	      if(!vars.cx_api_user) throw new Error('API User is not selected. Please select one from the config')
 	      const packages = await api.get('setup/package')
@@ -388,7 +388,7 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
 15. Define the `Data source settings` under `Form Attributes`.
     1. `GET did`:<br><img src= "/misc/img/ide20.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br><br><img src= "/misc/img/ide21.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br><br><img src= "/misc/img/ide22.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br></br><br><img src= "/misc/img/ide23.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>There are two additional images (Database and Query) under `getDID` because the DID data is being **fetched dynamically from a database using a query**, rather than being hardcoded.
     2. `GET isOrderAffordable`: <br><img src= "/misc/img/ide24.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
-    3. `GET checkout`: <br><img src= "/misc/img/ide26.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+    3. `GET checkoutCart`: <br><img src= "/misc/img/ide26.png" style="border: 2px solid #4472C4; border-radius: 8px;">
     4. `Data Processing`: <br><img src= "/misc/img/ide15.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 16. Define the `Action Panel settings` under `Form Attributes`.
@@ -424,7 +424,7 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
       | **onCancel**  | Defines what happens when the Cancel button is clicked (e.g., close dialog or reset state). |
       | **onConfirm** | Defines what happens when the Confirm button is clicked (e.g., save environment variables). |
 
-18. **Form Attributes**, **Data Soure Settings** and **Action Panel Settings** are same as **Button component** using **Page Builder** (point number 12).
+18. **Form Attributes**, **Data Source Settings** and **Action Panel Settings** are same as **Button component** using **Page Builder** (point number 12).
 
 19. Next step is to configure the **Card** (Text Component) inside the **Cart Dialog UI**. This component (`cart_text`) is used to **display informational text** within the dialog, helping users understand the purpose of the data shown (selected DIDs). <br><img src= "/misc/img/ide33.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
