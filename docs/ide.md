@@ -232,8 +232,8 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
 11. **ScriptForge Settings: DID ENV Setup: DID Query**
 
       ```js
-      import cxRest from 'cxRest'
-      const api = cxRest.auth(process.env.cx_api_user)
+      import auth from 'cxRest'
+      const api = auth(process.env.cx_api_user)
 
       const didMaskSize = process.env.did_mask_size
       const currency = process.env.currency
