@@ -36,7 +36,7 @@ Define and manage structured data storage for your applications. [Click here](ht
 
 ### Domain
 
-Configure domain-level settings, including application-level mappings. [Click here](https://docs.connexcs.com/apps/architecture/domain/) for more information.
+Configure domain-level settings, including application-level mappings. For more information, see [Domain](https://docs.connexcs.com/apps/architecture/domain/).
 
 ### Key Value Store
 
@@ -44,7 +44,7 @@ Store configuration parameters or dynamic values in a key-value format. For more
 
 ### Page Builder
 
-Build custom web pages and interfaces with a visual editor. [Click here](https://docs.connexcs.com/apps/page-builder/) for more information.
+Build custom web pages and interfaces with a visual editor. For more information, see [Page Builder](https://docs.connexcs.com/apps/page-builder/).
 
 Various [drag and drop components](https://docs.connexcs.com/apps/components/alert/) of the page builder help you build the UI.
 
@@ -113,7 +113,7 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
          4. **Default**: Marks this as the default value (used when no override is provided).
 8. Create `Environmental Variables` for the following:
       1. The `currency` environmental variable is a configuration setting that defines which currency the application should use by default. <br><img src= "/misc/img/ide7.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
-      2. The `cx_api_user` environmental variable is used to store the username (or identifier) for API authentication within the application. <br><img src= "/misc/img/ide8.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+      2. The `cx_api_user` environmental variable stores the username (or identifier) for API authentication within the application. <br><img src= "/misc/img/ide8.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
       3. The `did_mask_size` environmental variable defines how many digits of a DID (phone number) should be masked/hidden.<br><img src= "/misc/img/ide9.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 9. **ScriptForge Settings: DID ENV Setup**
@@ -232,8 +232,8 @@ For detailed usage instructions and comprehensive guidance, please refer to our 
 11. **ScriptForge Settings: DID ENV Setup: DID Query**
 
       ```js
-      import auth from 'cxRest'
-      const api = auth(process.env.cx_api_user)
+      import cxRest from 'cxRest'
+      const api = cxRest.auth(process.env.cx_api_user)
 
       const didMaskSize = process.env.did_mask_size
       const currency = process.env.currency
