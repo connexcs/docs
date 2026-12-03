@@ -151,7 +151,7 @@ View and configure existing routes on the Routing tab in the Customer card. To c
 + **Tech Prefix**: This lets you distinguish a route from an inbound party.
   When several customers share the same IP address, each customer needs an individual Tech Prefix so the switch can route calls correctly.
   It enables service providers to differentiate between several rate cards. You also have an option to generate a random number in one click.
-+ + **Dial String Prefix Set**: Helpful for commonly used sets of prefixes. Rather than entering a complete list of prefixes for the UK, for example, you can create a predefined Prefix Set (defined under **Setup :material-menu-right: Advanced :material-menu-right:** [**Prefix Set**](/setup/advanced/prefix-set/)) and then select it here for appropriate customers. A Prefix Set can also be a global list or a number database. For more details, see [**Prefix Set**](/setup/advanced/prefix-set/).
++ **Dial String Prefix Set**: Helpful for commonly used sets of prefixes. Rather than entering a complete list of prefixes for the UK, for example, you can create a predefined Prefix Set (defined under **Setup :material-menu-right: Advanced :material-menu-right:** [**Prefix Set**](/setup/advanced/prefix-set/)) and then select it here for appropriate customers. A Prefix Set can also be a [global list](/setup/advanced/prefix-set/#use-2-global-lists) or a [number database](/setup/advanced/prefix-set/#use-3-number-database).
 + **Dial String**: Only allows a dialled number to pass through if it matches the defined dial string (or "dial pattern"). (If you customer enters nothing, it matches everything and attempts to send all calls).
 
 + **Enabled**: You can enable and [disable](https://docs.connexcs.com/customer/routing/#disabled-routes) the routes here.
@@ -201,7 +201,7 @@ View and configure existing routes on the Routing tab in the Customer card. To c
 
     The last(4<sup>th</sup> call) redial call was placed at 08:00 PM, so the customer can start redialing at 08:00 PM the next day.
 
-+ **DNC (Do Not Call) List**: The customer won't be able to dial the numbers in the specified DNC list. To use your own list, select a [**Prefix Set**](/setup/advanced/prefix-set/) that has the **Database** flag enabled.
++ **DNC (Do Not Call) List**: The customer won't be able to dial the numbers in the specified DNC list. To use your own list, select a [**Prefix Set**](/setup/advanced/prefix-set/#use-3-number-database) that has the **Database** flag enabled.
 
     Apart from your own DNC list you can also choose [**United States Federal DNC**](https://www.donotcall.gov/) or [**United Kingdom TPS**](https://www.tpsonline.org.uk/). Choosing not to accept telemarketing calls is possible because of the National Do Not Call Registry.
 
@@ -228,7 +228,7 @@ View and configure existing routes on the Routing tab in the Customer card. To c
 
 + **FTC DNC Report ANI Block (USA)**: When `Enabled`, ConnexCS will take a copy of FTC data (using the [FCC's **Do Not Call (DNC) Reported Calls Data API**](https://www.ftc.gov/developer/api/v0/endpoints/do-not-call-dnc-reported-calls-data-api)) and add it to the system. We can then block callers from known spammer CLI / ANI's.
 
-+ **FTC Log DNC Only (USA)**: When this option is enabled, the system checks whether the dialed number is listed in the FTC Do Not Call (DNC) registry and records this information in the meta column of the CDR. <br> This feature is for **monitoring purposes** only, it does not block or restrict calls.</br> It allows you to analyze and measure the percentage of traffic that falls under DNC, without affecting call routing or completion.
++ **FTC Log DNC Only (USA)**: When this option is enabled, the system checks whether the dialed number is listed in the FTC Do Not Call (DNC) registry and records this information in the meta column of the CDR. <br> This feature is for **monitoring purposes** only, it doesn't block or restrict calls.</br> It allows you to analyze and measure the percentage of traffic that falls under DNC, without affecting call routing or completion.
 
 + **DNO**: [Click here](https://docs.connexcs.com/dnc/#do-not-originate-dno-list-blocking) to know more about it.
 
@@ -256,18 +256,17 @@ View and configure existing routes on the Routing tab in the Customer card. To c
       a. **Line-Type Lookup (LRN Database)**: The system first checks the LRN line-type database for the exact number. <br> The system checks the LRN/line-type database for the exact phone number. </br> If the number exists, the classification returned here is treated as the primary and most accurate source.
  
 !!! Example "Example 1"
-    `201-555-0198` → Found in LRN → Fixed. <br>If the number is not present in LRN, the system falls back to the NANPA prefix (range type)</br>.
+    `201-555-0198` → Found in LRN → Fixed. <br>If the number isn't present in LRN, the system falls back to the NANPA prefix (range type)</br>.
  
 !!! Example "Example 2"
     `201-2019-XXXX` → Block assigned as Mobile → Result: Mobile
- 
 
-b. **Prefix Type Check (Checked against the NPANXX(X) Range Holder)**: If the number does not exist in the line-type database, the system falls back to the USA Range Type: LRN is not used for this check.
+b. **Prefix Type Check (Checked against the NPANXX(X) Range Holder)**: If the number doesn't exist in the line-type database, the system falls back to the USA Range Type: LRN isn't used for this check.
 
 !!! Example "Example"
     `212-XXX-XXXX`  → RBOC
  
-c. For **non-USA numbers**, NANPA and LRN do not apply. <br>The system directly uses the International Number Plan, which classifies numbers based on country numbering rules and regulator allocations.</br>
+c. For **non-USA numbers**, NANPA and LRN don't apply. <br>The system directly uses the International Number Plan, which classifies numbers based on country numbering rules and regulator allocations.</br>
 
 !!! Example "Example 1"
     a. `+91 98XXXXXXX` → Mobile <br>b. `+971 4XXXXXXX` → Fixed</br>
@@ -320,7 +319,7 @@ Directly apply the International Number Plan classification.
 
 1. **Overview**
 
-The **Telephone Preference Service (TPS)** is the UK national opt-out register for consumers who do not wish to receive unsolicited marketing calls.
+The **Telephone Preference Service (TPS)** is the UK national opt-out register for consumers who don't wish to receive unsolicited marketing calls.
 
 ConnexCS supports TPS lookups as an optional commercial data cleansing source that can be enabled for customers.
 
@@ -345,12 +344,13 @@ To enable TPS for a customer account:
 7. ConnexCS are obliged submit monthly lookups to the DMA.
 
 !!! Note
-    1. The **TPS package is a prerequisite**. The TPS option will not appear in the account DNC selections until the package is assigned by an administrator.
+    1. The **TPS package is a prerequisite**. The TPS option won't appear in the account DNC selections until the package is assigned by an administrator.
     2. Once enabled, the platform will apply TPS checks as part of the customer's outbound DNC matching logic.
     3. TPS Package is **free-of-charge**.
 
 ##### Reporting and Attribution (Reseller/White-Label Scenarios)
-If a customer resells TPS lookups (for example, by creating a package and selling lookup access to their customers), reporting obligations may still apply. 
+
+If a customer resells TPS lookups (for example, by creating a package and selling lookup access to their customers), reporting obligations may still apply.
 
 The reporting system typically records which account performed the lookups, and ConnexCS will report totals attributed to the account that performed the queries.
 
@@ -518,7 +518,7 @@ Enter the number  of channels allowed for transcoding. This is a limited option.
 
 + **Generate RTCP**: Enabling this feature generates RTCP packets, while disabling it allows them to pass through undisturbed.
 
-+ + **RTP Codec**: This fields allows you to have more specific control over the Codecs you choose for your system. After the selection you can assign various **Permissions** to the Codecs you select.
++ **RTP Codec**: This fields allows you to have more specific control over the Codecs you choose for your system. After the selection you can assign various **Permissions** to the Codecs you select.
 
     + **Types of Permissions include**:
         + **Except**: This permission allows you to block all the codecs apart from the ones in the Whitelist. Codecs that weren't included in the carrier's initial codec list won't be taken into consideration.
