@@ -229,17 +229,7 @@ Use **Count Attempts** to stop repeated dialling of unreachable numbers, which i
 
     The last(4<sup>th</sup> call) redial call was placed at 08:00 PM, so the customer can start redialing at 08:00 PM the next day.
 
-<<<<<<< HEAD
 + **DNC (Do Not Call) List**: The customer won't be able to dial the numbers in the specified DNC list. To use your own list, select a [**Prefix Set**](/setup/advanced/prefix-set/#use-3-number-database) that has the **Database** flag enabled.
-=======
-+ **Redial Max Period**: **Redial Max Period:** The time window over which **Redial Max Count** is measured. When the period ends, the count resets.
-
-> **Example:** With **Redial Max Count** set to `3` and **Redial Max Period** set to `1 hour`, a number can be called 3 times in any hour. Further calls in that hour are blocked until the period resets.
-
-**Redial Count Mode** decides which calls count towards the limit: answered calls only, or every attempt.
-
-+ **DNC (Do Not Call) List**: The customer won't be able to able to dial the numbers in the specified DNC list. You can add the list of numbers in the [**Database**](https://docs.connexcs.com/developers/database/).
->>>>>>> c8cbdc9e903aa16400da44b130f8478ac9d706c4
 
     Apart from your own DNC list you can also choose [**United States Federal DNC**](https://www.donotcall.gov/) or [**United Kingdom TPS**](https://www.tpsonline.org.uk/). Choosing not to accept telemarketing calls is possible because of the National Do Not Call Registry.
 
@@ -288,24 +278,6 @@ Use **Count Attempts** to stop repeated dialling of unreachable numbers, which i
 
 ConnexCS uses a multi-layered lookup mechanism to determine the destination type for any given phone number. This enables accurate routing, blocking, and classification across both **USA (NANPA) numbers** and **international numbers**.
 
-<<<<<<< HEAD
-2. **USA Number Lookup**
- 
-      a. **Line-Type Lookup (LRN Database)**: The system first checks the LRN line-type database for the exact number. <br> The system checks the LRN/line-type database for the exact phone number. </br> If the number exists, the classification returned here is treated as the primary and most accurate source.
- 
-!!! Example "Example 1"
-    `201-555-0198` → Found in LRN → Fixed. <br>If the number isn't present in LRN, the system falls back to the NANPA prefix (range type)</br>.
- 
-!!! Example "Example 2"
-    `201-2019-XXXX` → Block assigned as Mobile → Result: Mobile
-
-b. **Prefix Type Check (Checked against the NPANXX(X) Range Holder)**: If the number doesn't exist in the line-type database, the system falls back to the USA Range Type: LRN isn't used for this check.
-
-!!! Example "Example"
-    `212-XXX-XXXX`  → RBOC
- 
-c. For **non-USA numbers**, NANPA and LRN don't apply. <br>The system directly uses the International Number Plan, which classifies numbers based on country numbering rules and regulator allocations.</br>
-=======
 ## 2. Number Lookup Mechanism
 
 ### 2.1 USA Number Lookup
@@ -325,7 +297,6 @@ If the number isn't present in the LRN database, the system falls back to the NA
 **b. Prefix Type Check (NPANXX(X) Range Holder)**
 
 If the number doesn't exist in the line-type database, the system falls back to the USA Range Type. LRN is not used for this check.
->>>>>>> c8cbdc9e903aa16400da44b130f8478ac9d706c4
 
 !!! example "Example"
     `212-XXX-XXXX` → RBOC
@@ -345,7 +316,7 @@ For **non-USA numbers**, NANPA and LRN don't apply. The system directly uses the
 **a. LRN Number Type Check**
 
 - Perform a line-type check using the LRN database.
-- If the number is not found, use the NANPA range type.
+- If the number isn't found, use the NANPA range type.
 
 **Output Destination Type:**
 
