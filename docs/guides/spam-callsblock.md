@@ -30,7 +30,7 @@ ConnexCS helps block these spam and scam calls.
 ## 2. Block Calls based on Dial String Prefix Set in Routing
 
 1. Go to **Setup > Advanced > Prefix Set** to create a Prefix Set. The Prefix Set defines a list of pre-defined numbers.
-[Click here](https://docs.connexcs.com/setup/advanced/prefix-set/#configure-prefix-set) to follow the steps for configuring the Prefix Set.
+[Click here](/setup/advanced/prefix-set/#create-a-prefix-set) to follow the steps for configuring the Prefix Set.
 2. After configuring the Prefix Set, go to **Management > Customer > Customer [Name] > Routing > Basic > Dial String Prefix Set**.
 3. Click on the drop-down menu to select the configured Prefix Set.
 
@@ -42,7 +42,7 @@ Global blocking lets you block calls for everyone.
 
 You can enable Global Blocking while configuring the Prefix Set.
 
-In the [**Flags**](https://docs.connexcs.com/setup/advanced/prefix-set/#flags) field, you can either select **Global Dialled Number Blacklist** or **Global CLI Blacklist**.
+In the **Flags** field, you can either select **Global Dialled Number Blacklist** or **Global CLI Blacklist**. These apply to all customers, and nothing needs to be selected anywhere else. See [Global lists](/setup/advanced/prefix-set/#use-2-global-lists).
 
 ## 3. Block Calls based on Price Limits
 
@@ -97,11 +97,11 @@ You can create a script on ScriptForge under the Developer section.
 
 <img src= "/guides/img/spam5.png" width= "1000" style="border: 2px solid #4472C4; border-radius: 8px;">
 
-## 6. Block Calls using Locks
+## 6. Block Calls using Lock and Security & Controls
 
 ### 6.1 Setting a Lock
 
-Using Locks for call blocking is a **Strategic** Call Blocking method.
+Using a Lock for call blocking is a **Strategic** Call Blocking method.
 
 Here, we're blocking a particular route on a Carrier Rate Card.
 
@@ -114,12 +114,12 @@ You can lock into a particular Carrier.
 
 ### 6.2 Using a DNC List
 
-Blocking calls with DNC Lists is a **User Database** based blocking.
+Blocking calls with DNC Lists is a **User Database** based blocking. Your own DNC list is a [Prefix Set with the **Database** flag enabled](/setup/advanced/prefix-set/#use-3-number-database), which holds the numbers the customer can't dial.
 
-1. Go to **Management > Customer > Customer [Name] > Security & Controls > DNC List**.
+1. Go to **Management > Customer > Customer [Name] > Routing > Security & Controls > DNC List**.
 2. Click on the dropdown menu to select from the available DNC lists.
 
-[**Click here**](https://docs.connexcs.com/customer/routing/#locks) to follow the steps for creating a DNC List.
+[**Click here**](https://docs.connexcs.com/dnc/#create-a-dnc-list-using-a-prefix-set-database) to follow the steps for creating a DNC List.
 
 ### 6.3 Using Block Destination Type
 
@@ -132,7 +132,7 @@ For example, if your customer only dials landline numbers, then you can block al
 
 ### 6.4 Using Spam Scout Scoring
 
-[**Click here**](https://docs.connexcs.com/customer/routing/#locks) to learn more about Spam Scout Scoring.
+[**Click here**](https://docs.connexcs.com/customer/routing/#security-controls) to learn more about Spam Scout Scoring.
 
 1. Go to **Management > Customer > Customer [Name] > Routing > Security & Controls > Spam Scout Scoring**.
 2. You can use the slider to choose from options like Block All, Allow All etc.
@@ -173,7 +173,7 @@ RTP call blocking methods block the IP addresses.
 
 The firewall blocks the IP Addresses along with the attackers.
 
-1. Go to **Setup > Advanced > RTP Block**.
+1. Go to **Setup > Advanced > Firewall**.
 2. Click on the blue `+` button to add the IP address you wish to block.
 
 <img src= "/guides/img/spam10.png" width= "1000" style="border: 2px solid #4472C4; border-radius: 8px;">

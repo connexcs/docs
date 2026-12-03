@@ -129,7 +129,7 @@ The **P-Asserted-ID** manipulation uses the same syntax as the Replace CLI.
     2. Go to **Customer > Routing > CLI** add the same database under database field. Under rewrite PAID field add this database.
 
     !!! note
-        Make sure you select  the **Forced** option as **Yes**.
+        Make sure you select the **Forced** option as **Yes**.
 
 + **Dialed Number Match**: To route to a specific CLI, you dialled match number.
 
@@ -172,11 +172,7 @@ Any number configured as a CLI is a part of the permitted list (unless you use e
 Block all calls that don't have the CLI "123456789":
 
 | CLI | P-Asserted-ID | Rewrite CLI | Rewrite P-Asserted-ID | Forced | Use DID  | Prefix Set DB |
-|-----|-----|-----|-----|-----|-----|-----|
-| `123456789`|||| No| Disabled | None|
-
 Allow various CLIs to pass (by entering 2 or more records):
-
 | CLI| P-Asserted-ID | Rewrite CLI | Rewrite P-Asserted-ID | Forced | Use DID  | Prefix Set DB |
 |-------------|-----------------|-------------|-----------------------|--------|----------|--------------|
 | `123456789`|||| No| Disabled | None |
@@ -207,10 +203,6 @@ If your customers do origination as well as termination, they already have a lis
 Note that you can still add more CLIs along with the DID list.
 
 | CLI | P-Asserted-ID | Rewrite CLI | Rewrite P-Asserted-ID | Forced | Use DID | Prefix Set DB |
-|-----|-----------------|-------------|-----------------------|--------|---------|--------------|
-||||| No| Filter  | None |
-
-#### Filter P-Asserted-Identity by Number or Pattern
 
 The same is true for P-Asserted-Identity (PAID) as it's with CLI; you can filter by PAID, as in this example.
 
@@ -230,8 +222,6 @@ Filters are `AND` together, meaning that for a call to pass in this example, the
 #### Filter CLI from a Large List
 
 To manage large lists of numbers, create a Prefix Set with the **Database** flag turned on and add the numbers to it. See [**Prefix Set – Number database**](/setup/advanced/prefix-set/#use-3-number-database).
-
-You can use the following options to filter by the uploaded list. Note that the filter is a partial match.
 
 | P-Asserted-ID  | Rewrite CLI | Rewrite P-Asserted-ID | Forced | Use DID  | Prefix Set DB  |
 |------------------|-------------|-----------------------|--------|----------|---------------|
@@ -264,10 +254,6 @@ Replacing a `111111111111` with `222222222222`.
 Replace all calls that begins with a `1` with `222222222222`
 
 | CLI| P-Asserted-ID | Rewrite CLI | Rewrite P-Asserted-ID | Forced | Use DID  | Prefix Set DB |
-|----------------|-----------------|----------------|-----------------------|--------|----------|--------------|
-| `^1`|| `222222222222` || No| Disabled | None|
-
-#### Force CLI
 
 When choosing **Force CLI**, _if there is no match present_, the CLI marked Force can replace the CLI transmitted on a call.
 
@@ -279,9 +265,9 @@ In the example below, the CLI `111111111111` is sent regardless of what CLI the 
 
 In the following example, if the customer sends a call with `222222222222`, the call gets allowed to pass through, but if the customer were to send `333333333333`, the call gets replaced by `111111111111`.
 
+| CLI| P-Asserted-ID | Rewrite CLI | Rewrite P-Asserted-ID | Forced | Use DID  | Database |
+=======
 | CLI| P-Asserted-ID | Rewrite CLI | Rewrite P-Asserted-ID | Forced | Use DID  | Prefix Set DB |
-|----------------|-----------------|-------------|-----------------------|--------|----------|--------------|
-| `111111111111`|||| Yes| Disabled | None|
 | `222222222222` |||| No     | Disabled | None|
 
 #### Pick CLI at Random
@@ -303,10 +289,6 @@ In this example, approximately 50% of the calls are sent with `111111111111` and
 This example shows how to pick a DID already associated with the customer at random for use as the CLI.
 
 | CLI| P-Asserted-ID | Rewrite CLI | Rewrite P-Asserted-ID | Forced | Use DID  | Prefix Set DB |
-|----------------|-----------------|-------------|-----------------------|--------|----------|--------------|
-||||| Yes| Random| None|
-
-#### Pick CallerCLI from DID with Longest Match
 
 You may wish to perform CLI Localization.
 
@@ -556,10 +538,6 @@ In the Rewrite CLI section, `44` is the literal 44 digits, and `$1` will contain
 You can use all or part of a sent P-Asserted-Identity as the CLI. The following example shows how to capture them all.
 
 | CLI| P-Asserted-ID  | Rewrite CLI | Rewrite P-Asserted-ID | Forced | Use DID  | Prefix Set DB |
-|----------------|------------------|-------------|-----------------------|--------|----------|--------------|
-| `.*`| `^(?<paid>.*)$`| `$<paid>`| No| Disabled | None|
-
-Besides the matched group as above, we've the expression `(?<paid>.*)`. Here, `paid` represents a variable which stores this information, and it's then available in the CLI rewrite scope as `$<paid>`.
 
 !!! tip "Variable Scope"
     Numbered groups (For example, `$1`, `$2`) will only be **read** from the CLI and will be available in the CLI rewrite or in the P-Asserted-Identity Rewrite. You can read and use Named groups anywhere.
