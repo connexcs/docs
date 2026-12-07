@@ -48,6 +48,8 @@ The **ACK** message is sent from Alice to Bob confirming that the call has got c
 
     We keep a record of every packet sent and received by your server over the last seven (7) days.
 
+    SIP Traces contain signalling only. They don't include RTP (audio). To troubleshoot audio, see [**Media Visibility with Direct RTP**](https://docs.connexcs.com/guides/tshoot-media/#media-visibility-with-direct-rtp).
+
 To view the SIP Trace of a call:
 
 1. Click a **Call ID** to view its SIP traces.
