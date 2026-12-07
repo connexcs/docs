@@ -107,6 +107,9 @@ PKI ensures end-point integrity, so you can be confident that the endpoint you c
 
 ### Step 1: Installing
 
+!!! note "Upgrading from the Classic Store WebPhone"
+    If you use the WebPhone from the Classic Store, install this version from the Anvil Store first, check that it works, and then uninstall the Classic Store version. See [Migrating from the Classic Store](https://docs.connexcs.com/setup/appstore/#migrating-from-the-classic-store).
+
 1. Login to your account.
 2. Navigate to **Setup** :material-menu-right: **App Store**.
 3. Click on **Install**. <br><img src= "/setup/img/webnew6.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
