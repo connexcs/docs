@@ -104,6 +104,33 @@ Plenty of SaaS ping monitoring systems, such as Pingdom also exist.
 
 **Call Recording / Packet Capture** Enable call recording on ConnexCS. It also captures packets on the customer's or the carrier's end. Compare the results.
 
+### Media Visibility with Direct RTP
+
+**SIP Traces** in ConnexCS show signalling only. They never include RTP (audio) packets, even when media passes through a ConnexCS media server.
+
+When the **RTP Media Proxy** is set to `Direct RTP (no proxy)`, media flows directly between the customer and the carrier and never passes through ConnexCS. This means:
+
++ ConnexCS has no visibility of the audio for those calls.
++ The SDP still contains a media IP address. With Direct RTP, this is the far end's own media address, which is expected. Every SDP needs a media address.
++ If audio problems continue after switching to Direct RTP, the cause is outside ConnexCS, usually at the customer's endpoint or the carrier.
+
+To investigate audio on a Direct RTP call, capture SIP and RTP together on your own server for an affected call, for example:
+
+```bash
+tcpdump -i any -s0 -w capture.pcap udp
+```
+
+Send the capture to support with the **Call-ID** and the time the problem was heard.
+
+### Ringback After Answer
+
+If callers or agents hear ringing after a call has been answered:
+
+1. Capture SIP and RTP together for an affected call (see above).
+2. If the RTP shows the ringing arriving from the carrier's media IP **after** the **200 OK**, the carrier answered the call while its ringback was still playing. This is typical of **False Answer Supervision (FAS)**. Raise it with the carrier, including the capture as evidence.
+3. Send a sample of the same destinations through a different carrier. If the ringing stops, that points strongly to the original carrier.
+4. Check the carrier's [**Reply Management**](https://docs.connexcs.com/carrier/carrier-reply-management/) rules. A rule that rewrites responses (for example, replacing `183 Session Progress` with `180 Ringing`) changes how your equipment handles early media and ringback.
+
 ### Understanding SIP and RTP
 
 The SIP protocol can be, and usually is, routed through one or more SIP proxy servers before reaching its destination. It's similar to how email gets transmitted, in that several email servers are usually involved in the delivery process, each forwarding the message in its original form. Each email server adds a Received header to the message, to track the route the message has taken. SIP uses a Via header to track the SIP proxies that the message has passed through to get to its destination.
