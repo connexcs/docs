@@ -134,6 +134,11 @@ To view RTP Servers:
     You should choose a media server that adds the least latency to the call.
     If your customer is in Bangalore and your carrier is in New York, use either Bangalore or New York as your media proxy.
 
+!!! info "VPN connections to carriers"
+    Servers don't offer VPN connections to external networks, such as a carrier's network, as standard. This is because RTP runs on separate media servers from your SIP server (see above), so a VPN on the SIP server alone wouldn't carry the audio.
+
+    Interconnect with carriers over their public IP addresses. If you have a specific requirement for a private connection, contact support to discuss a custom deployment.
+
 ## Server Details
 
 Click the server's IP address to view details.
