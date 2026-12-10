@@ -230,7 +230,10 @@ nav:
             - STIR/SHAKEN Cert: setup/information/stir-shaken.md
             - Jobs: setup/information/jobs.md
         - Network Ping: setup/network-ping.md
+        - Data Browser: data-browser.md
 
+    - Data Browser: data-browser.md
+    
     - Architecture:
         - API: api.md
         - NAT Traversal: far-end-nat-traversal.md
