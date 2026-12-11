@@ -431,6 +431,8 @@ If you open a table you can't read, the **Results** panel explains why, covering
 + **`Copy full error`**: Copies an error's full details.
 + **`Ask AI about this error`**: Sends the query and the table's structure to the AI agent so it can suggest a fix.
 
+<img src= "/misc/img/db30.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+
 !!! info "Your data stays private"
     **Ask AI about this error** sends only the query and the table structure. Your rows are never sent.
 
