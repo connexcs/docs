@@ -177,12 +177,11 @@ See [Results and Editing Rows](#results-and-editing-rows) for cells that can't b
 
 6. **Foreign Keys**: Foreign keys link columns to another table in the same database, so a row can only point at a row that exists there. Click :material-plus: **`Add foreign key`** to add one, then choose what happens when the referenced row is deleted:
 
-   + `Block delete`: The referenced row can't be deleted while rows still point to it.
-   + `Clear the link`: The linking column is cleared in the rows that pointed to it.
-   + `Delete these rows too`: The rows that pointed to it are deleted as well.
+      + `Block delete`: The referenced row can't be deleted while rows still point to it.
+      + `Clear the link`: The linking column is cleared in the rows that pointed to it.
+      + `Delete these rows too`: The rows that pointed to it are deleted as well.
 
-    !!! note
-    **`Add foreign key`** is only available when the database has another table to link to.
+    !!! note "`Add foreign key` is only available when the database has another table to link to."
 
     Click **`Create table`** to create the table, or **`Cancel`** to close the dialog without saving.
 
@@ -206,9 +205,9 @@ See [Results and Editing Rows](#results-and-editing-rows) for cells that can't b
       + **`bytea`**: Raw binary data, such as files or encoded data.
 
     !!! tip "Choosing a type"
-       + Use `numeric`, not `float4` or `float8`, for prices, rates and anything that must add up exactly.
-       + Use `timestamptz` rather than `timestamp` when users or servers are in different time zones.
-       + Use `int8` with **Auto** for an auto-numbered ID column.
+           + Use `numeric`, not `float4` or `float8`, for prices, rates and anything that must add up exactly.
+           + Use `timestamptz` rather than `timestamp` when users or servers are in different time zones.
+           + Use `int8` with **Auto** for an auto-numbered ID column.
 
       1. Open the table and click **`Upload`**.
       2. Choose a CSV or TSV file, check the column types, then map, review and upload the rows.
@@ -254,8 +253,8 @@ When a Hearth table is open, the toolbar shows the source (**Hearth**), the tabl
 + **`Share`**: Opens the sharing settings, where you choose who can view or edit. See [Sharing and Permissions](#sharing-and-permissions).
 + **Query syntax**: Hover over it for a quick reminder of the Hearth query parameters (`fields`, `sort` and `filter`). See [Querying Hearth Tables](#querying-hearth-tables).
 + **`Translate`**: Converts simple SQL into a Hearth query, or a Hearth query into SQL.<img src= "/misc/img/db17.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-+ **`cURL`**: Previews and copies the query as a `curl` command for the Hearth REST API.<img src= "/misc/img/db18.png" width= "250" style="border: 2px solid #4472C4; border-radius: 8px;">
-+ **`ScriptForge`**: Previews and copies the query as a ScriptForge script that uses `cxRest`.<br><img src= "/misc/img/db19.png" width= "250" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
++ **`cURL`**: Previews and copies the query as a `curl` command for the Hearth REST API. <br><img src= "/misc/img/db18.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
++ **`ScriptForge`**: Previews and copies the query as a ScriptForge script that uses `cxRest`.<br><img src= "/misc/img/db19.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 + **`Run`**: Runs the query. You can also press **Ctrl + Enter**. While the query runs, the button changes to **`Cancel`**.
 
 See [Translate, cURL and ScriptForge](#translate-curl-and-scriptforge) for more on converting queries.
@@ -335,7 +334,7 @@ Open a CDR table from the sidebar, or type SQL into a CDR tab. CDRs are stored i
 
 Opening a Hearth table shows its rows. The editor holds a **Hearth query**: Hearth's REST query parameters, one per line or joined with `&`.
 
-<br><img src= "/misc/img/db26.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+<img src= "/misc/img/db26.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 | Parameter | Description | Example |
 |---|---|---|
@@ -395,7 +394,7 @@ Right-click any cell in the **Results** grid to see the following options:
     **Cut** and **Paste** change data, so they only work on Hearth tables where the badge shows **Can edit**, and only on cells that can be edited. CDR results are read-only.
 
 !!! info "Filters on Hearth tables"
-    On Hearth tables, a grid filter that Hearth can't express (such as `OR`) is skipped, and a **Not supported by Hearth, ignored: …** notice appears.
+    On Hearth tables, a grid filter that Hearth can't express (such as `OR`) is skipped, and a **Not supported by Hearth, ignored:** notice appears.
 
 ## Results and Editing Rows
 
@@ -452,20 +451,19 @@ To reload the list, right-click **Key Value** and select `Refresh keys`. Close t
 
 ### Create a Database
 
-1. Right-click **Hearth** and select `Create database`. <br><img src= "/misc/img/db8.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+1. Right-click **Hearth** and select `Create database`. <br><img src= "/misc/img/db8.png" width= "900" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 2. Enter a name:
     + Lowercase letters, digits and `_` only.
     + Must start with a letter.
     + Maximum 48 characters.
 
-<br><img src= "/misc/img/db11.png" width= "300" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+<br><img src= "/misc/img/db11.png" width= "500" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 > **Note**: An account can have up to 10 databases by default.
 
 ### Create a Table
 
-Right-click a database and select `Create table`. <br><img src= "/misc/img/db12.png" width= "300" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
-The table designer opens, where you can configure:
+Right-click a database and select `Create table`. <br><img src= "/misc/img/db12.png" width= "500" style="border: 2px solid #4472C4; border-radius: 8px;"></br> <br>The table designer opens, where you can configure:</br>
 
 + **Columns**: Set the name, type, **Required**, **Default**, **Primary key** and **Auto-numbered** (integers only). Some types also have length, precision or scale.
 + **Indexes**: Make filtering and sorting faster. A **Unique** index also stops two rows from having the same values.
