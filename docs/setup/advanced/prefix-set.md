@@ -142,4 +142,4 @@ Validate all entries against your intended numbering plan and calling rules befo
 
 Prefix Sets help administrators manage reusable prefixes and number collections across supported ConnexCS configurations. Use inline data for prefix matching, database management for individual or bulk number lists, and the appropriate flags for global call screening and customer access.
 
-To see how this works in the Customer Portal, see [Numbers List](/customer-portal/cp-numbers-list/).
+**To see how this works in the Customer Portal, see [Numbers List](/customer-portal/cp-numbers-list/)**.
