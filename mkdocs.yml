@@ -230,7 +230,6 @@ nav:
             - STIR/SHAKEN Cert: setup/information/stir-shaken.md
             - Jobs: setup/information/jobs.md
         - Network Ping: setup/network-ping.md
-        - Data Browser: data-browser.md
 
     - Data Browser: data-browser.md
     
