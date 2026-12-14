@@ -70,8 +70,8 @@ The **Flags** field determines how the Prefix Set is used. The available options
 
 3. Enter the numbers using either of the following formats:
 
-   - One number per line.
-   - Multiple numbers separated by commas.
+      - One number per line.
+      - Multiple numbers separated by commas.
 
 4. Enter numbers in international format without the leading `+` or `00`, as specified by the interface. For example:
 
@@ -111,6 +111,8 @@ The **Flags** field determines how the Prefix Set is used. The available options
 
 ```text
 441
+```
+
 This example combines UK prefixes with a regular expression matching the listed Canadian area codes.
 
 Validate all entries against your intended numbering plan and calling rules before applying a Prefix Set to a live configuration.
@@ -139,3 +141,5 @@ Validate all entries against your intended numbering plan and calling rules befo
 ## Summary
 
 Prefix Sets help administrators manage reusable prefixes and number collections across supported ConnexCS configurations. Use inline data for prefix matching, database management for individual or bulk number lists, and the appropriate flags for global call screening and customer access.
+
+To see how this works in the Customer Portal, see [Numbers List](/customer-portal/cp-numbers-list/).

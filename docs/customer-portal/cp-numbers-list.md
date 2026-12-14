@@ -44,7 +44,7 @@ The toolbar has these buttons:
 
 ## Add numbers
 
-There are two ways to add numbers. Both use the **Add Numbers** window, and both accept the same number format:
+There're two ways to add numbers. Both use the **Add Numbers** window, and both accept the same number format:
 
 - One number per line, or numbers separated by commas.
 - International format without the leading `+` or `00`, for example `441234567890`.
