@@ -27,7 +27,7 @@ To open it, select **Data Browser** from the Control Panel menu.
 
     For Hearth's concepts, scopes, REST API and SDK, see the [**Hearth Documentation**](https://docs.connexcs.com/hearth/). The complete API reference is published as an OpenAPI document at [**hearth.connexcs.com/openapi.json**](https://hearth.connexcs.com/openapi.json).
 
-<img src= "/misc/img/db1.png" style="border: 2px solid #4472C4; border-radius: 8px;">|
+<img src= "/misc/img/db1.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ## Key Features
 
@@ -78,7 +78,7 @@ graph LR
 1. Log in to the ConnexCS Control Panel.
 2. Select **Data Browser** from the Control Panel menu.
 3. The sidebar on the left lists your data sources: **CDR**, **Key Value** and **Hearth**.
-<img src= "/misc/img/db2.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/misc/img/db2.png" width="400" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ### Step 2: Query Your Call Detail Records
 
@@ -151,28 +151,28 @@ See [Results and Editing Rows](#results-and-editing-rows) for cells that can't b
 !!! warning "Write access required"
     You need the `api:write` scope to create databases and tables or upload data.
 
-1. Right-click **Hearth** and select `Create database`.<br><img src= "/misc/img/db8.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
-2. Enter a lowercase name that starts with a letter.<br><img src= "/misc/img/db11.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
-3. Right-click the new database and select `Create table`. In the table designer, add your columns, choose a **Primary key**, and add any indexes or foreign keys.<br><img src= "/misc/img/db12.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br> <img src= "/misc/img/db13.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+1. Right-click **Hearth** and select `Create database`.<br><img src= "/misc/img/db8.png" width= "500" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+2. Enter a lowercase name that starts with a letter.<br><img src= "/misc/img/db11.png" width= "300" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+3. Right-click the new database and select `Create table`. In the table designer, add your columns, choose a **Primary key**, and add any indexes or foreign keys.<br><img src= "/misc/img/db12.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;"></br> <img src= "/misc/img/db13.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 4. Click :material-plus: **`Add column`** to add a row for each column. Click **X** at the end of a row to remove it.
-   + **Name**: The column name, for example `id_1`.
-   + **Type**: The kind of data the column holds. See [Column Types](#column-types). A column's type can't be changed after the table is created.
-   + **Size**: The maximum length for `varchar` columns, for example `255`. For `numeric` columns, it sets the precision and scale. Types that don't take a size show **—**.
-   + **Required**: When selected, every row must have a value in this column. Primary key columns are always required, so this box is selected and greyed out for them.
-   + **Auto**: Auto-numbered. The database fills in the next number for each new row. Only available for integer types (`int2`, `int4`, `int8`). Auto-numbered columns can't be edited in the results grid.
-   + **Key**: Makes the column part of the table's primary key, which identifies each row. Select **Key** on more than one column to create a composite key, where the combination of values must be unique. Primary key columns can't be edited in the results grid.
-   + **Default**: The value used when a new row doesn't supply one.
-    :material-menu-right: `No default`- The column is left empty (or must be supplied, if **Required**).<br>
-    :material-menu-right: `Value`- Enter a fixed default value in the box that appears, for example `false`.
+      + **Name**: The column name, for example `id_1`.
+      + **Type**: The kind of data the column holds. See [Column Types](#column-types). A column's type can't be changed after the table is created.
+      + **Size**: The maximum length for `varchar` columns, for example `255`. For `numeric` columns, it sets the precision and scale. Types that don't take a size show **—**.
+      + **Required**: When selected, every row must have a value in this column. Primary key columns are always required, so this box is selected and greyed out for them.
+      + **Auto**: Auto-numbered. The database fills in the next number for each new row. Only available for integer types (`int2`, `int4`, `int8`). Auto-numbered columns can't be edited in the results grid.
+      + **Key**: Makes the column part of the table's primary key, which identifies each row. Select **Key** on more than one column to create a composite key, where the combination of values must be unique. Primary key columns can't be edited in the results grid.
+      + **Default**: The value used when a new row doesn't supply one.
+        :material-menu-right: `No default`- The column is left empty (or must be supplied, if **Required**).<br>
+        :material-menu-right: `Value`- Enter a fixed default value in the box that appears, for example `false`.
 
     !!! warning "Plan columns up front"
         Hearth can't rename columns, change a column's type, or remove a default once it's set. Make sure each column is right before you click **`Create table`**.
 
 5. **Indexes**: Indexes make filtering and sorting on those columns faster. Click :material-plus: **`Add index`** to add one.
 
-   + **Columns**: The column or columns the index covers. Select several columns to index them together, for example `id_1` and `id_2`.
-   + **Index name**: The name of the index. A name is suggested from the table and columns, for example `phone_numbers_id_1_id_2_key`.
-   + **Unique**: When selected, no two rows can have the same values in the indexed columns. Hearth refuses any insert or edit that would create a duplicate.
+      + **Columns**: The column or columns the index covers. Select several columns to index them together, for example `id_1` and `id_2`.
+      + **Index name**: The name of the index. A name is suggested from the table and columns, for example `phone_numbers_id_1_id_2_key`.
+      + **Unique**: When selected, no two rows can have the same values in the indexed columns. Hearth refuses any insert or edit that would create a duplicate.
    + **X**: Removes the index.
 
 6. **Foreign Keys**: Foreign keys link columns to another table in the same database, so a row can only point at a row that exists there. Click :material-plus: **`Add foreign key`** to add one, then choose what happens when the referenced row is deleted:
@@ -188,31 +188,31 @@ See [Results and Editing Rows](#results-and-editing-rows) for cells that can't b
 
 7. **Column Types**
 
-   + **`text`**: Text of any length. Example: `Customer notes`
-   + **`varchar`**: Text with a maximum length, set in **Size**. Example: `+14155550123` (size `20`)
-   + **`boolean`**: True or false. Example: `true`
-   + **`int2`**: Small whole number, from -32,768 to 32,767. Example: `120`
-   + **`int4`**: Whole number, from about -2.1 billion to 2.1 billion. Example: `250000`
-   + **`int8`**: Large whole number, up to about ±9.2 quintillion. Use it for IDs and counters that can grow large. Example: `9876543210`
-   + **`float4`**: Decimal number with about 6 digits of precision. Values are approximate. Example: `3.14159`
-   + **`float8`**: Decimal number with about 15 digits of precision. Values are approximate. Example: `0.000123456789`
-   + **`numeric`**: Exact decimal number. Set the precision (total digits) and scale (digits after the decimal point). Use it for money and rates. Example: `0.0125`
-   + **`date`**: A calendar date, with no time. Example: `2026-12-09`
-   + **`time`**: A time of day, with no date. Example: `14:30:00`
-  + **`timestamp`**: A date and time, with no time zone. Example: `2026-12-09 14:30:00`
-   + **`timestamptz`**: A date and time with a time zone, stored as an exact moment. Example: `2026-12-09 14:30:00+05:30`
-   + **`uuid`**: A universally unique identifier. Example: `550e8400-e29b-41d4-a716-446655440000`
-   + **`jsonb`**: JSON data, such as an object or array. Example: `{"country": "IN", "active": true}`
-   + **`bytea`**: Raw binary data, such as files or encoded data.
+      + **`text`**: Text of any length. Example: `Customer notes`
+      + **`varchar`**: Text with a maximum length, set in **Size**. Example: `+14155550123` (size `20`)
+      + **`boolean`**: True or false. Example: `true`
+      + **`int2`**: Small whole number, from -32,768 to 32,767. Example: `120`
+      + **`int4`**: Whole number, from about -2.1 billion to 2.1 billion. Example: `250000`
+      + **`int8`**: Large whole number, up to about ±9.2 quintillion. Use it for IDs and counters that can grow large. Example: `9876543210`
+      + **`float4`**: Decimal number with about 6 digits of precision. Values are approximate. Example: `3.14159`
+      + **`float8`**: Decimal number with about 15 digits of precision. Values are approximate. Example: `0.000123456789`
+      + **`numeric`**: Exact decimal number. Set the precision (total digits) and scale (digits after the decimal point). Use it for money and rates. Example: `0.0125`
+      + **`date`**: A calendar date, with no time. Example: `2026-12-09`
+      + **`time`**: A time of day, with no date. Example: `14:30:00`
+      + **`timestamp`**: A date and time, with no time zone. Example: `2026-12-09 14:30:00`
+      + **`timestamptz`**: A date and time with a time zone, stored as an exact moment. Example: `2026-12-09 14:30:00+05:30`
+      + **`uuid`**: A universally unique identifier. Example: `550e8400-e29b-41d4-a716-446655440000`
+      + **`jsonb`**: JSON data, such as an object or array. Example: `{"country": "IN", "active": true}`
+      + **`bytea`**: Raw binary data, such as files or encoded data.
 
     !!! tip "Choosing a type"
-    + Use `numeric`, not `float4` or `float8`, for prices, rates and anything that must add up exactly.
-    + Use `timestamptz` rather than `timestamp` when users or servers are in different time zones.
-    + Use `int8` with **Auto** for an auto-numbered ID column.
+       + Use `numeric`, not `float4` or `float8`, for prices, rates and anything that must add up exactly.
+       + Use `timestamptz` rather than `timestamp` when users or servers are in different time zones.
+       + Use `int8` with **Auto** for an auto-numbered ID column.
 
-   1. Open the table and click **`Upload`**.
-   2. Choose a CSV or TSV file, check the column types, then map, review and upload the rows.
-   3. Click the share button next to the database to give other people **Can view** or **Can edit** access. <br><img src= "/misc/img/db14.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+      1. Open the table and click **`Upload`**.
+      2. Choose a CSV or TSV file, check the column types, then map, review and upload the rows.
+      3. Click the share button next to the database to give other people **Can view** or **Can edit** access. <br><img src= "/misc/img/db14.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 See [Hearth Databases and Tables](#hearth-databases-and-tables), [Uploading Data into a Hearth Table](#uploading-data-into-a-hearth-table) and [Sharing and Permissions](#sharing-and-permissions).
 
@@ -254,8 +254,8 @@ When a Hearth table is open, the toolbar shows the source (**Hearth**), the tabl
 + **`Share`**: Opens the sharing settings, where you choose who can view or edit. See [Sharing and Permissions](#sharing-and-permissions).
 + **Query syntax**: Hover over it for a quick reminder of the Hearth query parameters (`fields`, `sort` and `filter`). See [Querying Hearth Tables](#querying-hearth-tables).
 + **`Translate`**: Converts simple SQL into a Hearth query, or a Hearth query into SQL.<img src= "/misc/img/db17.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-+ **`cURL`**: Previews and copies the query as a `curl` command for the Hearth REST API.<img src= "/misc/img/db18.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-+ **`ScriptForge`**: Previews and copies the query as a ScriptForge script that uses `cxRest`.<br><img src= "/misc/img/db19.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
++ **`cURL`**: Previews and copies the query as a `curl` command for the Hearth REST API.<img src= "/misc/img/db18.png" width= "250" style="border: 2px solid #4472C4; border-radius: 8px;">
++ **`ScriptForge`**: Previews and copies the query as a ScriptForge script that uses `cxRest`.<br><img src= "/misc/img/db19.png" width= "250" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 + **`Run`**: Runs the query. You can also press **Ctrl + Enter**. While the query runs, the button changes to **`Cancel`**.
 
 See [Translate, cURL and ScriptForge](#translate-curl-and-scriptforge) for more on converting queries.
@@ -452,19 +452,19 @@ To reload the list, right-click **Key Value** and select `Refresh keys`. Close t
 
 ### Create a Database
 
-1. Right-click **Hearth** and select `Create database`. <br><img src= "/misc/img/db8.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+1. Right-click **Hearth** and select `Create database`. <br><img src= "/misc/img/db8.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 2. Enter a name:
     + Lowercase letters, digits and `_` only.
     + Must start with a letter.
     + Maximum 48 characters.
 
-<br><img src= "/misc/img/db11.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+<br><img src= "/misc/img/db11.png" width= "300" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 > **Note**: An account can have up to 10 databases by default.
 
 ### Create a Table
 
-Right-click a database and select `Create table`. <br><img src= "/misc/img/db12.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+Right-click a database and select `Create table`. <br><img src= "/misc/img/db12.png" width= "300" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 The table designer opens, where you can configure:
 
 + **Columns**: Set the name, type, **Required**, **Default**, **Primary key** and **Auto-numbered** (integers only). Some types also have length, precision or scale.
@@ -522,9 +522,9 @@ Open the table and click **`Upload`** in the toolbar, or right-click the table a
 
 | Level | Who can access |
 |---|---|
-| **Private: specific people** | Only the people you add, each with **Can view** or **Can edit**. <br><img src= "/misc/img/db45.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>|
-| **Everyone in your organisation** | Every user in this account.<br><img src= "/misc/img/db46.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br> |
-| **All Hearth users** | Every logged-in Hearth user. <br><img src= "/misc/img/db47.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>|
+| **Private: specific people** | Only the people you add, each with **Can view** or **Can edit**. <br><img src= "/misc/img/db45.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;"></br>|
+| **Everyone in your organisation** | Every user in this account.<br><img src= "/misc/img/db46.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;"></br> |
+| **All Hearth users** | Every logged-in Hearth user. <br><img src= "/misc/img/db47.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;"></br>|
 
 !!! info "Integrations"
     **Integrations** (service accounts) only get what you grant them here, even when the database is shared with everyone.
@@ -657,6 +657,6 @@ Click **`Ask AI`** in the toolbar to open the AI agent and your conversations. A
 | **Not supported by Hearth, ignored:** | A grid filter Hearth can't express (such as `OR`) was skipped. |
 | **This change isn't available on this server (cp-api doesn't forward it)** | The Control Panel's API doesn't support that Hearth action on this deployment yet. |
 | **The query took longer than 60 seconds** | Narrow the CDR query by date (`dt`) or add a smaller `LIMIT`. |
-| **…already has tables. Hearth only restores into a new or empty database** | Choose a new database name for the restore. |
+| **already has tables. Hearth only restores into a new or empty database** | Choose a new database name for the restore. |
 
 For anything about Hearth itself (scopes, tokens, the REST API, error codes), see the [**Hearth Documentation**](https://docs.connexcs.com/hearth/).
