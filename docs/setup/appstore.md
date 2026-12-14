@@ -32,7 +32,8 @@ The App Store serves as a package registry where applications can be published, 
 4. **App Store Sections**:
    1. **Anvil Store**: It's the modern application marketplace for Anvil-based applications. It provides access to **Marketplace applications**, **Installed applications**, and **Your published packages**.
 
-> Note: The Classic Store is maintained for legacy applications and backward compatibility.
+!!! warning "Classic Store retirement"
+    The **Classic Store** is being retired and is no longer maintained. Move any apps you installed from the Classic Store to the **Anvil Store** to get the latest versions. See [Migrating from the Classic Store](#migrating-from-the-classic-store).
 
 ## Navigation
 
@@ -107,6 +108,18 @@ The Installed Apps page includes the following components.
       * Update status
 
 4. **Update Status**: Installed applications indicate whether updates are available *Up to Date/Update Available*.
+
+### Migrating from the Classic Store
+
+If you see a notice that the Classic Store is being retired, reinstall each Classic Store app from the Anvil Store.
+
+1. Navigate to **Setup :material-menu-right: App Store** and open the **Anvil Store** tab.
+2. Open **Marketplace**, find the app, and click **`Install`**.
+3. Open **Installed Apps**, check the app's configuration, and confirm it works as expected.
+4. Open the **Classic Store** tab and uninstall the old version of the app.
+
+!!! tip "Install before you uninstall"
+    Install and test the Anvil Store version **before** you uninstall the Classic Store version. Both can be installed at the same time, so your users don't lose service during the switch.
 
 ### My Packages
 
