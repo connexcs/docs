@@ -24,13 +24,13 @@
 
 ### Step 1: Open the Jobs Page
 
-1. Navigate to **Setup :material-menu-right: Information :material-menu-right: Jobs** in the **Control Panel** (address `/setup/information/job3`). <br><img src="/apps/img/newjobs1.png" alt="ConnexCS Jobs page showing the queue tabs, Search box, and jobs list" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+1. Navigate to **Setup :material-menu-right: Information :material-menu-right: Jobs** in the **Control Panel** (address `/setup/information/job3`). <br><img src="/setup/img/newjobs1.png" alt="ConnexCS Jobs page showing the queue tabs, Search box, and jobs list" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 2. Select a queue tab across the top. The first queue opens by default.
 
 3. Type in **Search** to filter that queue. The list updates as you type.
 
-4. Click **:material-refresh:** (refresh) to fetch the latest jobs. Switching tabs reuses what was already loaded, so refresh when you need current data. <br><img src="/apps/img/newjobs2.png" alt="ConnexCS Jobs search and refresh" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+4. Click **:material-refresh:** (refresh) to fetch the latest jobs. Switching tabs reuses what was already loaded, so refresh when you need current data. <br><img src="/setup/img/newjobs2.png" alt="ConnexCS Jobs search and refresh" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 5. Click a job's **ID** to open its details window. The header shows the job name, a coloured state badge, and the job number (for example, `ds_set_state`, **failed**, `#27114`). The window has five tabs:
 
@@ -48,7 +48,7 @@
 
         In the example, the `ds_set_state` job on the **c4** queue failed with `10 Failed to Complete` after using all 4 of its attempts, so it won't run again.
 
-        <img src="/apps/img/newjobs3.png" alt="Job details window showing the Overview tab with Job Info, Timing, Attempts, Scheduling and Locks, and Failure panels" style="border: 2px solid #4472C4; border-radius: 8px;">
+        <img src="/setup/img/newjobs3.png" alt="Job details window showing the Overview tab with Job Info, Timing, Attempts, Scheduling and Locks, and Failure panels" style="border: 2px solid #4472C4; border-radius: 8px;">
 
     === "Data"
 
@@ -56,17 +56,17 @@
 
         - **Overview**: A structured summary of the input. For **Send** jobs this shows To, Template, Subject, and Account ID. For other queues, it shows **No structured overview available for this data**.
 
-            <img src="/apps/img/newjobs4.png" alt="Data tab Overview sub-tab showing No structured overview available for this data" style="border: 2px solid #4472C4; border-radius: 8px;">
+            <img src="/setup/img/newjobs4.png" alt="Data tab Overview sub-tab showing No structured overview available for this data" style="border: 2px solid #4472C4; border-radius: 8px;">
 
         - **Raw JSON**: The full input as JSON. In the example, the C4 job's data includes the `type`, `group`, and target `state`, and a `result` entry for each server with any `error` it returned (here, `JSON-RPC 404: destination not found`).
 
-            <img src="/apps/img/newjobs5.png" alt="Data tab Raw JSON sub-tab showing the job input with the server result and error message" style="border: 2px solid #4472C4; border-radius: 8px;">
+            <img src="/setup/img/newjobs5.png" alt="Data tab Raw JSON sub-tab showing the job input with the server result and error message" style="border: 2px solid #4472C4; border-radius: 8px;">
 
     === "Options"
 
         The **Options** tab shows the settings the job ran with, as JSON. In the example, `attempts: 4` allows four tries, and `backoff` waits a fixed 100 ms between them.
 
-        <img src="/apps/img/newjobs6.png" alt="Options tab showing backoff type fixed, delay 100, and attempts 4" style="border: 2px solid #4472C4; border-radius: 8px;">
+        <img src="/setup/img/newjobs6.png" alt="Options tab showing backoff type fixed, delay 100, and attempts 4" style="border: 2px solid #4472C4; border-radius: 8px;">
 
     === "Return Value"
 
@@ -74,17 +74,17 @@
 
         - **Overview**: A structured summary of the result. For **Send** jobs this shows the mail server's response, with **Envelope**, **Recipients**, and **EHLO** details. For other queues, it shows **No structured overview available for this return value**.
 
-            <img src="/apps/img/newjobs7.png" alt="Return Value tab Overview sub-tab showing No structured overview available for this return value" style="border: 2px solid #4472C4; border-radius: 8px;">
+            <img src="/setup/img/newjobs7.png" alt="Return Value tab Overview sub-tab showing No structured overview available for this return value" style="border: 2px solid #4472C4; border-radius: 8px;">
 
         - **Raw JSON**: The full result as JSON. A failed job produces no result, so it shows an empty object (`{}`).
 
-            <img src="/apps/img/newjobs8.png" alt="Return Value tab Raw JSON sub-tab showing an empty object" style="border: 2px solid #4472C4; border-radius: 8px;">
+            <img src="/setup/img/newjobs8.png" alt="Return Value tab Raw JSON sub-tab showing an empty object" style="border: 2px solid #4472C4; border-radius: 8px;">
 
     === "Raw JSON"
 
         The **Raw JSON** tab shows the whole job record in one place: `queue`, `id`, `seq`, `name`, `state`, `data`, options, results, and timings.
 
-        <img src="/apps/img/newjobs9.png" alt="Raw JSON tab showing the complete job record" style="border: 2px solid #4472C4; border-radius: 8px;">
+        <img src="/setup/img/newjobs9.png" alt="Raw JSON tab showing the complete job record" style="border: 2px solid #4472C4; border-radius: 8px;">
 
     Click **Copy JSON** at the bottom of any tab to copy the whole job to your clipboard, or **Close** to return to the list.
 
@@ -94,7 +94,7 @@
 
 Each tab across the top is one queue: **C4**, **Cdr-heuristics**, Cron**Cron-package**, and **Send**. **The server sends the list of queues, so an account may see more or fewer tabs.**
 
-<img src="/apps/img/newjobs10.png" alt="Different Jobs" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src="/setup/img/newjobs10.png" alt="Different Jobs" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 | Tab | What it holds | Where the work starts |
 |---|---|---|
@@ -108,7 +108,7 @@ The **Send** tab is the only tab with extra columns and a structured view in the
 
 ### Step 3: Read the Jobs List
 
-The list shows the newest jobs first, sorted by **Added At**. Columns marked *Hidden* can be switched on from the grid's column menu. <br><img src="/apps/img/jobs11.png" alt="Jobs grid column menu showing the available columns" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+The list shows the newest jobs first, sorted by **Added At**. Columns marked *Hidden* can be switched on from the grid's column menu. <br><img src="/setup/img/jobs11.png" alt="Jobs grid column menu showing the available columns" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 On the **Send** tab, the **Name** column shows an **Email** (blue) or **SMS** (green) badge. The **Email** column lists the recipient address, with several recipients separated by commas, and the **Subject** column shows the email's subject line.
 
@@ -210,7 +210,7 @@ Every job shows one of seven states, colour-coded in the list and the details wi
 
 ### Step 5: View Job Details
 
-1. Click a job's **ID**, or any **View** link, to open the details window. The header shows the job name, a coloured state badge, and the job number. <br><img src="/apps/img/jobs3.png" alt="Job details window showing the Overview, Data, Options, Return Value, and Raw JSON tabs" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+1. Click a job's **ID**, or any **View** link, to open the details window. The header shows the job name, a coloured state badge, and the job number. <br><img src="/setup/img/jobs3.png" alt="Job details window showing the Overview, Data, Options, Return Value, and Raw JSON tabs" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 2. Use the tabs to review the job:
 
