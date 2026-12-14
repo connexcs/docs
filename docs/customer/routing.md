@@ -175,9 +175,14 @@ The two options are mutually exclusive, so the UI hides Exclude once Lock is on.
 
 With Lock enabled, every carrier not in the lock list is already excluded, so a separate Exclude list would do nothing. If you excluded a carrier that's in the lock list, the two settings would contradict each other. Hiding Exclude prevents both cases.
 
-You could add a note to the docs:
-
 > **Note:** **Lock** and **Exclude** are mutually exclusive. When **Lock** is enabled, **Exclude** is hidden, because only the locked carriers can be used.
+
+!!! warning "Lock removes failover"
+    With **Lock** enabled, every call on the route goes only to the locked rate card(s). There is no failover to any other provider.
+
+    If the locked card can't route a destination, calls to it are rejected straight away with **503 No more routing available**.
+
+    Use **Lock** only when you need to pin traffic to a specific carrier, and check that the locked card covers all the destinations on the route before you save.
 
 !!! Info "Call Routing Process"
     ```mermaid
