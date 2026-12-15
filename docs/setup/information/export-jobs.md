@@ -51,65 +51,83 @@ This keeps job logic in one place and lets several scripts share it.
 
 3. Pass `processJob` to the job instead of defining the function inline.
 
-### Step 3: Get the Script ID With scriptForId
+### Step 3: Get the Script ID With `scriptForId`
 
-Importing the function isn't enough on its own. The job also needs to know which script to run, so you pass the script's ID.
+Importing the function isn't enough on its own. The job also needs to know which script to run, so you pass it the script's ID.
 
-1. Call **`scriptForId`** (also referred to as `scriptForUUID`) to get the ID of the script that should run.
-2. Use the returned ID inside the job.
+1. Call `scriptForId` to get the ID of the script that contains the job.
+2. Pass that ID to `cxJob.add`, together with the name of the exported process function.
 
-!!! Note "The script UUID is still required. It was removed from the older IDE, but jobs in the current IDE still need it."
+> **Note:** Jobs in the current IDE still need the script UUID. Always get it from `scriptForId` rather than hard-coding it.
 
-**`queue-job.js`**
+**process-job.js** (from Step 1)
+
+```js
+import { set } from 'cxRegistry'
+
+export async function processJob ({ resultKey, startedAt }) {
+  const finishedAt = Date.now()
+
+  const result = {
+    done: true,
+    startedAt,
+    finishedAt,
+    latencyMs: finishedAt - startedAt
+  }
+
+  await set(resultKey, result) // lets main() read the result back
+  return result                // shown as Return Value on the Jobs page
+}
+```
+
+**queue-job.js**
 
 ```js
 import cxJob from 'cxJob'
 import { get } from 'cxRegistry'
+import { scriptForId } from 'cxScript'            // ASSUMPTION: module name
+import { processJob } from './process-job.js'
 
 export const QUEUE = true
+export { processJob }                             // ASSUMPTION: the job is found by its exported name
 
 export async function main () {
-    const resultKey = `queue-test.${Date.now()}`
+  const resultKey = `queue-test.${Date.now()}`
+  const scriptUUID = await scriptForId()          // ASSUMPTION: no argument = current script
 
-    await cxJob.add(process.env.SCRIPTFORGE_UUID, 'processJob', { resultKey })
+  await cxJob.add(scriptUUID, 'processJob', {
+    resultKey,
+    startedAt: Date.now()
+  })
 
-    for (let i = 0; i < 30; i++) {
-        const result = await get(resultKey)
-        if (result) return result
-        await new Promise(resolve => setTimeout(resolve, 500))
-    }
+  for (let i = 0; i < 30; i++) {
+    const result = await get(resultKey)
+    if (result) return result
+    await new Promise(resolve => setTimeout(resolve, 500))
+  }
 
-    throw new Error('Timed out waiting for job')
-}
-
-export async function processJob ({ startedAt }) {
-    const finishedAt = Date.now()
-
-    return {
-        done: true,
-        startedAt,
-        finishedAt,
-        latencyMs: finishedAt - startedAt
-    }
+  throw new Error('Timed out waiting for job')
 }
 ```
 
-### Step 4: Export the Script ID for Use in Another File
+### Step 4: Use the Script ID in Another File
 
-1. In the script whose ID you need (for example, `script-id.js`), export the ID returned by `scriptForId`.
-2. Import it in the other file and use it in the job, the same way you imported `processJob`.
-3. Run the script and check that the script ID is returned.
-
-**`script-id.js`**: exports the script ID
-
-**`queue-job.js`**: imports `script-id.js` and returns its exports so you can check the ID
+If another file needs a script's ID, import `SCRIPT_ID` from that script, the same way you imported `processJob`. Here `./script-id.js` is the script whose ID you need.
 
 ```js
-import * as scriptId from './test.js'
+import { SCRIPT_ID } from './script-id.js'
 
 export async function main () {
-    return test.SCRIPT_ID
+  return SCRIPT_ID
 }
+```
+
+Run the script and check that the script ID is returned.
+
+To use the imported ID in a job, pass it to `cxJob.add` instead of calling `scriptForId()` in the same file:
+
+```js
+await cxJob.add(SCRIPT_ID, 'processJob', { resultKey, startedAt: Date.now() })
 ```
 
 ### Step 5: Check the Job Runs
