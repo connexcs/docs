@@ -105,10 +105,10 @@ export async function processJob ({ startedAt }) {
 **`queue-job.js`**: imports `script-id.js` and returns its exports so you can check the ID
 
 ```js
-import * as scriptId from './script-id.js'
+import * as scriptId from './test.js'
 
 export async function main () {
-    return scriptId
+    return test.SCRIPT_ID
 }
 ```
 

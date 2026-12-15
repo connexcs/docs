@@ -20,7 +20,6 @@
 
 - Each job belongs to a **queue** (for example, *Send*). Every queue has its own tab.
 - You can't create, edit, retry, or delete jobs on this page. The system creates jobs when something triggers them.
-- Jobs replaces the older **Jobs (Old)** page, which is still listed beside it for now.
 
 ### Step 1: Open the Jobs Page
 
