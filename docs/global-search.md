@@ -92,7 +92,7 @@ Start your search with one of these characters to search only one type of result
 | --- | --- | --- |
 | `>` | Actions | `> dark` <br><img src= "/misc/img/gs4.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>|
 | `?` | Documentation | `? billing` <br><img src= "/misc/img/gs5.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br> |
-| `#` | Records | `# 1024` <br><img src= "/misc/img/gs1.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>|
+| `#` | Records | `# 1024` <br><img src= "/misc/img/gs6.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>|
 
 ## Pasting a Value
 
@@ -114,7 +114,7 @@ Type `>` (or search for an action by name) to run Control Panel commands from th
 * **Expand or collapse the side menu**, **Copy app version**.
 * **Open authorization portal**, **Open compliance checklist** (when you have one), and **Log out**.
   
-gs8
+<img src= "/misc/img/gs8.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 !!! note "Available actions"
     The actions you see depend on the design (classic or new) you are using.
