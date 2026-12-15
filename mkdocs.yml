@@ -295,6 +295,7 @@ nav:
     - ConnExamine: connexamine.md
     - ConnexCS Centralized Authentication: centralized-authentication.md
     - ConnexCS Terminal: cliterminal.md
+    - Global Search: global-search.md
 
   - Customer Portal:
     - Dashboard: customer-portal/cp-dashboard.md
