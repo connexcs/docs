@@ -476,3 +476,44 @@ Agents are ranked by the **number of answered calls**, making it easy to compare
 
 ⚠️ Note: This is a basic PBX queueing feature.
 For advanced contact center capabilities (campaigns, scripts, leadsets), refer to the [Contact Center](/customer-portal/cp-contact-center/) (Apps Platform).
+
+## List
+
+The **List** tab shows all the call-center queues on your account. Each row is one queue, so you can review its settings at a glance, open it to edit, or create a new one. <br><img src= "/class5/img/callcenterlist.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+
+* Click **:material-plus:** to create a new queue. [Click here](/class5/call-center/#steps-to-create-a-call-center) for all the steps.
+* Click a queue's **Name** to open and edit it.
+* Select one or more queues and click **:material-delete:** to delete them.
+* Click **:material-refresh:** to reload the list.
+* Use **Search**, the column **Filters** and the column menu (**⋮**) to find and sort queues.
+
+!!! tip "Show or hide columns"
+    Click **Columns** on the right side of the grid to choose which columns are shown and drag them to change their order. Some columns are hidden by default.
+
+### Columns
+
+| Column | Description |
+| --- | --- |
+| **Name** | The name of the queue. Click it to open the queue. |
+| **Customer** | The customer account the queue belongs to. |
+| **Extension** | The extension number callers dial to reach the queue. |
+| **PBX Server** | The Class 5 (PBX) server that hosts the queue, for example *London (UK)*. |
+| **Class 4 Server** | The Class 4 (SIP switch) server that carries calls to and from the queue. |
+| **Strategy** | How calls are distributed to agents, for example `ring-all` (ring every available agent at once), `longest-idle-agent`, `round-robin`, `top-down`, `agent-with-least-talk-time`, `agent-with-fewest-calls`, `sequentially-by-agent-order` or `random`. |
+| **MOH Sound** | The music on hold that callers hear while they wait in the queue. |
+| **Time Base Score** | Where a caller's waiting time is counted from. `queue` counts from when the caller entered this queue. `system` counts from when the call first reached the system, so callers transferred from another queue keep their place. |
+| **Max Wait Time** | The longest time, in seconds, a caller can wait in the queue before leaving it. `0` means no limit. |
+| **Max Wait Time With No Agent** | How long, in seconds, the queue can have no available agents before waiting callers are taken out of it. `0` means no limit. |
+| **Max Wait Time With No Agent (Time Reached)** | How long, in seconds, a new caller is allowed to stay in the queue after the *Max Wait Time With No Agent* limit has already been reached. |
+| **Agent No-Answer Status** | The status given to an agent who does not answer an offered call, for example *On Break*, so the queue stops offering them calls. |
+| **Tier Rules Apply** | Whether tier rules are used. When enabled, calls are offered to agents in higher tiers (levels) first, and to lower tiers only after a wait. |
+| **Tier Rule Wait Second** | How long, in seconds, a call waits before it is offered to agents in the next tier. |
+| **Tier Rule Wait Multiply Level** | When enabled, the *Tier Rule Wait Second* time is multiplied by the tier level, so lower tiers wait longer before receiving calls. |
+| **Tier Rule No Agent No Wait** | When enabled, a call skips the wait and moves straight to the next tier if the current tier has no available agents. |
+| **Discard Abandoned After** | How long, in seconds, an abandoned caller (one who hung up) is kept in the queue. A caller who calls back within this time can keep their original position. |
+| **Abandoned Resume Allowed** | Whether a caller who abandoned the queue and calls back within *Discard Abandoned After* gets their original position back. |
+| **Failover Destination** | Where a call is sent when it leaves the queue without being answered, for example after the maximum wait time is reached. |
+| **Failover Destination Type** | The type of failover destination, for example an extension, IVR, voicemail or external number. |
+| **Record Template** | The file path and naming pattern used to record queue calls. Leave it empty to turn recording off. |
+| **Created At** | When the queue was created. |
+| **Updated At** | When the queue was last changed. |
