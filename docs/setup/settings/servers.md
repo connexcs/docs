@@ -59,6 +59,39 @@ Delivery is within 5 minutes.
 
     It's difficult for us to consider any reactivation problems critical if you persistently top-up only enough credit to cover you for the next day.
 
+### Add a Server
+
+1. Login to your **Control Panel**.
+
+2. Navigate to **Setup :material-menu-right: Settings :material-menu-right: Servers**.
+
+3. Click on the **Deploy Server** (blue `+` button).
+
+4. A window will appear with the following fields:
+
+      1. **Location**: Select the region or data centre where the server will be deployed. Choose a location close to your customers or carriers to reduce latency.
+
+      2. **Type**: Choose the type of server to deploy: **SIP Switch** (handles SIP signalling such as call setup, routing and teardown) or **RTP Server** (handles media, the audio stream of the call). <br>**The note under this field shows whether each server type is available in the selected location.**</br>
+
+      3. **Server Name**: Enter a unique name for the server, for example `mycompany-switch-01`.
+
+      4. **Channels**: Pick the channel tier for the server. A channel is one concurrent call, so this sets how many calls the server can handle at the same time. The selected tier sets the server's **minimum monthly charge**:
+
+        | Channels | Minimum per month |
+        | --- | --- |
+        | 0 – 500 | $20.00 USD |
+        | 501 – 1,000 | $30.00 USD |
+        | 1,001 – 1,500 | $40.00 USD |
+        | 1,501 – 2,000 | $60.00 USD |
+        | 2000+ | Contact us for a custom deployment |
+
+    !!! note "Billing"
+        The tier price is a monthly minimum. Usage above this minimum is billed per minute. Click **How does billing work?** in the window for more details.
+
+5. Click **`Deploy`** to create the server, or **`Cancel`** to close the window without saving.
+
+    <img src= "/setup/img/newserver.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;">
+
 ### Server Zone & Data Routing
 
 + **Deployment Zones**:
