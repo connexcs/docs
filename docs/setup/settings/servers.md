@@ -61,13 +61,20 @@ Delivery is within 5 minutes.
 
 ### Add a Server
 
-1.Login to your **Control Panel**.
+1. Login to your **Control Panel**.
+
 2. Navigate to **Setup :material-menu-right: Settings :material-menu-right: Servers**.
+
 3. Click on the **Deploy Server** (blue `+` button).
+
 4. A window will appear with the following fields:
+
    1. **Location**: Select the region or data centre where the server will be deployed. Choose a location close to your customers or carriers to reduce latency.
+
    2. **Type**: Choose the type of server to deploy: **SIP Switch** (handles SIP signalling such as call setup, routing and teardown) or **RTP Server** (handles media, the audio stream of the call). <br>**The note under this field shows whether each server type is available in the selected location.**</br>
+
    3. **Server Name**: Enter a unique name for the server, for example `mycompany-switch-01`.
+
    4. **Channels**: Pick the channel tier for the server. A channel is one concurrent call, so this sets how many calls the server can handle at the same time. The selected tier sets the server's **minimum monthly charge**:
 
     | Channels | Minimum per month |
@@ -83,7 +90,7 @@ Delivery is within 5 minutes.
 
 5. Click **`Deploy`** to create the server, or **`Cancel`** to close the window without saving.
 
-    <img src= "/setup/img/newserver.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+    <img src= "/setup/img/newserver.png" width= "600" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ### Server Zone & Data Routing
 
