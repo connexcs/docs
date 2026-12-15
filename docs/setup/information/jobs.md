@@ -108,7 +108,7 @@ The **Send** tab is the only tab with extra columns and a structured view in the
 
 ### Step 3: Read the Jobs List
 
-The list shows the newest jobs first, sorted by **Added At**. Columns marked *Hidden* can be switched on from the grid's column menu. <br><img src="/setup/img/jobs11.png" alt="Jobs grid column menu showing the available columns" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+The list shows the newest jobs first, sorted by **Added At**. Columns marked *Hidden* can be switched on from the grid's column menu. <br><img src="/setup/img/newjobs11.png" alt="Jobs grid column menu showing the available columns" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 On the **Send** tab, the **Name** column shows an **Email** (blue) or **SMS** (green) badge. The **Email** column lists the recipient address, with several recipients separated by commas, and the **Subject** column shows the email's subject line.
 
@@ -210,7 +210,7 @@ Every job shows one of seven states, colour-coded in the list and the details wi
 
 ### Step 5: View Job Details
 
-1. Click a job's **ID**, or any **View** link, to open the details window. The header shows the job name, a coloured state badge, and the job number. <br><img src="/setup/img/jobs3.png" alt="Job details window showing the Overview, Data, Options, Return Value, and Raw JSON tabs" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+1. Click a job's **ID**, or any **View** link, to open the details window. The header shows the job name, a coloured state badge, and the job number. <br><img src="/setup/img/newjobs3.png" alt="Job details window showing the Overview, Data, Options, Return Value, and Raw JSON tabs" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 2. Use the tabs to review the job:
 

@@ -56,22 +56,61 @@ This keeps job logic in one place and lets several scripts share it.
 Importing the function isn't enough on its own. The job also needs to know which script to run, so you pass the script's ID.
 
 1. Call **`scriptForId`** (also referred to as `scriptForUUID`) to get the ID of the script that should run.
-
 2. Use the returned ID inside the job.
-
-    <!-- TODO: Add a confirmed scriptForId code sample: its exact name, where it's imported from, its arguments, and what it returns. -->
 
 !!! Note "The script UUID is still required. It was removed from the older IDE, but jobs in the current IDE still need it."
 
+**`queue-job.js`**
+
+```js
+import cxJob from 'cxJob'
+import { get } from 'cxRegistry'
+
+export const QUEUE = true
+
+export async function main () {
+    const resultKey = `queue-test.${Date.now()}`
+
+    await cxJob.add(process.env.SCRIPTFORGE_UUID, 'processJob', { resultKey })
+
+    for (let i = 0; i < 30; i++) {
+        const result = await get(resultKey)
+        if (result) return result
+        await new Promise(resolve => setTimeout(resolve, 500))
+    }
+
+    throw new Error('Timed out waiting for job')
+}
+
+export async function processJob ({ startedAt }) {
+    const finishedAt = Date.now()
+
+    return {
+        done: true,
+        startedAt,
+        finishedAt,
+        latencyMs: finishedAt - startedAt
+    }
+}
+```
+
 ### Step 4: Export the Script ID for Use in Another File
 
-1. In the script whose ID you need (for example, `hard.js`), export the ID returned by `scriptForId`.
-
+1. In the script whose ID you need (for example, `script-id.js`), export the ID returned by `scriptForId`.
 2. Import it in the other file and use it in the job, the same way you imported `processJob`.
-
 3. Run the script and check that the script ID is returned.
 
-<!-- TODO: Add a confirmed code sample for exporting and importing the script ID, and a screenshot of the IDE output. -->
+**`script-id.js`**: exports the script ID
+
+**`queue-job.js`**: imports `script-id.js` and returns its exports so you can check the ID
+
+```js
+import * as scriptId from './script-id.js'
+
+export async function main () {
+    return scriptId
+}
+```
 
 ### Step 5: Check the Job Runs
 

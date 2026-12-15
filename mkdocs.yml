@@ -230,7 +230,7 @@ nav:
             - STIR/SHAKEN Cert: setup/information/stir-shaken.md
             - Jobs:
                 - Jobs Overview: setup/information/jobs.md
-                - Export Jobs: setup/information/exportjobs.md
+                - Export Jobs: setup/information/export-jobs.md
         - Network Ping: setup/network-ping.md
 
     - Architecture:
