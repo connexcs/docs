@@ -96,16 +96,19 @@ Follow these steps to reset a Contact password:
 
 ### Access the Customer Portal
 
-You can open a customer's portal directly from the control panel, without their password. This is useful when a customer reports an issue or has a question about what they can see.
+You can open a customer's portal directly from the Control Panel, without their password. This is useful when a customer reports an issue or has a question about what they can see.
 
 To access the Customer Portal:
 
-1. Click the blue `down arrow` to the right of the Contact.
-2. Choose `Portal Login`.
+1. Click the blue **:material-chevron-down:** (down arrow) to the right of the Contact.
+2. Choose **`Impersonate`**.
+3. Choose the **Customer Portal domain** to sign in to. <img src= "/customer/img/impersonate.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
-The Customer Portal opens, signed in as that contact. You see exactly what the contact sees, and any changes you make apply to their account.
 
-!!! Note "Portal Login doesn't need the contact's password. You can also open a customer's portal from the dropdown next to the customer's name on the `Main` tab."
+The Customer Portal opens in a new tab, signed in as that contact. You see exactly what the contact sees, and any changes you make apply to their account.
+
+!!! note "No password required"
+    Impersonate doesn't need the contact's password. You can also open a customer's portal from the dropdown next to the customer's name on the **Main** tab.
 
 ## Internal Number Block
 
