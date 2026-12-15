@@ -228,7 +228,9 @@ nav:
             - Audit Log: setup/information/audit-log.md
             - Certificate: setup/information/certificate.md
             - STIR/SHAKEN Cert: setup/information/stir-shaken.md
-            - Jobs: setup/information/jobs.md
+            - Jobs:
+                - Jobs Overview: setup/information/jobs.md
+                - Export Jobs: setup/information/export-jobs.md
         - Network Ping: setup/network-ping.md
 
     - Architecture:
