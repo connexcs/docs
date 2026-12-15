@@ -190,7 +190,8 @@ For each Package there is an associated **Minimum Days** the package is valid fo
 
 + **Flags**: Configuration options used to enable or disable specific call processing behaviors or rules.
     + `Strip Stir Shaken`: Removes STIR/SHAKEN headers received from downstream before forwarding the call upstream.
-    + `Random`: When this option is enabled, calls will be distributed randomly across the configured DID destinations.  
+    + `Random`: When this option is enabled, calls will be distributed randomly across the configured DID destinations. 
+    + `Disable Topology Hiding`: Passes SIP headers such as Via, Record-Route and Contact through unchanged, exposing the internal network addresses that ConnexCS would otherwise hide. 
 
 ### Script Forge
 
