@@ -38,7 +38,7 @@ Some Fails aren't alarming, but be on the lookout for higher numbers in the thou
 | **Focus area** | The signal area that most needs attention. When every area is healthy, it shows **All signal areas are performing well**. |
 | **Last updated** | When the score was last calculated. |
 
-    * **Signal Areas**: Each signal area has a progress bar and a status such as **Good**. Hover over **?** next to a signal for more details.
+  * **Signal Areas**: Each signal area has a progress bar and a status such as **Good**. Hover over **?** next to a signal for more details.
 
 | Signal | What it checks |
 | --- | --- |
