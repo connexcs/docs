@@ -117,6 +117,41 @@ The **Servers** section provides an overview of deployed servers:
 
     For example, if an account is unpaid, the Status lists the server as "Expired."
 
+## Channels by Server
+
+**Channels by Server** shows how many channels (concurrent calls) each of your servers has used over time. Use it to spot busy periods, compare load across servers, and check whether a server is close to its channel capacity before you [resize](#resize-a-server) it.
+
+<img src= "/setup/img/channelsbyserver.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+### Graph
+
+The graph plots channels in use for each server, with one colored line per server.
+
+* **Time range**: Click **Last 24 Hours** or **Last 7 Days** to change the period shown.
+* **Refresh**: Click **:material-refresh:** to reload the latest data.
+* **Legend**: Shows which color belongs to which server.
+* **Tooltip**: Hover over the graph to see the channels in use at that time. It shows:
+    * The date and time.
+    * **Total**: Channels in use across all servers.
+    * Each server's channels in use out of its capacity, for example `115 / 1,000`.
+
+### Server Table
+
+The table below the graph summarises each server for the selected period:
+
+| Column | Description |
+| --- | --- |
+| **Server** | The server's name and IP address. The colored dot matches its line on the graph. |
+| **Peak** | The highest number of channels in use at the same time. |
+| **Average** | The average number of channels in use. |
+| **Capacity** | The server's maximum number of channels. |
+| **Peak Utilisation** | The peak as a percentage of capacity (**Peak** ÷ **Capacity**). |
+
+!!! tip "Planning a resize"
+    If a server's **Peak Utilisation** is regularly high, consider upgrading it to a higher channel tier. If it stays low, you may be able to downgrade it to reduce your minimum spend.
+
+    Downgrading within 30 days of an upgrade incurs a one-time downgrade fee. See [Resize a Server](#resize-a-server) for details.
+
 ## Clusters
 
 ### Overview
