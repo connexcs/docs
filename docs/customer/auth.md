@@ -223,9 +223,9 @@ To enable, click **:material-plus:** next to IP Authentication:
 
     All Codecs are enabled when the **Restricted** list is empty. Add codecs to the **Restricted** list to allow only those codecs.
 
-        1. In the **All Codecs** list, select the codecs you want to allow. Use **Enter Codec** to search for a codec.
-        2. Click **`To right >`** to move them to the **Restricted** list.
-        3. Click **`Save`**.
+    1. In the **All Codecs** list, select the codecs you want to allow. Use **Enter Codec** to search for a codec.
+    2. Click **`To right >`** to move them to the **Restricted** list.
+    3. Click **`Save`**.
 
     To remove a codec from the **Restricted** list, select it and click **`< To left`**. When the list is empty again, all codecs are enabled.
 
