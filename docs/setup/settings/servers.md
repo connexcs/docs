@@ -321,14 +321,47 @@ Click **`Actions`** to open the **Server Actions Menu**. The following actions a
 + Servers are deployed using consistent images.
 + Minimal state retention (no CDR data, persistent databases, or direct user interface access).
 
-### Resize Capacity
+### Resize Capacity (Resize a Server)
+
+You can **resize** a server to change its channel tier: **upgrade** to handle more concurrent calls, or **downgrade** to reduce your minimum spend.
+
+#### Resize Pricing
+
+When you resize a server, the new channel tier sets the server's **minimum monthly spend**. These are the same prices used when you [deploy a new server](#add-server).
+
+Usage above the minimum is billed per minute. For current pricing details, visit the [ConnexCS website](https://connexcs.com/pricing).
+
+#### Upgrades and Downgrades
+
+* **Upgrade**: Always free. There's no extra charge to move to a higher channel tier.
+* **Downgrade after 30 days**: Free, if your last upgrade was more than 30 days ago.
+* **Downgrade within 30 days**: A one-time **downgrade fee** is charged if you downgrade within 30 days of your last upgrade. The fee equals the minimum monthly spend of the server's current tier.
+
+!!! warning "Downgrade fee after upgrading"
+    If you upgrade a server and then downgrade it within 30 days, you pay a one-time downgrade fee. Only upgrade if you plan to keep the higher tier for at least 30 days.
+
+#### Server Resize Fields
+
+| Field | Description |
+| --- | --- |
+| **Last Resize** | How long ago the server was last resized. Use it to check whether you're still within the 30-day downgrade fee period. |
+| **Downgrade Fee** | The one-time charge you'd pay if you downgraded the server now. Shows zero once 30 days have passed since the last upgrade. |
+
+#### Account Balance Requirement
+
+To resize a server, your account balance must cover the total minimum monthly spend of **all your active servers**.
+
+!!! example "Example"
+    If you have three active servers, your account balance must be at least the combined minimum monthly spend of all three servers before you can resize any of them.
+
+If your balance is too low, top up your account in **Payments** before you resize.
 
 Use this to update the Channels for the selected server. The update will be active in 15 minutes.  
 
 !!! warning "Impact on services"
     If you increase Channels to 1001 or more, the server will reboot as soon as you click **`Save`**. All calls will stop, and the server can take up to 10 minutes to finish rebooting and begin services again.
 
-### Run Server Update
+#### Run Server Update
 
 **Update Mechanism**:
 
