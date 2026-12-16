@@ -29,6 +29,29 @@ This provider should have returned a 404 at least once for reliable data.
   The counter doesn't include SIP 200 responses for connected calls.
   This simplistic measurement can measure a carrier's ability to connect calls or a particular route: a connected call resets the counter, a failed call increments the counter by one.
 Some Fails aren't alarming, but be on the lookout for higher numbers in the thousands.
++ **Trust Score**: The **Trust Score** card rates how reliable and genuine a carrier's traffic is, based on its recent calls. Use it to spot carriers that may be faking answers, inflating call durations or routing calls poorly, before they affect your margins or customers. <br><img src= "/carrier/img/trustscorecarrier.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+
+| Field | Description |
+| --- | --- |
+| **Score** | A value out of 100 that combines all the signal areas below into one figure. A higher score means more trustworthy traffic. |
+| **Rating** | A label for the score, for example *Excellent*. |
+| **Focus area** | The signal area that most needs attention. When every area is healthy, it shows **All signal areas are performing well**. |
+| **Last updated** | When the score was last calculated. |
+
+  * **Signal Areas**: Each signal area has a progress bar and a status such as **Good**. Hover over **?** next to a signal for more details.
+
+| Signal | What it checks |
+| --- | --- |
+| **Response Consistency** | Whether the carrier responds to calls in a consistent way, without unusual or erratic SIP responses. |
+| **Network Agreement** | Whether the carrier's call results match what the wider network sees for the same destinations. |
+| **Route Directness** | Whether calls take a direct route to the destination rather than passing through unnecessary hops. |
+| **Signalling Health** | Whether the carrier's SIP signalling is well-formed and free of errors. |
+| **Verdict Stability** | Whether the carrier's trust assessment stays steady over time rather than swinging up and down. |
+| **Answer Integrity** | Whether answered calls are genuinely answered, for example no false answer supervision (FAS) or calls answered by the carrier itself. |
+
+!!! note "How the score is calculated"
+    * **Calls assessed** shows how many calls the score is based on.
+    * Scores refresh daily.
 
 !!! note "Consec fails and false positives"
     This mechanism can show false positives if the customer sends missed call traffic or calls wrong numbers.
