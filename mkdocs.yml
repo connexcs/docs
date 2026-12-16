@@ -317,7 +317,8 @@ nav:
     - Alert: customer-portal/cp-alert.md
     - Setup: 
         - Contracts: customer-portal/cp-contracts.md
-        - Documents: customer-portal/cp-documents.md    
+        - Documents: customer-portal/cp-documents.md
+    - Numbers List: customer-portal/cp-numbers-list.md    
     - Data Management: customer-portal/cp-data-management.md
     - Payment: customer-portal/cp-payment.md
     - Package: customer-portal/cp-package.md

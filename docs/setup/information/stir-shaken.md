@@ -1,7 +1,5 @@
 # STIR / SHAKEN Cert
 
-**Setup :material-menu-right: Information :material-menu-right: STIR/SHAKEN Cert**
-
 <details> <summary><strong>Document Metadata</strong></summary> <br>
 
 <strong>Category</strong>: Setup & Configuration → Information → STIR/SHAKEN Cert<br>
@@ -25,6 +23,8 @@
 <strong>Meta Description</strong>: Configure STIR/SHAKEN certificates in ConnexCS to authenticate outbound calls, assign attestation levels, and meet FCC and Ofcom compliance requirements.<br>
 
 </details>
+
+**Setup :material-menu-right: Information :material-menu-right: STIR/SHAKEN Cert**
 
 ## Overview
 
