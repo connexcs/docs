@@ -53,18 +53,23 @@ Click **:material-plus:** to the right of **Contacts**.
 
 * **Contact Type**: This field is only used for informational and organizational purposes; there is no additional function for it.
 
-* **Auto Generate Password**: Select this to have a password generated online and sent via email. Deselect the box to enter a password manually.
+* **Email OTP**: When enabled, the contact must enter a one-time password (OTP) sent to their email each time they log in to the Customer Portal. It's enabled by default.
+
+    !!! warning "Disabling Email OTP"
+        Disabling Email OTP reduces the security of the contact's login. You're asked to confirm before it's disabled, and the field is then shown in red in the form and the Contacts grid.
+
+* **Auto Generate & Email Password**: Select this to have a password generated and sent to the contact by email. Deselect the box to enter a password manually. This option only appears when adding a new contact.
 
     !!! Info "Login and Access Controls"
         1. Each contact can have their own login credentials.
         2. Actions taken by a contact are logged for accountability.
         3. Multiple logins help track system changes by different individuals.
 
-* **Public Notes**: Display on the Customer Portal and is  visible to customers.
+* **Public Notes**: Displayed on the Customer Portal and visible to customers.
 
-* **Private Notes**: Display in the Control Panel and its internal-only for administrative purposes.
+* **Private Notes**: Displayed in the Control Panel; it's internal-only for administrative purposes.
 
-* **Mobile Verified** and **Email Verified**: Manually set the status for each. Check in the Customer Details to confirm if the Mobile and Email are verified. Alternatively, the customer can do this in the Customer Portal.
+* **Mobile Verified** and **Email Verified**: Manually set the status for each. Check in the Contact Details to confirm if the Mobile and Email are verified. Alternatively, the customer can do this in the Customer Portal.
 
 * **IP Whitelist**: Applies to Contacts accessing the Customer Portal.
     * **If IP whitelisting is configured**:
@@ -72,6 +77,13 @@ Click **:material-plus:** to the right of **Contacts**.
         * Login attempts from non-whitelisted IP addresses will be denied.
     * **If no IP restriction is configured**: The contact may log in from any IP address.
     * **Purpose**: This restriction secures customer-level access to the portal.
+
+!!! note "Two-Factor Authentication (TFA)"
+    The contact's TFA status (enabled or disabled) is shown in the **TFA** column of the **Contacts grid**.
+
+    If TFA is enabled, you can **Disable** it, for example when a contact loses access to their authenticator app. You're shown a security warning and asked to confirm before it's disabled, as this removes a layer of protection from the contact's login.
+
+    The same TFA status is also shown and updated in the **User** and **Reseller User** grids.
 
 <img src= "/customer/img/maincontactdetailsnew.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
