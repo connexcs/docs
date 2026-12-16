@@ -83,8 +83,6 @@ Click **:material-plus:** to the right of **Contacts**.
 
     If TFA is enabled, you can **Disable** it, for example when a contact loses access to their authenticator app. You're shown a security warning and asked to confirm before it's disabled, as this removes a layer of protection from the contact's login.
 
-    The same TFA status is also shown and updated in the **User** and **Reseller User** grids.
-
 <img src= "/customer/img/maincontactdetailsnew.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 Click **`Save`** to add the Contact.
