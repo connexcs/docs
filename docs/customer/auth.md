@@ -215,12 +215,13 @@ To enable, click **:material-plus:** next to IP Authentication:
         Ensure that the CLI Authentication flag is consistently added to the IP configuration across all customers sharing the same IP address.
         This is crucial for the system to correctly apply the CLI-based routing logic.
 
-        + **Intercept Reinvite**: ConnexCS answers mid-call re-INVITEs itself instead of passing them on, which stops dropped calls when the customer's equipment doesn't support re-INVITEs.
-        + **Intercept Reinvite (488)**: ConnexCS rejects mid-call re-INVITEs with a `488 Not Acceptable Here` response, so the call continues with its current media.
+    + **Intercept Reinvite**: ConnexCS answers mid-call re-INVITEs itself instead of passing them on, which stops dropped calls when the customer's equipment doesn't support re-INVITEs.
+    
+    + **Intercept Reinvite (488)**: ConnexCS rejects mid-call re-INVITEs with a `488 Not Acceptable Here` response, so the call continues with its current media.
 
 === "Codecs"
 
-        All Codecs are enabled when the **Restricted** list is empty. Add codecs to the **Restricted** list to allow only those codecs.
+    All Codecs are enabled when the **Restricted** list is empty. Add codecs to the **Restricted** list to allow only those codecs.
 
         1. In the **All Codecs** list, select the codecs you want to allow. Use **Enter Codec** to search for a codec.
         2. Click **`To right >`** to move them to the **Restricted** list.
