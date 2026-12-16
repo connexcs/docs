@@ -16,31 +16,75 @@ The ConnexCS **Dashboard** provides a real-time overview of active customers, ch
 
 ## Overview
 
-+ Displays a summary of Live Channels, Active Customers, Carriers, and Rate Cards.
+The **Dashboard** is the first page you see after logging in. It gives you a real-time summary of your system, including live channel usage, account totals, peak traffic and live call flows.
 
-+ Quick access to essential functions.
-
-+ For detailed account activities, use the **Menu** System on the left.
++ Summary cards show **Live Channels**, **Customers**, **Carriers** and **Rate Cards** at a glance.
++ Live sections update in real time, marked with a green **Live** badge.
++ For detailed account activities, use the **Menu** on the left.
 
 <img src= "/misc/img/dash1.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
+### Summary Cards
+
+The four cards at the top of the Dashboard show your account totals:
+
+| Card | Description |
+| --- | --- |
+| **Live Channels** | The number of channels currently in use, out of your total channel capacity (for example, `0 / 1,000`). The gauge shows usage as a percentage. |
+| **Customers** | The total number of customers on your account. |
+| **Carriers** | The total number of carriers on your account. |
+| **Rate Cards** | The total number of rate cards on your account. |
+
+#### Live Channels per Server (Total Servers Channels Utilization (Used/Total Allowed) in %)
+
+Hover over the gauge on the **Live Channels** card to see a breakdown by server:
+
+* **Total Servers**: The number of servers on your account.
+* **Overall usage**: Channels in use out of total capacity, with the highest usage in the last 30 days (**30D Peak**).
+* **Per server**: Each server's channels in use, its channel limit, usage percentage and 30-day peak, with a bar showing how full it is.
+
+<img src= "/misc/img/dash7.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+### 7D Peak
+
+Shows the highest traffic on your system in the last 7 days:
+
+* **CPS**: The highest number of calls per second, with the date it happened.
+* **Channels**: The highest number of channels in use at the same time, with the date it happened.
+
 ### Channels
 
-Table view of active channels for **Customers**, **Carriers** and **DIDs** sorted by Channels in Use (highest and lowest).
+A table of active channels, split into three tabs:
+
+* **Customers**: Channels in use by each customer.
+* **Carriers**: Channels in use by each carrier.
+* **DIDs**: Channels in use by each DID.
+
+Each tab is sorted by channels in use. When there is no traffic, the tab shows a message such as *No active customer channels*.
 
 ### Live Channels
 
-Displays the number of active channels in real time through a **Graph**.
+Shows the number of active channels in real time on a **Graph**. Use the buttons at the top right of the section to change the view:
 
-### Graphs
+| Option | Description |
+| --- | --- |
+| **Legacy view** | Shows the live channels graph in the previous Dashboard design. |
+| **C4** | Shows live channels on your **Class 4** (SIP switch) servers. |
+| **C5** | Shows live channels on your **Class 5** (PBX) servers. |
 
-With this new feature, you can view parameters:
+When **C5** is selected, use the dropdown to choose how the channels are grouped:
 
-+ **Channels** (historical data).
-+ **CPS** (calls per second).
-+ **Customer/Provider Spend**
-+ **Profit** (daily stats on profit and loss, good for analysis).
-+ **Registration Count** (currently registered end-points).
+* **Group by Server**: Shows channels for each Class 5 server.
+* **Group by ID**: Shows channels for each ID.
+
+When there are no active channels, the section shows a message such as *No C5 channels right now*.
+
+### Customer / Provider Flow
+
+Shows how live calls flow from your customers to your providers (carriers) in real time. Use it to see which customers are sending traffic and which carriers it is being routed to.
+
+* Click **:material-fullscreen:** to expand the section to full screen.
+* When there are no live calls, the section shows *No active flows*.
 
 !!! Note "**This information is available for 7 days**"
 
