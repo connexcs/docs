@@ -130,7 +130,7 @@ To enable, click **:material-plus:** next to IP Authentication:
 === "Basic"
 
     + **IP/CIDR**: Enter specific IPs or use CIDR notation to specify an entire subnet.<br>**FQDN can be used for Ingress-only switches.** You can assign multiple IPs.
-    + **Switch Direction**: The available options are from the perspective of the customer switch (PBX, dialer, etc), and describe how that switch interacts with the ConnexCS switch. For switches that send and receive calls from ConnexCS, there should be separate entries for each direction. Two types of switches are as follows:    
+    + **Endpoint Direction**: The available options are from the perspective of the customer switch (PBX, dialer, etc), and describe how that switch interacts with the ConnexCS switch. For switches that send and receive calls from ConnexCS, there should be separate entries for each direction. Two types of switches are as follows:    
         
         :material-menu-right: **This endpoint receives calls**. This switch *receives* calls from ConnexCS. (Note: When selected, this gives the option of using the FQDN rather than the switch IP.)
         
@@ -215,9 +215,18 @@ To enable, click **:material-plus:** next to IP Authentication:
         Ensure that the CLI Authentication flag is consistently added to the IP configuration across all customers sharing the same IP address.
         This is crucial for the system to correctly apply the CLI-based routing logic.
 
+        + **Intercept Reinvite**: ConnexCS answers mid-call re-INVITEs itself instead of passing them on, which stops dropped calls when the customer's equipment doesn't support re-INVITEs.
+        + **Intercept Reinvite (488)**: ConnexCS rejects mid-call re-INVITEs with a `488 Not Acceptable Here` response, so the call continues with its current media.
+
 === "Codecs"
 
-    All Codecs are supported unless specifically set as **`Restricted`** here.
+        All Codecs are enabled when the **Restricted** list is empty. Add codecs to the **Restricted** list to allow only those codecs.
+
+        1. In the **All Codecs** list, select the codecs you want to allow. Use **Enter Codec** to search for a codec.
+        2. Click **`To right >`** to move them to the **Restricted** list.
+        3. Click **`Save`**.
+
+    To remove a codec from the **Restricted** list, select it and click **`< To left`**. When the list is empty again, all codecs are enabled.
 
     <img src= "/customer/img/codecs.png" width= "600" style="border: 2px solid #4472C4; border-radius: 8px;"> 
 
