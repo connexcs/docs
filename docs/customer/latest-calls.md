@@ -56,3 +56,11 @@ To simulate a call:
      2. To know more about Billing [click here](https://docs.connexcs.com/billing/).
      3. To know more about Logs [click here](https://docs.connexcs.com/logging/#searching-the-logs).
      4. To know more about Graphs [click here](https://docs.connexcs.com/customer-portal/cp-dashboard/#graphs).
+
+!!! note "Class 5 and RTP Server mapping"
+    The call details now show which servers handled the call:
+
+    * **Class 5 Server**: The Class 5 (PBX) server that processed the call, for example for IVR, queues or conferences.
+    * **RTP Server**: The RTP server that carried the call's media (audio).
+
+    Use this to see where a call was processed and to troubleshoot media or latency issues. <br><img src="/customer/img/rtpandclass5.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
