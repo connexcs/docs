@@ -8,7 +8,7 @@
 <strong>Time Required</strong>: Approximately 30–60 minutes<br>
 <strong>Prerequisites</strong>: Active ConnexCS account with access to the Customer module; familiarity with call-detail records (CDRs) and basic reporting metrics<br>
 <strong>Related Topics</strong>: <a href="https://docs.connexcs.com/customer/stats/">Customer – Stats</a>, <a href="https://docs.connexcs.com/report/">Reports</a><br>
-<strong>Next Steps</strong>: <a href="https://docs.connexcs.com/customer/custom-reports/#steps-to-generate-custom-reports">Generate a Custom Report</a>, <a href="https://docs.connexcs.com/customer/custom-reports/#types-of-report">Select Report Type: USA Rate Center / DID as CLI / Group by Tech Prefix</a><br>
+<strong>Next Steps</strong>: <a href="https://docs.connexcs.com/customer/custom-reports/#steps-to-generate-custom-reports">Generate a Custom Report</a>, <a href="https://docs.connexcs.com/customer/custom-reports/#types-of-report">Select Report Type: USA Rate Center / DID as CLI / DTMF</a><br>
 
 </details>
 
@@ -78,8 +78,8 @@ The report includes the following key fields:
 <img src="/customer/img/customrep2.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 
-|**Report Type**|**Purpose**|**Use Case**|
-| --------------|-----------|------------|
+|Report Type|Purpose|Use Case|
+| ----------|-------|--------|
 |**USA Rate Center**| Groups calls by U.S. rate centers to analyze charges and call volume.| Helps compare customer billing vs. provider costs, identify high-volume rate centers, and margin analysis.|
 |**DID as CLI Report**| Shows calls where DIDs are used as Caller Line Identification (CLI).| Useful for compliance and ensuring proper CLI presentation per regulations or business rules.|
 | **DTMF** | Shows DTMF digit counts and charges per provider for a customer's calls. | Troubleshooting keypad input issues with IVRs, PINs and calling-card services. |

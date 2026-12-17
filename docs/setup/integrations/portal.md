@@ -82,7 +82,7 @@ You can provide several domains for your customers through different brands, and
 
     Select the sections/features displayed to your customers (see "Override Options" below). Individual settings can be customized per customer.
 
-        **Common**
+    **Common**
 
     |Feature|Description|
     |-------|-----------|

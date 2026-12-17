@@ -61,9 +61,9 @@ Use this report to see where the carrier's traffic is going and to compare what 
 2. To compare customer charges with carrier costs per rate center and spot low-margin or loss-making destinations.
 3. To check a carrier's invoice against your own call and charge records.
 
-<img src= "/carrier/img/extrareportusa.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/carrier/img/extrareportcarrierusa.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
-### **ASR per Route Report**
+### ASR per Route Report
 
 The **ASR per Route Report** provides detailed visibility into the **Answer-Seizure Ratio** (ASR) for each individual route (**Provider Rate Card**) configured under a single carrier.
 
@@ -88,10 +88,10 @@ The report consists the following key fields:
 
 <img src= "/carrier/img/extrareportcarrierasr.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
-## Comparsion of the Reports
+## Comparison of the Reports
 
-|**Report Type**|**Purpose**|**Use Case**|
-| --------------|-----------|------------|
+|Report Type|Purpose|Use Case|
+| ----------|-------|--------|
 |**USA Rate Center**| Groups calls routed through the carrier by U.S. rate center to analyze call volume and charges.| Helps identify high-volume rate centers, compare customer charges with carrier costs, and verify carrier invoices.|
 |**ASR Per Route**| Shows the Answer Seizure Ratio (ASR) and Average Call Duration (ACD) for each route through the carrier over time.| Helps monitor route quality, spot routes with low ASR or short ACD, and detect failing routes.|
 |**DTMF**| Shows DTMF digit counts and charges for calls routed through the carrier, filterable by customer.| Helps check whether the carrier passes DTMF correctly and troubleshoot keypad input issues with IVRs, PINs and calling-card services.|
