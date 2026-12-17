@@ -220,17 +220,17 @@ A **Stripe webhook** lets Stripe notify ConnexCS when a customer's payment succe
 
 #### Add a Stripe Webhook
 
-1. Go to **My Installed Integrations** and find the **Stripe** card. <img src= "/setup/img/stripe1.png" width="350" style="border: 2px solid #4472C4; border-radius: 8px;">
+1. Go to **My Installed Integrations** and find the **Stripe** card. <br><img src= "/setup/img/stripe1.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 2. Click **:material-alert-circle-outline:** (the orange config icon) on the card. The **Stripe Webhooks** window opens and lists any existing webhooks.
-3. Click **:material-plus: Add Webhook**. <img src= "/setup/img/stripe2.png" width="350" style="border: 2px solid #4472C4; border-radius: 8px;">
+3. Click **:material-plus: Add Webhook**.<br><img src= "/setup/img/stripe2.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 4. Fill in the fields:
     * **Portal**: Select the Customer Portal that Stripe payments come from.
     * **Description**: A label for the webhook. It's set to *ConnexCS Customer Portal* by default.
     * **Events**: The Stripe events that send a notification to ConnexCS. These are selected by default:
         * `checkout.session.completed`: The customer has completed a Stripe checkout.
         * `checkout.session.async_payment_succeeded`: A delayed payment, such as a bank debit, has succeeded.
-5. Click **`Save`**. <img src= "/setup/img/stripe3.png" width="350" style="border: 2px solid #4472C4; border-radius: 8px;">
+5. Click **`Save`**. <br><img src= "/setup/img/stripe3.png" width="450" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 The webhook appears in the **Stripe Webhooks** list, and the warning on the Stripe card is cleared.
 
