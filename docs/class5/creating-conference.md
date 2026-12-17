@@ -60,7 +60,7 @@ To create a Conference room, click **:material-plus:**.
 
 Click **`Save`** and the new conference room is available for use.
 
-<img src= "/class5/img/conference1.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/class5/img/conference1.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 !!! tip "Conference calls for external callers"
     Only customers internal to ConnexCS can use the standard Conference configuration.
@@ -69,7 +69,11 @@ Click **`Save`** and the new conference room is available for use.
 
 ## Parent and Child Conferences
 
-You can link two conferences together. The **Parent Conference** is the main conference, and a **Child Conference** is linked to it. Callers in the parent and child conferences are connected and can talk to each other.
+You can link two conferences together.
+
+The **Parent Conference** is the main conference, and a **Child Conference** is linked to it.
+
+Callers in the parent and child conferences are connected and can talk to each other.
 
 Each child conference has its own extension, PINs and flags. This lets you give different groups of people different settings while they still take part in the same conversation.
 
@@ -95,7 +99,11 @@ Use child conferences when different groups need different settings on the same 
 
 ## Conference Flags
 
-Flags control how callers behave when they join a conference. Select multiple flags from the **Flags** drop-down. Flags apply to everyone who joins through that conference, so you can give each child conference its own flags.
+Flags control how callers behave when they join a conference.
+
+Select multiple flags from the **Flags** drop-down.
+
+Flags apply to everyone who joins through that conference, so you can give each child conference its own flags.
 
 |Flag|Description|
 |----|-----------|
@@ -117,9 +125,6 @@ Flags control how callers behave when they join a conference. Select multiple fl
 |**Second Screen**|The caller receives video only, as a second screen. They don't send audio or appear on the video canvas, and are joined muted and deaf.|
 |**Talk Data Events**|Sends detailed talking data events for this caller.|
 |**Waste Bandwidth**|Keeps encoding video for the caller even when it isn't needed.|
-
-!!! info "Learn more"
-    Conference flags are based on FreeSWITCH member flags. For more details, see [FreeSWITCH Conferencing](https://developer.signalwire.com/freeswitch/applications/conferencing/#conference-flags).
 
 ## Conference Call Keypad Options
 
