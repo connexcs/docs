@@ -417,7 +417,7 @@ You can use **Ping** and **MTR**  to test network connectivity and performance.
 3. A window will pop-up where you enter the Hostname or IP Address. <br><img src="/setup/img/server1.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 4. A window will open and you select between `Ping` or `MTR`. Click on `Run`. <br><img src="/setup/img/servernt.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 5. The results are visible on the **CLI Terminal**.
-6. **Ping Results**: <br><img src="/setup/img/ping.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+6. **Ping Results**: <br><img src="/setup/img/ping.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br><img src="/setup/img/ping3.png" style="border: 2px solid #4472C4; border-radius: 8px;"><br><img src="/setup/img/ping1.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br><img src="/setup/img/ping2.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 7. **MTR Results**: </br><img src="/setup/img/mtr.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ## Server Clustering and User Location Registration
