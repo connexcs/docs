@@ -52,7 +52,7 @@ You can provide several domains for your customers through different brands, and
 !!! note
     You should expose your Customer Portal via a `CNAME` that you setup. This won't work with `A` records or by pointing directly.
 
-    <img src= "/setup/img/portal12.png"style="border: 2px solid #4472C4; border-radius: 8px;"
+    <img src= "/setup/img/portal12.png"style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ## Configuration Options
 
@@ -64,9 +64,13 @@ You can provide several domains for your customers through different brands, and
     * **Brand Name:** The name that appears on the portal for your customers.
     * **Customer Sign up:** Allow customers to sign up independently.
     * **Carrier Sign up:** Allow carriers to sign up independently.
+    * **Flags:**
+        * **Email On Signup:** Sends an email when a new customer or carrier signs up through the portal, notifying you of the new signup.
     * **Currencies:** Choose the currencies available for your customers when they sign up.
     * **Template Customer:** Select a pre-configured template customer on your account, preset with default values and gets set when a customer independently creates their account via the portal (See "Template Customer example" below). Automatically replicate settings for new customers.
-    Available values for this template are:
+
+        Available values for this template are:
+
         + Customer [Fields in the customer itself, such as debit limit]
         + Routes
         + Payments (Any associated payment configurations are copied)
@@ -82,61 +86,65 @@ You can provide several domains for your customers through different brands, and
 
     |Feature|Description|
     |-------|-----------|
-    |**Balance**|Customer's current account balance|
-    |**Call Detail Record (CDR)**| Displays detailed information of each call like call details, destination etc. [Click here to know more.](https://docs.connexcs.com/customer/cdr/)|
-    |**Breakout**|Offers billing-accurate CDR insights, including customer profits, costs, billed amounts, ASR, and ACD. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-breakout/)
-    |**Latest Calls**|Provides records of recent incoming and outgoing calls, their SIP traces, and run simulated calls. [Click here to know more.](https://docs.connexcs.com/customer/latest-calls/)|
-    |**CLI**|Displays the number of an incoming call. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-cli/#steps-to-add-approved-clis)|
+    |**Balance**|Customer's current account balance.|
+    |**CDR**|Displays detailed information for each call, such as call details and destination. [Click here to know more.](https://docs.connexcs.com/customer/cdr/)|
+    |**Breakout**|Offers billing-accurate CDR insights, including customer profits, costs, billed amounts, ASR, and ACD. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-breakout/)|
+    |**Latest Calls**|Provides records of recent incoming and outgoing calls and their SIP traces, and lets you run simulated calls. [Click here to know more.](https://docs.connexcs.com/customer/latest-calls/)|
+    |**CLI**|View and manage the approved CLIs (caller IDs) for the account. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-cli/#steps-to-add-approved-clis)|
     |**Customer ACD**|View Average Call Duration as a total or per-carrier basis. [Click here to know more.](https://docs.connexcs.com/customer/stats/)|
-    |**Customer ASR**|View Average Call Duration as a total or per-carrier basis. [Click here to know more.](https://docs.connexcs.com/customer/stats/)|
-    |**Customer CPS**|View calls per second over time. [Click here to know more](https://docs.connexcs.com/customer/stats/)|
-    |**Customer Channels**|View ccustomer channels. [Click here to know more.](https://docs.connexcs.com/dashboard/#channels)|
+    |**Customer ASR**|View Answer Seizure Ratio as a total or per-carrier basis. [Click here to know more.](https://docs.connexcs.com/customer/stats/)|
+    |**Customer CPS**|View calls per second over time. [Click here to know more.](https://docs.connexcs.com/customer/stats/)|
+    |**Customer Channels**|View customer channels. [Click here to know more.](https://docs.connexcs.com/dashboard/#channels)|
     |**Customer DTMF**|View DTMF percentages of each carrier. [Click here to know more.](https://docs.connexcs.com/customer/stats/#customer-carrier)|
     |**Carrier CPS**|View carrier's calls per second. [Click here to know more.](https://docs.connexcs.com/customer/stats/#customer-carrier)|
     |**Carrier Channels**|View carrier's channels. [Click here to know more.](https://docs.connexcs.com/customer/stats/#main)|
     |**Carrier DTMF**|View DTMF percentages of each carrier. [Click here to know more.](https://docs.connexcs.com/customer/stats/#customer-carrier)|
-    |**Carrier Portal**|Allow portal access to your carrier, just like customer portal.|
-    |**Rate Cards**|View Customer Rate Cards and Provider Rate Cards of your customer. [Click here to know more](https://docs.connexcs.com/rate-card-building/).|
+    |**Carrier Portal**|Allow portal access to your carrier, just like the Customer Portal.|
+    |**Rate Card**|View Customer Rate Cards and Provider Rate Cards of your customer. [Click here to know more.](https://docs.connexcs.com/rate-card-building/)|
     |**DID**|View the list of DIDs. [Click here to know more.](https://docs.connexcs.com/customer/did/)|
-    |**DID (Editable)**|Allows customer to edit the DIDs.|
-    |**DID Destination Lock**|Locks DID Destination so that it cannot be changed (in url destination).|
-    |**DID Tags**|Add tags for informational purposes. [Click here to know more.](https://docs.connexcs.com/customer/did/#advanced)|
-    |**IP Auth (Editable)**|Allows your customer to edit the IP Auth settings. [Click here to know more.](https://docs.connexcs.com/customer/auth/#ip-authentication)|
-    |**SIP Auth (Editable)**|Allows your customer to edit the SIP Auth settings. [Click here to know more.](https://docs.connexcs.com/customer/auth/#sip-user-authentication)|
+    |**DID (Editable)**|Allows customers to edit their DIDs.|
+    |**DID Destination Lock**|Locks the DID destination so that customers cannot change it.|
+    |**DID Tags (Editable)**|Allows customers to add and edit DID tags for informational purposes. [Click here to know more.](https://docs.connexcs.com/customer/did/#advanced)|
+    |**IP Auth (Editable)**|Allows customers to edit their IP Auth settings. [Click here to know more.](https://docs.connexcs.com/customer/auth/#ip-authentication)|
+    |**SIP User Auth (Editable)**|Allows customers to edit their SIP User Auth settings. [Click here to know more.](https://docs.connexcs.com/customer/auth/#sip-user-authentication)|
     |**User Registration**|View active registrations. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-user-reg/)|
-    |**Queue**|The **Queue**, like **Groups**, routes calls to the longest-idle agent in a team-based call queue. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-queue/)|
-    |**Audio**|Allow your customer to upload and store audios for IVR or Queue PBX functions. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-audio/)|
-    |**Interconnect Info**|Information on termination and origination address. [Click here to know more.](https://docs.connexcs.com/customer-portal/interconnect/)|
-    |**Packages**|Packages to offer predefined products and services. [Click here to know more.](https://docs.connexcs.com/customer/package/)|
-    |**Show RTP Servers**|It will display the RTP Servers used by your customers.|
-    |**Routes (Editable)**|View, configure and edit Routing options for customers. [Click here to know more.](https://docs.connexcs.com/customer/routing/#configure-routing)|
-    |**Summary**|Display the summaries of live calls (last 24 hours), Daily, Monthly. This data updates every hour. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-dashboard/#summary)|
-    |**Data Management (Data Suite)**|Allows customers to create custom persistent data storage. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-data-management/)|
-    |**Allow Route Public Note**|Notes entered here get displayed on the Customer Portal when logged in. [Click here to know more.](https://docs.connexcs.com/customer/routing/#notes)|
-    |**Recording**|The Recording area allows you to listen to recorded calls, provided this feature is available on your account. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-recording/)|
-    |**Download Recording**|Allows your customer to download call recordings. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-recording/)|
-    |**Invoice**|Allows customers to generation invoices. [Click here to know more.](https://docs.connexcs.com/customer/invoices/)|
-    |**Status**|Use **Status** to create customer-facing status pages, automating outage and downtime notifications. [Click here to know more.](https://docs.connexcs.com/system-status/)|
-    |**Public Status**|Make the status visibility as public.|
-    |**Alert**|Allows your customers to apply Alerts for Balance, ASR, ACD, CDR etc. [Click here to know more.](https://docs.connexcs.com/customer/alerts/)|
-    |**Editable Balance Alert**|Allows your customers to edit Blalance alert threshold. [Click here to know more.](https://docs.connexcs.com/customer/alerts/)|
-    |**Payments**| Displays various payment modes. [Click here to know more.](https://docs.connexcs.com/customer/payment/)|
-    |**Pending Bank Payments**| Displays any pending bank payments.|
-    |**Block PayPal**|Allows your customers to block PayPal payment mode.|
-    |**Block Stripe**|Allows your customers to block Stripe payment mode.|
-    |**Voucher**|Enable pre-generated codes with monetary value to be used for account top-ups. [Click here to know more](https://docs.connexcs.com/voucher/)|
-    |**Dialog**|Display the status of current active calls on the account. [Click here to know more.](https://docs.connexcs.com/customer/dialogs/)|
+    |**Queue**|Routes calls to the longest-idle agent in a team-based call queue, similar to **Groups**. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-queue/)|
+    |**Audio**|Allows customers to upload and store audio files for IVR or Queue PBX functions. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-audio/)|
+    |**Interconnect Info**|Information on termination and origination addresses. [Click here to know more.](https://docs.connexcs.com/customer-portal/interconnect/)|
+    |**Packages**|Offer predefined products and services. [Click here to know more.](https://docs.connexcs.com/customer/package/)|
+    |**Show RTP Servers**|Displays the RTP Servers used by your customers.|
+    |**Routes (Editable)**|View, configure and edit routing options for customers. [Click here to know more.](https://docs.connexcs.com/customer/routing/#configure-routing)|
+    |**Summary**|Displays summaries of live calls (last 24 hours), daily and monthly. This data updates every hour. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-dashboard/#summary)|
+    |**Data Management**|Allows customers to create custom persistent data storage. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-data-management/)|
+    |**Route Public Notes (Edit)**|Allows customers to edit route notes that are displayed on the Customer Portal. [Click here to know more.](https://docs.connexcs.com/customer/routing/#notes)|
+    |**Recording**|Allows customers to listen to recorded calls, if this feature is available on your account. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-recording/)|
+    |**Download Recording**|Allows customers to download call recordings. [Click here to know more.](https://docs.connexcs.com/customer-portal/cp-recording/)|
+    |**Invoice**|Allows customers to generate invoices. [Click here to know more.](https://docs.connexcs.com/customer/invoices/)|
+    |**Status**|Create customer-facing status pages that automate outage and downtime notifications. [Click here to know more.](https://docs.connexcs.com/system-status/)|
+    |**Public Status**|Makes the status page publicly visible.|
+    |**Alert**|Allows customers to set alerts for Balance, ASR, ACD, CDR and more. [Click here to know more.](https://docs.connexcs.com/customer/alerts/)|
+    |**Editable Balance Alerts**|Allows customers to edit the Balance alert threshold. [Click here to know more.](https://docs.connexcs.com/customer/alerts/)|
+    |**Payments**|Displays the available payment methods. [Click here to know more.](https://docs.connexcs.com/customer/payment/)|
+    |**Pending Bank Payments**|Displays any pending bank payments.|
+    |**Block PayPal**|Hides PayPal as a payment method for the customer.|
+    |**Block Stripe**|Hides Stripe as a payment method for the customer.|
+    |**Voucher**|Enables pre-generated codes with a monetary value to be used for account top-ups. [Click here to know more.](https://docs.connexcs.com/voucher/)|
+    |**Dialog**|Displays the status of current active calls on the account. [Click here to know more.](https://docs.connexcs.com/customer/dialogs/)|
+    |**Transcription**|Allows customers to view transcriptions of their calls.|
+    |**Contract**|Allows customers to view their contracts.|
+    |**Document**|Allows customers to view and manage their documents.|
+    |**Opaque Tokens**|Allows customers to create and manage opaque API tokens.|
 
-    
     **Class 5 Access**
 
     |Feature|Description|
     |-------|-----------|
-    |**AI Agent**|It replaces AI Call Center Agents.|
-    |**App**| It helps to create small drag and drop applications. Use [ConneXML](https://docs.connexcs.com/class5/connexml/) here. [Click here to know more.](https://docs.connexcs.com/class5/apps/).|
-    |**Conference**|Allows multiple participants to interact simultaenuously. [Click here to know more.](https://docs.connexcs.com/class5/creating-conference/)|
-    |**IVR**|An anutomated telephone system that allows customers to interact with the system via keypad inputs or voice. [Click here to know more.](https://docs.connexcs.com/class5/creating-ivr/)|
-    |**Group**|route calls to a designated team based on your configured strategy. [Click here to know more.](https://docs.connexcs.com/class5/creating-group/)|
+    |**AI-Agent**|Allows customers to create AI agents that handle calls automatically. [Click here to know more.](https://docs.connexcs.com/class5/ai-agent/)|
+    |**App**|Create small drag-and-drop applications using [ConneXML](https://docs.connexcs.com/class5/connexml/). [Click here to know more.](https://docs.connexcs.com/class5/apps/)|
+    |**Conference**|Allows multiple participants to interact simultaneously. [Click here to know more.](https://docs.connexcs.com/class5/creating-conference/)|
+    |**IVR**|An automated telephone system that lets callers interact with the system using keypad inputs or voice. [Click here to know more.](https://docs.connexcs.com/class5/creating-ivr/)|
+    |**Group**|Routes calls to a designated team based on your configured strategy. [Click here to know more.](https://docs.connexcs.com/class5/creating-group/)|
+    |**Call Center**|Allows customers to create and manage call-center queues with agents and tiers.|
     
 
 === "Breakout"
@@ -230,6 +238,9 @@ You can provide several domains for your customers through different brands, and
 To configure Users to access the Customer Portal, follow the steps to [**Add Contact**](https://docs.connexcs.com/customer/main/#contacts).
 
 Any Contact configured on the account can login to the Customer Portal.
+
+!!! note "Opaque Tokens"
+    Opaque Tokens are now available in the Customer Portal as well. Enable **Opaque Tokens** to allow your customers to create and manage their own opaque API tokens.
 
 ## Multi Brand Support
 
