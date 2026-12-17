@@ -209,6 +209,45 @@ Configure the Stripe API Keys in ConnexCS:
 
 <img src= "/setup/img/api3.png" width="350" style="border: 2px solid #4472C4; border-radius: 8px;">
 
+### Stripe Webhooks
+
+**Setup :material-menu-right: Integrations :material-menu-right: API Integrations :material-menu-right: My Installed Integrations**
+
+A **Stripe webhook** lets Stripe notify ConnexCS when a customer's payment succeeds, so their balance is credited automatically. Each webhook has a **webhook secret**, which ConnexCS uses to confirm that payment notifications really come from Stripe.
+
+!!! warning "No webhook secret saved"
+    If the Stripe card shows **No webhook secret saved. Click Config to generate one.**, no webhook is set up yet. Payments made through Stripe may not be confirmed automatically until you add one.
+
+#### Add a Stripe Webhook
+
+1. Go to **My Installed Integrations** and find the **Stripe** card. <img src= "/setup/img/stripe1.png" width="350" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+2. Click **:material-alert-circle-outline:** (the orange config icon) on the card. The **Stripe Webhooks** window opens and lists any existing webhooks.
+3. Click **:material-plus: Add Webhook**. <img src= "/setup/img/stripe2.png" width="350" style="border: 2px solid #4472C4; border-radius: 8px;">
+4. Fill in the fields:
+    * **Portal**: Select the Customer Portal that Stripe payments come from.
+    * **Description**: A label for the webhook. It's set to *ConnexCS Customer Portal* by default.
+    * **Events**: The Stripe events that send a notification to ConnexCS. These are selected by default:
+        * `checkout.session.completed`: The customer has completed a Stripe checkout.
+        * `checkout.session.async_payment_succeeded`: A delayed payment, such as a bank debit, has succeeded.
+5. Click **`Save`**. <img src= "/setup/img/stripe3.png" width="350" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+The webhook appears in the **Stripe Webhooks** list, and the warning on the Stripe card is cleared.
+
+#### Stripe Webhooks List
+
+| Column | Description |
+| --- | --- |
+| **URL** | The ConnexCS address that Stripe sends notifications to. |
+| **Description** | The label given to the webhook. |
+| **Events** | The Stripe events the webhook listens for. |
+| **Status** | Whether the webhook is active. |
+| **Created** | When the webhook was created. |
+| **Actions** | Options to manage the webhook, such as deleting it. |
+
+!!! note "One webhook per portal"
+    If you have more than one Customer Portal domain, add a webhook for each portal that accepts Stripe payments.
+
 ## Duo Security Integration
 
 Configure Duo Security Settings in ConnexCS:
