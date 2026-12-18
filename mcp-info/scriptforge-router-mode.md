@@ -114,7 +114,7 @@ export { app }
 
 ## ScriptForge APIs
 
-> **Unsafe until protected.** These KV routes have no authentication: anyone who can reach them can read or overwrite any key. Do not ship them as-is. Put them behind the route protection in [Authentication](#authentication) (list `/api/cached/:key` only under the platforms that need it; note that `ROUTES` uses exact paths, so check the path pattern your runtime reports) and restrict which keys a caller may touch.
+> **Unsafe until protected.** These KV routes have no authentication: anyone who can reach them can read or overwrite any key. Do not ship them as-is. Put them behind the route protection in [Authentication](#authentication) (list the prefix `/api/cached/*` only under the platforms that need it; `ROUTES` matches the real request path, so the `:key` route needs a `/*` prefix entry, and the middleware must be registered before these handlers) and restrict which keys a caller may touch.
 
 ```javascript
 import { kv } from 'cxKV'
@@ -149,13 +149,12 @@ app.get('/api/whoami', (c) => {
 
 ### Platform detection
 
-Work out which platform the request came from, from `process.env.AUTH`:
+Work out which platform the request came from. Pass in the request's own auth value; do not read a process-global. `process.env` is shared by the whole process, so in a reused router process it cannot safely identify the current request. Use the request-scoped `c.env?.meta?.auth` (as in `/api/whoami`).
 
-`process.env` values are strings, so `AUTH` arrives serialized (JSON). Parse it first; malformed input is treated as an unknown identity.
+The value may arrive serialized (a JSON string), as `process.env` values are strings. The helper parses it; malformed input is treated as an unknown identity.
 
 ```javascript
-export function detectPlatform () {
-	const raw = process.env.AUTH
+export function detectPlatform (raw) {
 	if (raw === undefined || raw === '') return 'domain'           // missing or empty = public / domain-facing
 	let auth = raw
 	if (typeof raw === 'string') {
@@ -189,18 +188,26 @@ import { HTTPException } from 'https://esm.sh/hono/http-exception'
 const logError = (message, data) => console.error(message, JSON.stringify(data))
 
 // Each platform can only reach its own routes.
+// An entry is an exact path, or a prefix ending in '/*' (e.g. '/api/cached/*' for '/api/cached/:key').
+// Prefix entries are NOT allowed in the public 'domain' list.
 const ROUTES = {
 	// domain = no auth. These are the public routes.
 	domain: ['/api/paymentWebhookReq'],
 	// cp = control-panel admins.
-	cp: ['/api/load-config', '/api/save-config', '/api/token'],
+	cp: ['/api/load-config', '/api/save-config', '/api/token', '/api/cached/*'],
 	// portal = customers.
 	portal: ['/api/pay', '/api/pay-info']
 }
 
+const isAllowed = (platform, path) => ROUTES[platform].some(p =>
+	p.endsWith('/*') && platform !== 'domain' ? path.startsWith(p.slice(0, -1)) : p === path)
+
+// Register this BEFORE every route handler (app.get/app.post/...). Hono runs
+// middleware in registration order, so a handler registered earlier can answer
+// the request without this check ever running.
 app.use(async (c, next) => {
-	const platform = detectPlatform()
-	if (!platform || !ROUTES[platform].includes(c.req.path)) {
+	const platform = detectPlatform(c.env?.meta?.auth)
+	if (!platform || !isAllowed(platform, c.req.path)) {
 		logError('auth: rejected', { path: c.req.path, platform })
 		throw new HTTPException(401, { message: 'Unauthorized' })
 	}
@@ -221,12 +228,14 @@ How it behaves:
 
 Rules:
 - **Deny by default.** A route must be listed under the caller's platform to be reachable.
+- **Register the protection middleware first**, before all route handlers.
+- **Dynamic paths** (`/api/cached/:key`): list the prefix with `/*` (`/api/cached/*`) under the platforms that may call it. Matching is on the real request path, not the route pattern.
 - **Public = the `domain` list.** Exact-match paths only, no wildcards.
 - **Webhooks must authenticate another way**, e.g. verify the provider's signature inside the handler.
 - **Log rejections** (path and platform) but never log tokens or the full `AUTH`.
 - If a route is shared by two platforms, list it under both.
 - Adding a section or route means adding it to `ROUTES`.
-- `detectPlatform()` reads `process.env.AUTH`. The `/api/whoami` example reads auth from `c.env?.meta?.auth`; use whichever your runtime provides, consistently.
+- `detectPlatform()` takes the request-scoped auth (`c.env?.meta?.auth`) as an argument. Don't read `process.env.AUTH` inside it: that is process-global, not per request.
 
 ---
 
