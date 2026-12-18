@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-18T12:22:00.000Z",
+  "version": "1.0",
+  "examples": [
+    {
+      "name": "Control Panel",
+      "path": "control-panel.md",
+      "url": "control-panel.md"
+    },
+    {
+      "name": "Metrics Information",
+      "path": "metrics-information.md",
+      "url": "metrics-information.md"
+    },
+    {
+      "name": "ScriptForge Router Mode",
+      "path": "scriptforge-router-mode.md",
+      "url": "scriptforge-router-mode.md"
+    }
+  ],
+  "total": 3
+}
