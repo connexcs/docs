@@ -114,6 +114,8 @@ export { app }
 
 ## ScriptForge APIs
 
+> **Unsafe until protected.** These KV routes have no authentication: anyone who can reach them can read or overwrite any key. Do not ship them as-is. Put them behind the route protection in [Authentication](#authentication) (list `/api/cached/:key` only under the platforms that need it; note that `ROUTES` uses exact paths, so check the path pattern your runtime reports) and restrict which keys a caller may touch.
+
 ```javascript
 import { kv } from 'cxKV'
 
@@ -153,12 +155,15 @@ Work out which platform the request came from, from `process.env.AUTH`:
 
 ```javascript
 export function detectPlatform () {
-	let auth = process.env.AUTH
-	if (typeof auth === 'string' && auth !== '') {
-		try { auth = JSON.parse(auth) } catch (e) { return null }  // malformed = unknown identity
+	const raw = process.env.AUTH
+	if (raw === undefined || raw === '') return 'domain'           // missing or empty = public / domain-facing
+	let auth = raw
+	if (typeof raw === 'string') {
+		try { auth = JSON.parse(raw) } catch (e) { return null }   // malformed = unknown identity
 	}
-	if (auth !== undefined && auth !== null && auth !== '' && (typeof auth !== 'object' || Array.isArray(auth))) return null
-	if (!auth || Object.keys(auth).length === 0) return 'domain'   // no auth = public / domain-facing
+	// Parsed null ('null'), arrays and primitives are NOT "no auth": reject them.
+	if (auth === null || typeof auth !== 'object' || Array.isArray(auth)) return null
+	if (Object.keys(auth).length === 0) return 'domain'            // {} = no auth = public / domain-facing
 	if (auth.companyId) return 'portal'                            // customer in the portal
 	if (auth.a) return 'cp'                                        // control-panel admin
 	return null                                                    // unknown identity
@@ -167,7 +172,7 @@ export function detectPlatform () {
 
 | Platform | Meaning | `AUTH` |
 |----------|---------|--------|
-| `domain` | Public / domain-facing, no session (webhooks) | empty or missing |
+| `domain` | Public / domain-facing, no session (webhooks) | missing, empty or `{}` |
 | `portal` | Customer in the customer portal | has `companyId` |
 | `cp` | Admin in the ConnexCS control panel | has `a` |
 | `null` | Unrecognised | anything else, always rejected |
