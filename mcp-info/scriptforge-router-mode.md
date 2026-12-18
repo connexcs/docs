@@ -1,0 +1,229 @@
+# ScriptForge Router Mode (Hono + Zod-OpenAPI)
+
+ScriptForge supports HTTP routers using [Hono](https://hono.dev) and [Zod-OpenAPI](https://github.com/honojs/middleware/tree/main/packages/zod-openapi) for validation and OpenAPI docs.
+
+**Requirements:** Script must be named `index`, export `router = true`, and export `app`.
+
+---
+
+## Quick Start
+
+All Hono routes use `/api/` prefix. The proxy maps it internally — Vue calls omit `/api/`:
+
+| Hono Definition | Vue Call |
+|-----------------|----------|
+| `app.get('/api/hello', ...)` | `${this._api}/sf/${this.appId}/hello` |
+| `app.post('/api/users', ...)` | `${this._api}/sf/${this.appId}/users` |
+
+> `this._api` = `/api/cp`. Use `this.axiosGlobal` (pre-configured with cookies/401 interceptor).
+
+---
+
+## Basic Router
+
+```javascript
+import { Hono } from 'esm.sh/hono';
+export const router = true
+const app = new Hono()
+
+app.get('/api/hello', (c) => c.json({ message: 'Hello World' }))
+app.get('/api/users/:id', (c) => c.json({ id: c.req.param('id'), name: 'John Doe' }))
+app.post('/api/users', async (c) => c.json({ created: await c.req.json() }, 201))
+
+export { app }
+```
+
+---
+
+## Zod-OpenAPI Validation
+
+```javascript
+import { OpenAPIHono, createRoute, z } from 'esm.sh/@hono/zod-openapi';
+export const router = true
+const app = new OpenAPIHono()
+
+const getUserRoute = createRoute({
+  method: 'get',
+  path: '/api/users/{id}',
+  request: { params: z.object({ id: z.string().min(1).openapi({ example: '123' }) }) },
+  responses: {
+    200: { content: { 'application/json': { schema: z.object({ id: z.string(), name: z.string(), email: z.string().email() }) } }, description: 'User details' },
+    404: { content: { 'application/json': { schema: z.object({ error: z.string() }) } }, description: 'Not found' },
+  },
+})
+
+app.openapi(getUserRoute, (c) => c.json({ id: c.req.valid('param').id, name: 'John', email: 'john@example.com' }))
+app.doc('/openapi.json', { openapi: '3.1.0', info: { title: 'My API', version: '1.0.0' } })
+export { app }
+```
+
+---
+
+## Request & Response
+
+```javascript
+// Request data
+c.req.param('id')              // URL params
+c.req.query('page')            // Query string
+c.req.header('Authorization')  // Headers
+await c.req.json()             // JSON body
+
+// Response types
+c.json({ data })               // JSON
+c.json({ error }, 404)         // JSON + status
+c.text('Hello')                // Text
+c.html('<h1>Hi</h1>')          // HTML
+c.redirect('/other')           // Redirect
+
+// Convention: { success: true, data } or { success: false, error }
+```
+
+---
+
+## Environment Variables
+
+```javascript
+const token = process.env.my_token  // Read-only at runtime
+```
+> Manage via Admin Control Panel or ScriptForge MCP tool. Never pass secrets from frontend.
+
+---
+
+## Middleware
+
+```javascript
+import { Hono } from 'https://esm.sh/hono'
+import { cors } from 'https://esm.sh/hono/cors'
+export const router = true
+const app = new Hono()
+
+app.use('*', cors())
+app.use('/api/admin/*', async (c, next) => {
+  if (!c.req.header('Authorization')) return c.json({ error: 'Unauthorized' }, 401)
+  await next()
+})
+export { app }
+```
+
+---
+
+## ScriptForge APIs
+
+```javascript
+import { kv } from 'cxKV'
+
+app.get('/api/cached/:key', async (c) => c.json({ value: await kv.get(c.req.param('key')) }))
+app.post('/api/cached/:key', async (c) => { await kv.set(c.req.param('key'), (await c.req.json()).value); return c.json({ success: true }, 201) })
+```
+
+---
+
+## Error Handling
+
+```javascript
+import { HTTPException } from 'https://esm.sh/hono/http-exception'
+
+app.onError((err, c) => c.json({ success: false, error: err instanceof HTTPException ? err.message : 'Internal Error' }, err.status || 500))
+app.notFound((c) => c.json({ success: false, error: 'Route not found' }, 404))
+app.get('/api/protected', () => { throw new HTTPException(401, { message: 'Unauthorized' }) })
+```
+
+---
+
+## Authentication
+
+```javascript
+app.get('/api/whoami', (c) => {
+  const meta = c.env?.meta
+  if (!meta?.auth) return c.json({ error: 'Not authenticated' }, 401)
+  return c.json({ correlationId: meta.correlationId, auth: meta.auth })
+})
+```
+
+### Platform detection
+
+Work out which platform the request came from, from `process.env.AUTH`:
+
+```javascript
+export function detectPlatform () {
+	const auth = process.env.AUTH
+	if (!auth || Object.keys(auth).length === 0) return 'domain'   // no auth = public / domain-facing
+	if (auth.companyId) return 'portal'                            // customer in the portal
+	if (auth.a) return 'cp'                                        // control-panel admin
+	return null                                                    // unknown identity
+}
+```
+
+| Platform | Meaning | `AUTH` |
+|----------|---------|--------|
+| `domain` | Public / domain-facing, no session (webhooks) | empty or missing |
+| `portal` | Customer in the customer portal | has `companyId` |
+| `cp` | Admin in the ConnexCS control panel | has `a` |
+| `null` | Unrecognised | anything else, always rejected |
+
+### Route protection in `app.use` (recommended)
+
+List the routes each platform may call. One middleware checks the platform against the route, so a route that is not listed is rejected by default. The paths below are examples from this app; use your own.
+
+```javascript
+// Each platform can only reach its own routes.
+const ROUTES = {
+	// domain = no auth. These are the public routes.
+	domain: ['/api/paymentWebhookReq'],
+	// cp = control-panel admins.
+	cp: ['/api/load-config', '/api/save-config', '/api/token'],
+	// portal = customers.
+	portal: ['/api/pay', '/api/pay-info']
+}
+
+app.use(async (c, next) => {
+	const platform = detectPlatform()
+	if (!platform || !ROUTES[platform].includes(c.req.path)) {
+		logError('auth: rejected', { path: c.req.path, platform })
+		throw new HTTPException(401, { message: 'Unauthorized' })
+	}
+	await next()
+})
+```
+
+How it behaves:
+
+| Request | Platform | Result |
+|---------|----------|--------|
+| `POST /api/paymentWebhookReq`, no auth | `domain` | allowed |
+| `POST /api/save-config`, `AUTH` has `a` | `cp` | allowed |
+| `POST /api/pay`, `AUTH` has `companyId` | `portal` | allowed |
+| `POST /api/save-config`, `AUTH` has `companyId` | `portal` | 401 (not a portal route) |
+| `POST /api/pay`, no auth | `domain` | 401 (not a public route) |
+| Unlisted route, any platform | any | 401 |
+
+Rules:
+- **Deny by default.** A route must be listed under the caller's platform to be reachable.
+- **Public = the `domain` list.** Exact-match paths only, no wildcards.
+- **Webhooks must authenticate another way**, e.g. verify the provider's signature inside the handler.
+- **Log rejections** (path and platform) but never log tokens or the full `AUTH`.
+- If a route is shared by two platforms, list it under both.
+- Adding a section or route means adding it to `ROUTES`.
+- `detectPlatform()` reads `process.env.AUTH`. The `/api/whoami` example reads auth from `c.env?.meta?.auth`; use whichever your runtime provides, consistently.
+
+---
+
+## Vue Integration
+
+```javascript
+try {
+  const { data } = await this.axiosGlobal.get(`${this._api}/sf/${this.appId}/users/123`)
+} catch (err) { this.throwError(err) }
+```
+
+---
+
+## Legacy vs Router Mode
+
+| Legacy | Router |
+|--------|--------|
+| `POST /{scriptId}/{fn}` | `ANY /api/cp/sf/{appId}/*` |
+| `(params, meta)` args | Web Request/Response |
+| Any script name | Must be `index` |
+
+Legacy scripts continue to work. Router mode is opt-in via `export const router = true`.
