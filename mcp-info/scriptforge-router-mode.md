@@ -53,9 +53,11 @@ const getUserRoute = createRoute({
 })
 
 app.openapi(getUserRoute, (c) => c.json({ id: c.req.valid('param').id, name: 'John', email: 'john@example.com' }))
-app.doc('/openapi.json', { openapi: '3.1.0', info: { title: 'My API', version: '1.0.0' } })
+app.doc('/api/openapi.json', { openapi: '3.1.0', info: { title: 'My API', version: '1.0.0' } })
 export { app }
 ```
+
+> The docs route also uses the `/api/` prefix. From Vue it is `${this._api}/sf/${this.appId}/openapi.json`. If you use the route protection below, add `/api/openapi.json` to the platform list that may read it.
 
 ---
 
@@ -98,12 +100,15 @@ export const router = true
 const app = new Hono()
 
 app.use('*', cors())
+// NOT a security check: this only shows how middleware runs. It checks that the
+// header exists, not that the token is valid, so any client can pass it.
 app.use('/api/admin/*', async (c, next) => {
   if (!c.req.header('Authorization')) return c.json({ error: 'Unauthorized' }, 401)
   await next()
 })
 export { app }
 ```
+> For real access control use the platform checks in [Authentication](#authentication) below.
 
 ---
 
@@ -144,9 +149,15 @@ app.get('/api/whoami', (c) => {
 
 Work out which platform the request came from, from `process.env.AUTH`:
 
+`process.env` values are strings, so `AUTH` arrives serialized (JSON). Parse it first; malformed input is treated as an unknown identity.
+
 ```javascript
 export function detectPlatform () {
-	const auth = process.env.AUTH
+	let auth = process.env.AUTH
+	if (typeof auth === 'string' && auth !== '') {
+		try { auth = JSON.parse(auth) } catch (e) { return null }  // malformed = unknown identity
+	}
+	if (auth !== undefined && auth !== null && auth !== '' && (typeof auth !== 'object' || Array.isArray(auth))) return null
 	if (!auth || Object.keys(auth).length === 0) return 'domain'   // no auth = public / domain-facing
 	if (auth.companyId) return 'portal'                            // customer in the portal
 	if (auth.a) return 'cp'                                        // control-panel admin
@@ -166,6 +177,12 @@ export function detectPlatform () {
 List the routes each platform may call. One middleware checks the platform against the route, so a route that is not listed is rejected by default. The paths below are examples from this app; use your own.
 
 ```javascript
+import { HTTPException } from 'https://esm.sh/hono/http-exception'
+
+// Minimal logger helper. Replace with your runtime's logger if you have one.
+// Log only the path and platform, never tokens or the full AUTH.
+const logError = (message, data) => console.error(message, JSON.stringify(data))
+
 // Each platform can only reach its own routes.
 const ROUTES = {
 	// domain = no auth. These are the public routes.

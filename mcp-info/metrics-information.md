@@ -25,14 +25,14 @@ Base https://app.connexcs.com/api/cp/ , GET only.
 Time (unverified): unix seconds, RFC3339 or relative (now-1h). step "300" or "5m". Omitted = now.
 Always discover names/labels first. Does a metric have data? -> series, or instant with last_over_time(x[1d]).
 
-Calls:
+Calls (the Instant and Range calls below need the tool to forward query params; see "Tool limitation" right after this list; only the label calls work today):
 - Metric names: apiGet operationId=metricsQlLabelValues pathParams={"name":"__name__"} resultLimit=0
 - Label values: ... pathParams={"name":"server"}
 - Instant: apiGet operationId=metricsQlInstantQuery query={"query":"max by (server) (last_over_time(cxa_cpu_usage_ratio[15m]))"}
 - Range: apiGet operationId=metricsQlRangeQuery query={"query":"sum by (server) (increase(cxa_failures[5m]))","start":"now-1h","end":"now","step":"300"}. If now-1h is rejected, use instant increase() queries.
 - AnyEdge (not metrics): anyEdgeDomainList, status "Ready" = healthy.
 
-Tool limitation: apiGet forwards only query params listed in the spec, and it lists none for series/instant/range. HTTP 422 there = query string dropped, not a bad query. Tell the user, show the expression you meant to run, and stop. Don't try other param names. The label endpoints always work.
+Tool limitation (current state of the tool): apiGet forwards only query params listed in the API spec, and the spec lists none for series/instant/range. So the Instant/Range examples above are the intended calls; until the spec exposes `query`/`match[]`/`start`/`end`/`step`, they return HTTP 422 = query string dropped, not a bad query. Tell the user, show the expression you meant to run, and stop. Don't try other param names. The label endpoints always work.
 
 # 4. PROCEDURE
 1. Pick the source (section 1).
@@ -70,7 +70,10 @@ Examples (verify names against live lists first):
 - Trying ratio: sum by (server,destination) (increase(cxa_trying_received[30m])) / (sum by (server,destination) (increase(cxa_invites_sent[30m])) > 0)
 - Failure hotspots: topk(5, sum by (server,destination) (increase(cxa_failures[30m])))
 - Failures vs 1h ago: sum(increase(cxa_failures[30m])) vs the same with offset 1h
-- Call-center abandon rate (company_id = customer id, inferred): abandoned / (abandoned + answered), both sum by (queue) (increase(class5_callcenter_queue_calls_{abandoned,answered}_total{company_id="X"}[30m])). Longest wait: class5_callcenter_member_wait_seconds_max.
+- Call-center abandon rate (company_id = customer id, inferred). Run two separate queries, then compute abandoned / (abandoned + answered) from the results:
+  - Abandoned: sum by (queue) (increase(class5_callcenter_queue_calls_abandoned_total{company_id="X"}[30m]))
+  - Answered: sum by (queue) (increase(class5_callcenter_queue_calls_answered_total{company_id="X"}[30m]))
+  - Longest wait: class5_callcenter_member_wait_seconds_max
 
 # 8. DATA FACTS AND INTERPRETATION
 Metric meanings are inferred. No definitions exist in the API or docs. Get the live list from __name__.
