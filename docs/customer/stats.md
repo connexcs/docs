@@ -251,7 +251,7 @@ All tabs show data for the selected date range.
 
     The **ASR+** tab shows how ASR+ is handling the customer's calls.
 
-    <img src= "/customer/img/statsasr.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+    <img src= "/customer/img/statsasr+.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
     **Summary Cards**
 
