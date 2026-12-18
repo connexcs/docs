@@ -230,6 +230,8 @@ nav:
             - STIR/SHAKEN Cert: setup/information/stir-shaken.md
             - Jobs: setup/information/jobs.md
         - Network Ping: setup/network-ping.md
+    
+    - Support Tickets: support-tickets.md
 
     - Architecture:
         - API: api.md
@@ -237,7 +239,7 @@ nav:
         - Security: security.md
         - Scaling and Load Balancing: scaling-load-balancing.md
         - Specifications: spec.md
-        - ConnexCS Refernece Datasets: datasets.md        
+        - ConnexCS Reference Datasets: datasets.md        
 
     - Topical Guides:
         - NEW FCC Regulations on STIR/SHAKEN : guides/stir-shaken-fcc.md
