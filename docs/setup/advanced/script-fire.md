@@ -124,10 +124,15 @@ The **Console Output** shows live debug output from every run of the script, suc
 
 Click **`Code Snippet`** to open a library of ready-made examples.
 
-
 Use **Search snippet** to find one, then select it to use it in your script.
 
 <img src= "/setup/img/scriptfire3.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+<img src= "/setup/img/scriptfire4.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+<img src= "/setup/img/scriptfire5.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+<img src= "/setup/img/scriptfire6.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 | Snippet | What it does |
 | --- | --- |
@@ -144,12 +149,6 @@ Use **Search snippet** to find one, then select it to use it in your script.
 | **PIN Verification** | Asks the caller for a PIN and checks it before continuing. |
 | **Simple Greeting** | Greets the caller, using their CLI from the SIP header. |
 | **Customer Credit Balance Announcer Using SIP users** | Reads out the customer's credit balance to the caller. |
-
-<img src= "/setup/img/scriptfire4.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-
-<img src= "/setup/img/scriptfire5.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-
-<img src= "/setup/img/scriptfire6.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ## Available Modules
 
