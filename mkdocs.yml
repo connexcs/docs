@@ -214,6 +214,21 @@ nav:
             - RTP Block: setup/advanced/rtp-block.md
             - Reseller Account: setup/advanced/reseller.md
             - Fraud Profile: setup/advanced/fraud.md
+            - Script Fire: 
+                - Introduction: setup/advanced/script-fire.md
+                - Script Fire API Reference:
+                    - cxC5Server: setup/advanced/cxC5Server.md
+                    - cxCallControl: setup/advanced/cxCallControl.md
+                    - cxJob: setup/advanced/cxJob.md
+                    - cxKV: setup/advanced/cxKV.md
+                    - cxMcpServer: setup/advanced/cxMcpServer.md
+                    - cxPubSub: setup/advanced/cxPubSub.md
+                    - cxRegistry: setup/advanced/cxRegistry.md
+                    - cxRest: setup/advanced/cxRest.md
+                    - cxRouter: setup/advanced/cxRouter.md
+                    - cxSend: setup/advanced/cxSend.md
+                    - cxWebSocket: setup/advanced/cxWebSocket.md
+                - Live transcription via WebSocket: setup/advanced/livetranscription.md    
         - Integrations:
             - API: setup/integrations/api.md
             - Portal: setup/integrations/portal.md
