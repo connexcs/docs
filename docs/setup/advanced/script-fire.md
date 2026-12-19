@@ -7,7 +7,6 @@
 <strong>Difficulty</strong>: Intermediate<br>
 <strong>Time Required</strong>: 15–30 minutes<br>
 <strong>Prerequisites</strong>: ConnexCS account with access to the Setup → Advanced section; basic knowledge of JavaScript<br>
-<strong>Related Topics</strong>: <a href="https://docs.connexcs.com/apps/architecture/scriptforge/">ScriptForge Architecture</a>, <a href="https://docs.connexcs.com/apps/architecture/scriptforge-migration/">ScriptForge Migration Guide</a>, <a href="https://docs.connexcs.com/apps/architecture/livetranscription/">Live Transcription via WebSocket</a><br>
 <strong>Next Steps</strong>: Attach your script to a route, a Class 5 destination or an app, and monitor it from the Console<br>
 
 </details>
@@ -16,7 +15,11 @@
 
 ## Overview
 
-**Script Fire** is the ConnexCS serverless scripting platform. It replaces **ScriptForge**. Use it to write small JavaScript functions that run on ConnexCS servers, for example to customise call routing, control Class 5 calls, call the ConnexCS API, send emails and SMS, or run scheduled jobs.
+**Script Fire** is the ConnexCS server-less scripting platform.
+
+It replaces **ScriptForge**.
+
+Use it to write small JavaScript functions that run on ConnexCS servers, for example to customise call routing, control Class 5 calls, call the ConnexCS API, send emails and SMS, or run scheduled jobs.
 
 You write, run and debug your scripts in the built-in editor, with live console output and ready-made code snippets to get started quickly.
 
@@ -55,11 +58,12 @@ The script opens in the [Script Fire editor](#script-fire-editor).
 | **Public** | Turn on to allow the script to be called publicly. |
 | **Class 5 Destination** | The Class 5 destination (for example, an extension) that runs this script when called. |
 | **PBX Server** | The Class 5 (PBX) server that runs the script, for example `pbx.connexcs.com`. |
-| **Global Routing Priority** | When the script runs as part of global routing: **Run First** or **Run Last**. |
+| **Global Routing Priority** | When the script runs as part of global routing: **Run First**, **Run Last**, or **Disable**. |
 | **CRON** | A CRON expression to run the script automatically on a schedule. Leave it empty if the script doesn't need a schedule. |
 
 !!! tip "Editing the configuration later"
-    Click **Edit Config** in the editor to change any of these fields after the script is created.
+    Click **Edit Config** in the editor to change any of these fields after the script is created. <img src= "/setup/img/scriptfire7.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+
 
 ## Script Fire Editor
 
@@ -118,7 +122,10 @@ The **Console Output** shows live debug output from every run of the script, suc
 
 ## Code Snippets
 
-Click **`Code Snippet`** to open a library of ready-made examples. Use **Search snippet...** to find one, then select it to use it in your script.
+Click **`Code Snippet`** to open a library of ready-made examples.
+
+
+Use **Search snippet** to find one, then select it to use it in your script.
 
 <img src= "/setup/img/scriptfire3.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
@@ -140,6 +147,10 @@ Click **`Code Snippet`** to open a library of ready-made examples. Use **Search 
 
 <img src= "/setup/img/scriptfire4.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
+<img src= "/setup/img/scriptfire5.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+<img src= "/setup/img/scriptfire6.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+
 ## Available Modules
 
 Script Fire includes built-in modules for common tasks:
@@ -155,4 +166,4 @@ Script Fire includes built-in modules for common tasks:
 | `cxSend` | Send emails and SMS. |
 | `cxWebSocket` | Open WebSocket connections for real-time communication. |
 
-You can also use third-party npm libraries through [esm.sh](https://esm.sh), with no installation needed. For full details, see [ScriptForge Architecture](https://docs.connexcs.com/apps/architecture/scriptforge/).
+You can also use third-party npm libraries through [esm.sh](https://esm.sh), with no installation needed.
