@@ -7,7 +7,7 @@
 <strong>Difficulty</strong>: Beginner<br>
 <strong>Time Required</strong>: 10–15 minutes<br>
 <strong>Prerequisites</strong>: ConnexCS account with access to Management → Carrier<br>
-<strong>Related Topics</strong>: <a href="https://docs.connexcs.com/carrier/carrier/">Carrier</a>, <a href="https://docs.connexcs.com/logging/">Logging</a>, <a href="https://docs.connexcs.com/customer/routing/">Routing</a><br>
+<strong>Related Topics</strong>: <a href="https://docs.connexcs.com/carrier/">Carrier</a>, <a href="https://docs.connexcs.com/logging/">Logging</a>, <a href="https://docs.connexcs.com/customer/routing/">Routing</a><br>
 <strong>Next Steps</strong>: Review carrier channel and CPS limits, investigate failing calls in <a href="https://docs.connexcs.com/logging/">Logging</a><br>
 
 </details>
