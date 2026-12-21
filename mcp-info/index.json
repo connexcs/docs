@@ -1,7 +1,12 @@
 {
-  "generatedAt": "2026-12-18T12:22:00.000Z",
+  "generatedAt": "2026-12-18T12:41:33.000Z",
   "version": "1.0",
   "examples": [
+    {
+      "name": "Introduction",
+      "path": "introduction.md",
+      "url": "introduction.md"
+    },
     {
       "name": "Control Panel",
       "path": "control-panel.md",
@@ -18,5 +23,5 @@
       "url": "scriptforge-router-mode.md"
     }
   ],
-  "total": 3
+  "total": 4
 }
