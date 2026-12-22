@@ -21,7 +21,12 @@
       "name": "ScriptForge Router Mode",
       "path": "scriptforge-router-mode.md",
       "url": "scriptforge-router-mode.md"
+    },
+    {
+      "name": "Call Debug Guide",
+      "path": "call-debug-guide.md",
+      "url": "call-debug-guide.md"
     }
   ],
-  "total": 4
+  "total": 5
 }
