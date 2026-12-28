@@ -7,6 +7,7 @@
 <strong>Difficulty</strong>: Intermediate<br>
 <strong>Time Required</strong>: 15–30 minutes<br>
 <strong>Prerequisites</strong>: ConnexCS account with access to the Setup → Advanced section; basic knowledge of JavaScript<br>
+<strong>Related Topics</strong>: <a href="https://docs.connexcs.com/apps/architecture/scriptforge/">ScriptForge</a>, <a href="https://docs.connexcs.com/apps/architecture/scriptforge-migration/">ScriptForge Migration Guide</a><br>
 <strong>Next Steps</strong>: Attach your script to a route, a Class 5 destination or an app, and monitor it from the Console<br>
 
 </details>
@@ -41,7 +42,7 @@ You write, run and debug your scripts in the built-in editor, with live console 
 
 The script opens in the [Script Fire editor](#script-fire-editor).
 
-<img src= "/setup/img/scriptfire1.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/setup/img/scriptfire1.png" alt="Script Fire list page with the new-script dialog open, showing the name, type, language, timeout, processes, routing and scheduling fields" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ### Script Fields
 
@@ -62,14 +63,14 @@ The script opens in the [Script Fire editor](#script-fire-editor).
 | **CRON** | A CRON expression to run the script automatically on a schedule. Leave it empty if the script doesn't need a schedule. |
 
 !!! tip "Editing the configuration later"
-    Click **Edit Config** in the editor to change any of these fields after the script is created. <img src= "/setup/img/scriptfire7.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+    Click **Edit Config** in the editor to change any of these fields after the script is created. <img src= "/setup/img/scriptfire7.png" alt="Configuration dialog open over the editor, showing the same script fields for an existing script" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 
 ## Script Fire Editor
 
 The editor shows the script's code on the left, the **Response** panel on the right, and the **Console Output** at the bottom. The bar at the top shows the script's **Type**, **Language**, **Timeout** and whether it's **Active**.
 
-<img src= "/setup/img/scriptfire2.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/setup/img/scriptfire2.png" alt="Script Fire editor with the code on the left, the Response panel on the right showing Success HTTP 200 and the returned value, and the Console Output along the bottom" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ### Toolbar
 
@@ -126,19 +127,21 @@ Click **`Code Snippet`** to open a library of ready-made examples.
 
 Use **Search snippet** to find one, then select it to use it in your script.
 
-<img src= "/setup/img/scriptfire3.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+The library is one scrolling list of snippet cards. The screenshots below show it from top to bottom.
 
-<img src= "/setup/img/scriptfire4.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/setup/img/scriptfire3.png" alt="Code Snippets library, first row of snippet cards: Class 5 Programmable Voice Application, Class 5 Account Jump, and the customer data example" style="border: 2px solid #4472C4; border-radius: 8px;">
 
-<img src= "/setup/img/scriptfire5.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/setup/img/scriptfire4.png" alt="Code Snippets library, second row: Add Custom SIP Headers to Outbound Call, the ASR pre-check example, and Enforce calling schedules" style="border: 2px solid #4472C4; border-radius: 8px;">
 
-<img src= "/setup/img/scriptfire6.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/setup/img/scriptfire5.png" alt="Code Snippets library, third row: Send an email, Random CLI from DID, and Choose a random CLI from a range of number ranges" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+<img src= "/setup/img/scriptfire6.png" alt="Code Snippets library, final row: Add a job to the job queue, PIN Verification, Simple Greeting, and Customer Credit Balance Announcer" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 | Snippet | What it does |
 | --- | --- |
 | **Class 5 Programmable Voice Application** | Answers a call, plays an IVR prompt to collect digits, and bridges the call. |
 | **Class 5 Account Jump (Pinless Calling Support)** | Identifies a customer by their CLI so they can call without entering a PIN. |
-| **Uses cxRest to authenticate and fetch customer data from the ConnexCS API** | Shows how to authenticate with the ConnexCS API and read customer data. |
+| **Uses `cxRest` to authenticate and fetch customer data from the ConnexCS API** | Shows how to authenticate with the ConnexCS API and read customer data. |
 | **Add Custom SIP Headers to Outbound Call** | Adds custom SIP headers, such as a timestamp, to the outbound call. |
 | **ASRPlus Pre-Check for Faster Call Failure** | Checks the dialled number with ASR+ and fails the call early if the number is invalid. |
 | **Enforce calling schedules based on the day of the week and time** | Allows or blocks calls based on the day and time. |
@@ -156,13 +159,16 @@ Script Fire includes built-in modules for common tasks:
 
 | Module | Use it to |
 | --- | --- |
-| `cxCallControl` | Control Class 4 and Class 5 calls, originate calls and manage queues. |
-| `cxC5Server` | Control live Class 5 calls, including media, text-to-speech, IVR, recording and transcription. |
-| `cxJob` | Add work to the background job queue. |
-| `cxKV` | Store data in a globally synced key-value store, with optional expiry. |
-| `cxPubSub` | Send and receive real-time messages. |
-| `cxRest` | Call the ConnexCS API with authentication. |
-| `cxSend` | Send emails and SMS. |
-| `cxWebSocket` | Open WebSocket connections for real-time communication. |
+| [`cxC5Server`](cxC5Server.md) | Control live Class 5 calls, including media, text-to-speech, IVR, recording and transcription. |
+| [`cxCallControl`](cxCallControl.md) | Control Class 4 and Class 5 calls, originate calls and manage queues. |
+| [`cxJob`](cxJob.md) | Add work to the background job queue. |
+| [`cxKV`](cxKV.md) | Store data in a globally synced key-value store, with optional expiry. |
+| [`cxMcpServer`](cxMcpServer.md) | Expose your scripts as tools to an AI assistant over MCP. |
+| [`cxPubSub`](cxPubSub.md) | Send and receive real-time messages. |
+| [`cxRegistry`](cxRegistry.md) | Read and write entries in the service registry. |
+| [`cxRest`](cxRest.md) | Call the ConnexCS API with authentication. |
+| [`cxRouter`](cxRouter.md) | Change how a call is routed from within a script. |
+| [`cxSend`](cxSend.md) | Send emails and SMS. |
+| [`cxWebSocket`](cxWebSocket.md) | Open WebSocket connections for real-time communication. |
 
 You can also use third-party npm libraries through [esm.sh](https://esm.sh), with no installation needed.
