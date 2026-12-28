@@ -41,7 +41,7 @@ The page updates automatically. The time since the last update is shown at the t
 
 | Card | Description |
 | --- | --- |
-| **Blocked Now** | The number of addresses currently blocked, with the number of different block reasons and how many blocks have expired. |
+| **Blocked Now** | The number of addresses currently blocked, the number of separate reasons behind those blocks, and the number of blocks that have expired. |
 | **Servers Reporting** | How many of your servers are sending firewall data, out of the total, and how many aren't responding. |
 | **Top Reason** | The most common block reason, and how many of the current blocks it accounts for. |
 
@@ -58,12 +58,12 @@ Shows how many addresses are blocked for each reason, with a bar for each one.
 
 | Reason | Description |
 | --- | --- |
-| **apiban** | The address is on the APIBAN list, a shared blocklist of IP addresses known to attack VoIP systems. |
-| **unspecified** | The address was blocked without a specific reason being recorded. |
-| **user-agent** | The address sent SIP requests with a User-Agent known to belong to attack or scanning tools. |
-| **scanner** | The address belongs to a known network scanner. |
-| **reg-scan** | The address made repeated failed SIP registration attempts, a sign of password guessing. |
-| **injection** | The address sent requests containing injection attacks, such as malicious code in SIP headers. |
+| `apiban` | The address is on the APIBAN list, a shared blocklist of IP addresses known to attack VoIP systems. |
+| `unspecified` | The address was blocked without a specific reason being recorded. |
+| `user-agent` | The address sent SIP requests with a User-Agent known to belong to attack or scanning tools. |
+| `scanner` | The address belongs to a known network scanner. |
+| `reg-scan` | The address made repeated failed SIP registration attempts, a sign of password guessing. |
+| `injection` | The address sent requests containing injection attacks, such as malicious code in SIP headers. |
 
 ### Current Blocks
 
@@ -100,12 +100,12 @@ Click an IP address in the list to open **IP Lookup**, which shows information a
 
 | Information | Fields |
 | --- | --- |
-| **Address** | **Ip** and **Version** (IPv4 or IPv6). |
-| **Location** | **City**, **Region**, **Region Code**, **Postal**, **Latitude** and **Longitude**. |
-| **Country** | **Country**, **Country Name**, **Country Code**, **Country Code Iso3**, **Country Capital**, **Country Tld**, **Continent Code**, **In Eu**, **Country Calling Code**, **Country Area** and **Country Population**. |
-| **Time** | **Timezone** and **Utc Offset**. |
-| **Currency and Language** | **Currency**, **Currency Name** and **Languages**. |
-| **Network** | **Asn** (the network's Autonomous System Number) and **Org** (the organisation or ISP that owns the address). |
+| **Address** | `Ip` and `Version` (IPv4 or IPv6). |
+| **Location** | `City`, `Region`, `Region Code`, `Postal`, `Latitude` and `Longitude`. |
+| **Country** | `Country`, `Country Name`, `Country Code`, `Country Code Iso3`, `Country Capital`, `Country Tld`, `Continent Code`, `In Eu`, `Country Calling Code`, `Country Area` and `Country Population`. |
+| **Time** | `Timezone` and `Utc Offset`. |
+| **Currency and Language** | `Currency`, `Currency Name` and `Languages`. |
+| **Network** | `Asn` (the network's Autonomous System Number) and `Org` (the organisation or ISP that owns the address). |
 
 <img src= "/setup/img/firewalliplookup.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
