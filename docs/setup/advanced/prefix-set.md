@@ -7,7 +7,7 @@
 <strong>Difficulty</strong>: Intermediate<br>
 <strong>Time Required</strong>: 10–15 minutes<br>
 <strong>Prerequisites</strong>: ConnexCS account with access to Setup → Advanced → Prefix Set<br>
-<strong>Related Topics</strong>: <a href="https://docs.connexcs.com/customer/routing/">Routing</a>, <a href="https://docs.connexcs.com/global-routing/">Global Routing</a>, <a href="https://docs.connexcs.com/customer-ratecard/">Customer Rate Cards</a>, <a href="https://docs.connexcs.com/guides/howto/restrict-calling-plan/">Dial-Plan Rules</a>, <a href="https://docs.connexcs.com/dnc/">Do Not Call (DNC)</a><br>
+<strong>Related Topics</strong>: <a href="https://docs.connexcs.com/customer/routing/">Routing</a>, <a href="https://docs.connexcs.com/global-routing/">Global Routing</a>, <a href="https://docs.connexcs.com/customer-ratecard/">Customer Rate Cards</a>, <a href="https://docs.connexcs.com/guides/howto/restrict-calling-plan/">Dial-Plan Rules</a>, <a href="https://docs.connexcs.com/dnc/"><code>Do Not Call</code> (DNC)</a><br>
 <strong>Next Steps</strong>: Apply the Prefix Set to the appropriate customer routing, global routing, or rate card configuration. Review the configured flags and verify that prefix matching and customer access permissions work as intended.<br>
 
 </details>
@@ -79,7 +79,7 @@ The **Flags** field determines how the Prefix Set is used. The available options
 
 5. Review the number of new entries displayed by the interface.
 
-6. Click **Add number(s)** to add the numbers to the database. <br><img src="/apps/img/ps6.png" alt="Paste or Upload Numbers window showing the text area and file upload option" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+6. Click **Add numbers** to add the numbers to the database. <br><img src="/apps/img/ps6.png" alt="Paste or Upload Numbers window showing the text area and file upload option" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
     !!! Note "The interface shown supports `.txt` and `.csv` files up to 20 MB. Check the displayed count before confirming the upload."
 
@@ -127,7 +127,7 @@ Validate all entries against your intended numbering plan and calling rules befo
 - **Review customer access** and grant only the permissions required.
 - **Use bulk upload** to manage large number lists efficiently.
 - **Confirm destructive operations** before deleting entries or emptying a database.
-- **Use the DNC feature when appropriate**. See [Do Not Call (DNC)](https://docs.connexcs.com/dnc/) for dedicated DNC list management.
+- **Use the DNC feature when appropriate**. See [`Do Not Call` (DNC)](https://docs.connexcs.com/dnc/) for dedicated DNC list management.
 
 ## Troubleshooting
 
