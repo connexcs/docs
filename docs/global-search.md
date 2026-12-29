@@ -26,10 +26,10 @@ You only see results that your user account has permission to open.
 
 ## Open Global Search
 
-1. Click the **Search** bar in the header, or press **Ctrl + K** (Windows and Linux) or **⌘ + K** (Mac) from any page.
+1. Click the **Search** bar in the header, or press `Ctrl + K` (Windows and Linux) or `⌘ + K` (Mac) from any page.
 2. Start typing. Results appear immediately, grouped by type.
 3. Use **↑** / **↓** to move through the results and press **Enter** to open one.
-4. Press **Esc** or click **esc** in the search box to close it.
+4. Press `Esc` or click `esc` in the search box to close it.
 
 !!! tip "Move and resize the search window"
     You can drag the search window by its top edge and resize it from its edges.
@@ -123,8 +123,8 @@ Type `>` (or search for an action by name) to run Control Panel commands from th
 
 Anything you type in the search box can also be sent elsewhere:
 
-* **Ask AI**: Click **Ask AI** in the search box or press **Ctrl / ⌘ + I** to send your text to the AI agent. If the box is empty, a new AI chat opens.
-* **Run in terminal**: Press **Ctrl / ⌘ + `** to run your text in the CLI terminal.
+* **Ask AI**: Click **Ask AI** in the search box or press `Ctrl / ⌘ + I` to send your text to the AI agent. If the box is empty, a new AI chat opens.
+* **Run in terminal**: Press ``Ctrl / ⌘ + ` `` to run your text in the CLI terminal.
 
 ## Empty Search
 
@@ -145,7 +145,7 @@ They're not sent to or stored on ConnexCS servers.
 * Only pages, documentation, files, tables and apps are remembered.
 
 !!! info "What's never saved"
-    **Customers, carriers, list rows and values you paste are never saved** as recents.
+    **Customers, carriers, list rows and values you paste are never saved** as recent searches.
 
     Text the search reads from your open pages is kept only while the tab is open, for up to 30 minutes. It is cleared when you log out and is never saved to your browser's storage. Password and other secret fields are never read.
 
@@ -153,15 +153,15 @@ They're not sent to or stored on ConnexCS servers.
 
 | Keys | Action |
 | --- | --- |
-| **Ctrl / ⌘ + K** | Open the search |
+| `Ctrl / ⌘ + K` | Open the search |
 | **↑** / **↓** | Move through the results |
 | **Enter** | Open the selected result |
-| **Ctrl / ⌘ + Enter** | Open the selected result in a new browser tab |
-| **Ctrl / ⌘ + C** | Copy a link to the selected result |
-| **Tab** / **Shift + Tab** | Next / previous result tab |
-| **Ctrl / ⌘ + I** | Ask the AI agent |
-| **Ctrl / ⌘ + `** | Run the text in the CLI terminal |
-| **Esc** | Close the search |
+| `Ctrl / ⌘ + Enter` | Open the selected result in a new browser tab |
+| `Ctrl / ⌘ + C` | Copy a link to the selected result |
+| `Tab` / `Shift + Tab` | Next / previous result tab |
+| `Ctrl / ⌘ + I` | Ask the AI agent |
+| ``Ctrl / ⌘ + ` `` | Run the text in the CLI terminal |
+| `Esc` | Close the search |
 
 !!! tip "Mouse shortcuts"
-    **Ctrl / ⌘-click** or middle-click a result to open it in a background tab, or right-click it to copy its link.
+    `Ctrl / ⌘-click` or middle-click a result to open it in a background tab, or right-click it to copy its link.
