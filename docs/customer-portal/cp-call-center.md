@@ -47,7 +47,7 @@ Click **:material-help-circle-outline:** on a widget for a description of what i
 | **Abandonment Rate** | The percentage of callers who hung up before reaching an agent, with the number of abandoned calls. |
 | **SLA Breaches** | The number of callers who waited longer than the queue's maximum wait time. |
 | **Staffing Risk** | The number of agents assigned to a queue tier who are logged out. |
-| **Near Auto-Removal** | The number of agents close to their missed-call limit, who may soon be removed from the queue automatically. |
+| `Near Auto-Removal` | The number of agents close to their missed-call limit, who may soon be removed from the queue automatically. |
 | **On External Call** | The number of agents skipped by queue routing because they're on a call outside the queue. |
 | **Untiered Agents** | The number of agents who aren't in any queue, so they can't receive queue calls. |
 | **Unstaffed Queues** | The number of queues with no agents assigned. |
@@ -87,6 +87,8 @@ Ranks your agents by the number of calls they answered.
 | **Queues** | The number of queues the agent is assigned to. |
 | **Answered / Missed** | The number of queue calls the agent answered and missed. |
 | **Answer Rate** | The percentage of offered calls the agent answered. |
+| **Talk Time** | How long the agent has spent on queue calls. |
+| **Idle Since** | How long the agent has been without a queue call. |
 
 ## List
 
@@ -101,6 +103,9 @@ The **List** tab shows all Call Center queues on your account.
 | **Strategy** | How calls are distributed to agents, for example `ring-all`. |
 
 Use **Search** to find a queue, and **:material-refresh:** to reload the list.
+
+!!! tip "Show or hide columns"
+    The three columns above are the ones shown by default. Click **Columns** on the right of the grid to show the rest of the queue's settings, including **MOH Sound**, **Time Base Score**, the **Max Wait Time** limits, **Agent No-Answer Status**, the **Tier Rule** settings, **Discard Abandoned After**, **Abandoned Resume Allowed**, **Failover Destination**, **PBX Server**, **C4 Server**, **Record Template**, **Created At** and **Updated At**. These are read-only here: queues are configured by your provider.
 
 ## View a Call Center Queue
 
