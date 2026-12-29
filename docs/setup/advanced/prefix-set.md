@@ -32,7 +32,7 @@ Prefix Sets support plain-text prefixes and regular expressions (RegEx). You can
 
 5. Select the appropriate options in **Flags**. You can select multiple flags depending on the intended use of the Prefix Set.
 
-6. Click **Save** to create the Prefix Set. <br><img src="/apps/img/ps3.png" alt="Add Number window showing the Phone Number field and Save button" width="600" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+6. Click **Save** to create the Prefix Set. <br><img src="/apps/img/ps3.png" alt="Prefix Set window filled in with a name, customer and flags, and the Save button" width="600" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 ### Step 2: Configure Prefix Set Flags
 
