@@ -60,7 +60,7 @@ To create a Conference room, click **:material-plus:**.
 
 Click **`Save`** and the new conference room is available for use.
 
-<img src= "/class5/img/conference1.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/class5/img/conference1.png" alt="New conference form with the name, extension, PIN, flags and PBX server fields" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 !!! tip "Conference calls for external callers"
     Only customers internal to ConnexCS can use the standard Conference configuration.
@@ -95,7 +95,7 @@ Use child conferences when different groups need different settings on the same 
 6. In **Flags**, select the flags for this group of callers.
 7. Click **`Save`**.
 
-<img src= "/class5/img/conference2.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+<img src= "/class5/img/conference2.png" alt="Child conference form with the parent conference field selected" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ## Conference Flags
 
