@@ -44,7 +44,7 @@ The toolbar has these buttons:
 
 ## Add numbers
 
-There're two ways to add numbers. Both use the **Add Numbers** window, and both accept the same number format:
+Two ways exist to add numbers. Both use the **Add Numbers** window, and both accept the same number format:
 
 - One number per line, or numbers separated by commas.
 - International format without the leading `+` or `00`, for example `441234567890`.
@@ -61,7 +61,7 @@ Use this method for a few numbers that you can type or paste.
 
 3. Check the green badge below the text area. It shows how many new numbers will be added, for example **2 new**.
 
-4. Click **Add *n* number(s)**.
+4. Click **Add *n* numbers**.
 
     <img src="/customer-portal/img/nl3.png" alt="Add Numbers window with two numbers entered, a 2 new badge, and the Add 2 numbers button" width="600" style="border: 2px solid #4472C4; border-radius: 8px;">
 
@@ -88,7 +88,7 @@ Use this method for a large list of numbers. The window also accepts `.txt` file
 
 4. Check the file name and size shown in the window, and the green badge showing how many new numbers will be added. To choose a different file, click **Remove** and load it again.
 
-5. Click **Add *n* number(s)**.
+5. Click **Add *n* numbers**.
 
     <img src="/customer-portal/img/nl6.png" alt="Add Numbers window showing a loaded CSV file, a 2 new badge, and the Add 2 numbers button" width="600" style="border: 2px solid #4472C4; border-radius: 8px;">
 
