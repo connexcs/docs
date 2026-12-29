@@ -497,7 +497,7 @@ Use the filters at the top of the page to choose which data is shown. They apply
 | **All customers** | Select one or more customers to show only their call centers. |
 | **All call centers** | Select one or more call-center queues to show. |
 | **Date range** | Select a custom start and end date and time. |
-| **Auto-refresh** | Turn on to update the data automatically. |
+| `Auto-refresh` | Turn on to update the data automatically. |
 | **:material-refresh:** | Click to reload the data straight away. |
 
 !!! tip "Working with charts"
