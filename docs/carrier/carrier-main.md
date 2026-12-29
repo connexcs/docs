@@ -29,7 +29,7 @@ This provider should have returned a 404 at least once for reliable data.
   The counter doesn't include SIP 200 responses for connected calls.
   This simplistic measurement can measure a carrier's ability to connect calls or a particular route: a connected call resets the counter, a failed call increments the counter by one.
 Some Fails aren't alarming, but be on the lookout for higher numbers in the thousands.
-+ **Trust Score**: The **Trust Score** card rates how reliable and genuine a carrier's traffic is, based on its recent calls. Use it to spot carriers that may be faking answers, inflating call durations or routing calls poorly, before they affect your margins or customers. <br><img src= "/carrier/img/trustscorecarrier.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
++ **Trust Score**: The **Trust Score** card rates how reliable and genuine a carrier's traffic is, based on its recent calls. Use it to spot carriers that may be faking answers, inflating call durations or routing calls poorly, before they affect your margins or customers. <br><img src= "/carrier/img/trustscorecarrier.png" alt="Trust Score card showing the score, rating, focus area and signal areas for a carrier" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
 | Field | Description |
 | --- | --- |
