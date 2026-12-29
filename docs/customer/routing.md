@@ -229,7 +229,7 @@ Use **Count Attempts** to stop repeated dialling of unreachable numbers, which i
 
     The last(4<sup>th</sup> call) redial call was placed at 08:00 PM, so the customer can start redialing at 08:00 PM the next day.
 
-+ **DNC (Do Not Call) List**: The customer won't be able to dial the numbers in the specified DNC list. To use your own list, select a [**Prefix Set**](/setup/advanced/prefix-set/#use-3-number-database) that has the **Database** flag enabled.
++ **DNC (`Do Not Call`) List**: The customer won't be able to dial the numbers in the specified DNC list. To use your own list, select a [**Prefix Set**](/setup/advanced/prefix-set/#use-3-number-database) that has the **Database** flag enabled.
 
     Apart from your own DNC list you can also choose [**United States Federal DNC**](https://www.donotcall.gov/) or [**United Kingdom TPS**](https://www.tpsonline.org.uk/). Choosing not to accept telemarketing calls is possible because of the National Do Not Call Registry.
 
