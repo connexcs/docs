@@ -216,13 +216,13 @@ Configure the Stripe API Keys in ConnexCS:
 A **Stripe webhook** lets Stripe notify ConnexCS when a customer's payment succeeds, so their balance is credited automatically. Each webhook has a **webhook secret**, which ConnexCS uses to confirm that payment notifications really come from Stripe.
 
 !!! warning "No webhook secret saved"
-    If the Stripe card shows **No webhook secret saved. Click Config to generate one.**, no webhook is set up yet. Payments made through Stripe may not be confirmed automatically until you add one.
+    If the Stripe card shows **No webhook secret saved. Click `Config` to generate one.**, no webhook is set up yet. Payments made through Stripe may not be confirmed automatically until you add one.
 
 #### Add a Stripe Webhook
 
 1. Go to **My Installed Integrations** and find the **Stripe** card. <br><img src= "/setup/img/stripe1.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
-2. Click **:material-alert-circle-outline:** (the orange config icon) on the card. The **Stripe Webhooks** window opens and lists any existing webhooks.
+2. Click **:material-alert-circle-outline:** (the orange configuration icon) on the card. The **Stripe Webhooks** window opens and lists any existing webhooks.
 3. Click **:material-plus: Add Webhook**.<br><img src= "/setup/img/stripe2.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 4. Fill in the fields:
     * **Portal**: Select the Customer Portal that Stripe payments come from.
