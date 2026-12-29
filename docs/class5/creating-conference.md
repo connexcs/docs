@@ -8,7 +8,7 @@
 <strong>Time Required</strong>: Approximately 30–60 minutes<br>
 <strong>Prerequisites</strong>: Active ConnexCS account with Class 5 module access; familiarity with PBX configuration and multi-party audio bridging<br>
 <strong>Related Topics</strong>: <a href="https://docs.connexcs.com/class5/apps/">Class 5 Apps & Workflow Builder</a>, <a href="https://docs.connexcs.com/class5/creating-ivr/">Class 5 IVR Setup</a><br>
-<strong>Next Steps</strong>: Create a conference room (name, extension, PINs, quality, max members, flags), assign a PBX server, link child conferences to a parent conference if different groups need different settings, configure routing to allow external callers if needed, and test the bridge including keypad controls<br>
+<strong>Next Steps</strong>: Create a conference room (name, extension, PIN codes, quality, max members, flags), assign a PBX server, link child conferences to a parent conference if different groups need different settings, configure routing to allow external callers if needed, and test the bridge including keypad controls<br>
 
 </details>
 
@@ -22,7 +22,7 @@ A **Conference** lets several callers talk to each other on the same voice call.
 
 With Conference, you can:
 
-* **Create conference rooms** with their own extension, PINs, audio quality and member limit.
+* **Create conference rooms** with their own extension, PIN codes, audio quality and member limit.
 * **Control how callers join** using flags, for example joining muted, as a moderator, or ending the conference when a host leaves.
 * **Link conferences together** using a parent conference, so different groups of callers can join the same conversation with different settings.
 * **Let external callers join** by pointing a Customer DID to the conference extension.
@@ -75,7 +75,7 @@ The **Parent Conference** is the main conference, and a **Child Conference** is 
 
 Callers in the parent and child conferences are connected and can talk to each other.
 
-Each child conference has its own extension, PINs and flags. This lets you give different groups of people different settings while they still take part in the same conversation.
+Each child conference has its own extension, PIN codes and flags. This lets you give different groups of people different settings while they still take part in the same conversation.
 
 **When to Use?**
 
