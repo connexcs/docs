@@ -157,9 +157,9 @@ See [Results and Editing Rows](#results-and-editing-rows) for cells that can't b
 4. Click :material-plus: **`Add column`** to add a row for each column. Click **X** at the end of a row to remove it.
       + **Name**: The column name, for example `id_1`.
       + **Type**: The kind of data the column holds. See [Column Types](#column-types). A column's type can't be changed after the table is created.
-      + **Size**: The maximum length for `varchar` columns, for example `255`. For `numeric` columns, it sets the precision and scale. Types that don't take a size show **—**.
+      + **Size**: The maximum length for `varchar` columns, for example `255`. For `numeric` columns, it sets the precision and scale. Types that don't take a size show `—`.
       + **Required**: When selected, every row must have a value in this column. Primary key columns are always required, so this box is selected and greyed out for them.
-      + **Auto**: Auto-numbered. The database fills in the next number for each new row. Only available for integer types (`int2`, `int4`, `int8`). Auto-numbered columns can't be edited in the results grid.
+      + **Auto**: Numbers the rows for you. The database fills in the next number for each new row. Only available for integer types (`int2`, `int4`, `int8`). Columns numbered this way can't be edited in the results grid.
       + **Key**: Makes the column part of the table's primary key, which identifies each row. Select **Key** on more than one column to create a composite key, where the combination of values must be unique. Primary key columns can't be edited in the results grid.
       + **Default**: The value used when a new row doesn't supply one.
         :material-menu-right: `No default`- The column is left empty (or must be supplied, if **Required**).<br>
@@ -190,8 +190,8 @@ See [Results and Editing Rows](#results-and-editing-rows) for cells that can't b
       + **`text`**: Text of any length. Example: `Customer notes`
       + **`varchar`**: Text with a maximum length, set in **Size**. Example: `+14155550123` (size `20`)
       + **`boolean`**: True or false. Example: `true`
-      + **`int2`**: Small whole number, from -32,768 to 32,767. Example: `120`
-      + **`int4`**: Whole number, from about -2.1 billion to 2.1 billion. Example: `250000`
+      + **`int2`**: Small whole number, from `-32,768` to `32,767`. Example: `120`
+      + **`int4`**: Whole number, from about `-2.1` billion to `2.1` billion. Example: `250000`
       + **`int8`**: Large whole number, up to about ±9.2 quintillion. Use it for IDs and counters that can grow large. Example: `9876543210`
       + **`float4`**: Decimal number with about 6 digits of precision. Values are approximate. Example: `3.14159`
       + **`float8`**: Decimal number with about 15 digits of precision. Values are approximate. Example: `0.000123456789`
@@ -207,7 +207,7 @@ See [Results and Editing Rows](#results-and-editing-rows) for cells that can't b
     !!! tip "Choosing a type"
            + Use `numeric`, not `float4` or `float8`, for prices, rates and anything that must add up exactly.
            + Use `timestamptz` rather than `timestamp` when users or servers are in different time zones.
-           + Use `int8` with **Auto** for an auto-numbered ID column.
+           + Use `int8` with **Auto** for an ID column that numbers itself.
 
       1. Open the table and click **`Upload`**.
       2. Choose a CSV or TSV file, check the column types, then map, review and upload the rows.
@@ -413,7 +413,7 @@ The change is saved to Hearth immediately. **Saving** appears while it's being w
 Some cells can't be edited. Hover over **Read-only** to see why:
 
 + **Primary key columns**: They identify the row.
-+ **Auto-numbered (identity) columns**: The database sets them.
++ **Identity columns**: The database sets them.
 + **Tables without a primary key**: A change couldn't be tied to a single row.
 + **View-only tables**: You only have view access.
 
@@ -465,7 +465,7 @@ To reload the list, right-click **Key Value** and select `Refresh keys`. Close t
 
 Right-click a database and select `Create table`. <br><img src= "/misc/img/db12.png" width= "500" style="border: 2px solid #4472C4; border-radius: 8px;"></br> <br>The table designer opens, where you can configure:</br>
 
-+ **Columns**: Set the name, type, **Required**, **Default**, **Primary key** and **Auto-numbered** (integers only). Some types also have length, precision or scale.
++ **Columns**: Set the name, type, **Required**, **Default**, **Primary key** and **Auto** (integers only). Some types also have length, precision or scale.
 + **Indexes**: Make filtering and sorting faster. A **Unique** index also stops two rows from having the same values.
 + **Foreign keys**: Link columns to another table in the same database, and choose what happens when the referenced row is deleted:
     :material-menu-right: `Block delete`- The referenced row can't be deleted.<br>
@@ -552,7 +552,7 @@ Hearth has two kinds of backup, and you can restore both from the **Data Browser
 | | **Download backup** | **Back up to cloud storage** |
 |---|---|---|
 | **Where it goes** | A file downloaded to your computer | This deployment's cloud storage (S3), kept by Hearth |
-| **What it contains** | The tables *you* can read, at one moment in time | The tables *you* can read, at one moment in time |
+| **What it contains** | The tables *you* can read, at one moment | The tables *you* can read, at one moment |
 | **Who can use it** | Anyone who has the file | Only you. Other users never see your cloud backups. |
 | **Requires** | Read access | Write access, and cloud storage set up on the deployment |
 
@@ -605,12 +605,12 @@ Right-click **Hearth** and select `Restore from backup`, or right-click an empty
 
 3. Click **`Restore`**.
 
-Hearth restores the tables, rows, indexes, foreign keys and auto-numbering in **one step**. Either everything is restored or, if anything fails, nothing is changed. Once a backup file has been sent, you can close the window; you're notified when the restore finishes.
+Hearth restores the tables, rows, indexes, foreign keys and automatic numbering in **one step**. Either everything is restored or, if anything fails, nothing is changed. Once a backup file has been sent, you can close the window; you're notified when the restore finishes.
 
 !!! warning "Restore rules"
     + **Hearth never adds to a database that already has tables.** To recover data into one that does, restore into a new database and copy what you need from there.
     + **Sharing isn't part of a backup.** Restored tables take the sharing of the database they're restored into. Check it afterwards.
-    + **Very large backup files** may be too large to upload from the browser. Back the database up to cloud storage and restore it from there instead.
+    + **Large backup files** may be too big to upload from the browser. Back the database up to cloud storage and restore it from there instead.
 
 ## Translate, cURL and ScriptForge
 
