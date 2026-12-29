@@ -126,7 +126,7 @@ Send the capture to support with the **Call-ID** and the time the problem was he
 
 If callers or agents hear ringing after a call has been answered:
 
-1. Capture SIP and RTP together for an affected call (see above).
+1. Capture SIP and RTP together for an affected call, as described in [**Media Visibility with Direct RTP**](#media-visibility-with-direct-rtp) above.
 2. If the RTP shows the ringing arriving from the carrier's media IP **after** the **200 OK**, the carrier answered the call while its ringback was still playing. This is typical of **False Answer Supervision (FAS)**. Raise it with the carrier, including the capture as evidence.
 3. Send a sample of the same destinations through a different carrier. If the ringing stops, that points strongly to the original carrier.
 4. Check the carrier's [**Reply Management**](https://docs.connexcs.com/carrier/carrier-reply-management/) rules. A rule that rewrites responses (for example, replacing `183 Session Progress` with `180 Ringing`) changes how your equipment handles early media and ringback.
