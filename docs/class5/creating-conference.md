@@ -115,7 +115,7 @@ Flags apply to everyone who joins through that conference, so you can give each 
 |**No MOH**|No music on hold plays when a caller is alone in the conference.|
 |**End Conference**|The conference ends when this caller leaves.|
 |**Min Two**|The conference starts only once at least two members have joined.|
-|**Ghost**|Callers are not counted in the member count and are hidden from other members.|
+|**Ghost**|Callers aren't counted in the member count and are hidden from other members.|
 |**Join Only**|Callers can join an existing conference but can't start one. If the conference isn't running, they're rejected.|
 |**Positive Floor**|The caller takes the floor (becomes the active speaker) when they talk.|
 |**Negative Floor**|Turns off **Positive Floor** for the caller.|
