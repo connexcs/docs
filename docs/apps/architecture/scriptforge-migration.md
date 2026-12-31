@@ -273,13 +273,14 @@ async function main() {
 import cxRest from 'cxRest';
 
 export async function main() {
-    const api = cxRest.auth(process.env.CX_API_USER);
+    const api = cxRest.auth('your-api-token');
     const customers = await api.get('customer');
 }
 ```
 
 **Changes Required:**
 - Change `require` to ES module `import`. The module's default export is the `cxRest` class, so call `cxRest.auth(...)`; calling the import directly throws a `TypeError`.
+- Pass an API token to `cxRest.auth()` instead of an API user's email address. Email addresses are no longer accepted.
 - Add `export` keyword to `main` function
 
 ---
