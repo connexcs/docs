@@ -250,6 +250,8 @@ nav:
     
     - Support Tickets: support-tickets.md
 
+    - Data Browser: data-browser.md
+    
     - Architecture:
         - API: api.md
         - NAT Traversal: far-end-nat-traversal.md
