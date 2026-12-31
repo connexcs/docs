@@ -279,9 +279,8 @@ export async function main() {
 ```
 
 **Changes Required:**
-- Change `require` to ES module `import`
-- Keep calling `cxRest.auth(...)`. The default export is the `cxRest` class, not a function, so `auth(...)` on its own doesn't work
-- Pass an API token to `cxRest.auth()` instead of an API user's email address. Email addresses are no longer accepted
+- Change `require` to ES module `import`. The module's default export is the `cxRest` class, so call `cxRest.auth(...)`; calling the import directly throws a `TypeError`.
+- Pass an API token to `cxRest.auth()` instead of an API user's email address. Email addresses are no longer accepted.
 - Add `export` keyword to `main` function
 
 ---
