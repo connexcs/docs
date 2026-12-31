@@ -214,6 +214,14 @@ Click on a specific Call ID to view details and run call tools.
 
     + **Graphs**: It will display parameters like Re=ound Trip Time, MOS, Jitter, and Packet Loss, only if the call experiences any of these issues.
 
+!!! note "Class 5 and RTP Server mapping"
+    The Call Details now show which servers handled the call:
+
+    * **Class 5 Server**: The Class 5 (PBX) server that processed the call, for example for IVR, queues or conferences.
+    * **RTP Server**: The RTP server that carried the call's media (audio).
+
+    Use this to see where a call was processed and to troubleshoot media or latency issues. <br><img src="/customer/img/rtpandclass5.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+
 *Click each tab for field explanations:*
 
 === "SIP Trace"

@@ -59,6 +59,47 @@ The ConnexCS WebPhone is fully compatible with smartphones, ensuring seamless us
       + Customers can distribute traffic across multiple WebRTC servers.
       + Ensures redundancy and failover support.
 
+## What the WebPhone Handles
+
+The WebPhone is the agent's softphone. Agents use it to answer, hold, mute, and hang up calls.
+
+Call flows such as transfers, IVR menus, and call queues run on the server with **Class 5**, not in the WebPhone itself.
+
+### Call Transfer
+
+The WebPhone doesn't have a transfer button. Set up transfers on the server with [ConneXML](https://docs.connexcs.com/class5/connexml/) (**Class 5 :material-menu-right: Apps**, App Type `ConneXML`).
+
+The [`Press`](https://docs.connexcs.com/class5/connexml/#press) verb lets an agent press a DTMF key during a call to transfer it, either blind or attended. For example, this transfers the call to extension `test4` when the agent presses `3`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+    <Press dtmf_leg="b" digit="3" context="A">
+        <Transfer>test4</Transfer>
+    </Press>
+</Response>
+```
+
+For an attended transfer, where the agent confirms the recipient is available before completing it:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+    <Transfer attended="true">+12025550123</Transfer>
+</Response>
+```
+
+### Welcome Messages, Queues, and IVR
+
+Welcome messages, looping hold messages, out-of-hours messages, and queue announcements can't be built into the WebPhone. Set them up with Class 5, with your WebPhone users as the agents who receive the calls:
+
+1. **Prepare your audio**: Record each message as a `.wav` file and upload it under **Management :material-menu-right: File :material-menu-right: Audio**.
+2. **Create the call queue**: Under **Management :material-menu-right: Customer :material-menu-right: [Customer Name] :material-menu-right: Class5 :material-menu-right: Groups**, create a group with the `Queue` strategy, set the extension, and select your hold music or announcement. WebPhone users join the queue as agents. See [Creating a Group](https://docs.connexcs.com/class5/creating-group/).
+3. **Create the IVR**: Under **Management :material-menu-right: Customer :material-menu-right: [Customer Name] :material-menu-right: Class5 :material-menu-right: IVR**, create an IVR, choose your welcome audio, and map each key to its destination, such as the queue. See [Creating an IVR](https://docs.connexcs.com/class5/creating-ivr/).
+4. **Point your DID to the IVR**: Under **Management :material-menu-right: Customer :material-menu-right: [Customer Name] :material-menu-right: DID**, route the DID to the IVR so inbound calls are answered by the IVR and passed to the queue.
+
+For more advanced call flows, use [ConneXML](https://docs.connexcs.com/class5/connexml/) or [Class 5 Apps](https://docs.connexcs.com/class5/apps/).
+
 ## Technical Details
 
 ### Application
@@ -106,6 +147,9 @@ PKI ensures end-point integrity, so you can be confident that the endpoint you c
     3. WebRTC is configured. (Before proceeding, ensure that WebRTC is properly configured. If you haven’t set it up yet, click on the [link](https://docs.connexcs.com/webphone/#add-webrtc-to-server) to get started.)
 
 ### Step 1: Installing
+
+!!! note "Upgrading from the Classic Store WebPhone"
+    If you use the WebPhone from the Classic Store, install this version from the Anvil Store first, check that it works, and then uninstall the Classic Store version. See [Migrating from the Classic Store](https://docs.connexcs.com/setup/appstore/#migrating-from-the-classic-store).
 
 1. Login to your account.
 2. Navigate to **Setup** :material-menu-right: **App Store**.

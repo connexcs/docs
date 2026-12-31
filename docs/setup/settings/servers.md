@@ -59,6 +59,39 @@ Delivery is within 5 minutes.
 
     It's difficult for us to consider any reactivation problems critical if you persistently top-up only enough credit to cover you for the next day.
 
+### Add a Server
+
+1. Login to your **Control Panel**.
+
+2. Navigate to **Setup :material-menu-right: Settings :material-menu-right: Servers**.
+
+3. Click on the **Deploy Server** (blue `+` button).
+
+4. A window will appear with the following fields:
+
+      1. **Location**: Select the region or data centre where the server will be deployed. Choose a location close to your customers or carriers to reduce latency.
+
+      2. **Type**: Choose the type of server to deploy: **SIP Switch** (handles SIP signalling such as call setup, routing and teardown) or **RTP Server** (handles media, the audio stream of the call). <br>**The note under this field shows whether each server type is available in the selected location.**</br>
+
+      3. **Server Name**: Enter a unique name for the server, for example `mycompany-switch-01`.
+
+      4. **Channels**: Pick the channel tier for the server. A channel is one concurrent call, so this sets how many calls the server can handle at the same time. The selected tier sets the server's **minimum monthly charge**:
+
+        | Channels | Minimum per month |
+        | --- | --- |
+        | 0 – 500 | $20.00 USD |
+        | 501 – 1,000 | $30.00 USD |
+        | 1,001 – 1,500 | $40.00 USD |
+        | 1,501 – 2,000 | $60.00 USD |
+        | 2000+ | Contact us for a custom deployment |
+
+    !!! note "Billing"
+        The tier price is a monthly minimum. Usage above this minimum is billed per minute. Click **How does billing work?** in the window for more details.
+
+5. Click **`Deploy`** to create the server, or **`Cancel`** to close the window without saving.
+
+    <img src= "/setup/img/newserver.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;">
+
 ### Server Zone & Data Routing
 
 + **Deployment Zones**:
@@ -83,6 +116,41 @@ The **Servers** section provides an overview of deployed servers:
 + **Status**: Indicates if the server is able to process calls.
 
     For example, if an account is unpaid, the Status lists the server as "Expired."
+
+## Channels by Server
+
+**Channels by Server** shows how many channels (concurrent calls) each of your servers has used over time. Use it to spot busy periods, compare load across servers, and check whether a server is close to its channel capacity before you [resize](#resize-a-server) it.
+
+<img src= "/setup/img/channelsbyserver.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+### Graph
+
+The graph plots channels in use for each server, with one colored line per server.
+
+* **Time range**: Click **Last 24 Hours** or **Last 7 Days** to change the period shown.
+* **Refresh**: Click **:material-refresh:** to reload the latest data.
+* **Legend**: Shows which color belongs to which server.
+* **Tooltip**: Hover over the graph to see the channels in use at that time. It shows:
+    * The date and time.
+    * **Total**: Channels in use across all servers.
+    * Each server's channels in use out of its capacity, for example `115 / 1,000`.
+
+### Server Table
+
+The table below the graph summarises each server for the selected period:
+
+| Column | Description |
+| --- | --- |
+| **Server** | The server's name and IP address. The colored dot matches its line on the graph. |
+| **Peak** | The highest number of channels in use at the same time. |
+| **Average** | The average number of channels in use. |
+| **Capacity** | The server's maximum number of channels. |
+| **Peak Utilisation** | The peak as a percentage of capacity (**Peak** ÷ **Capacity**). |
+
+!!! tip "Planning a resize"
+    If a server's **Peak Utilisation** is regularly high, consider upgrading it to a higher channel tier. If it stays low, you may be able to downgrade it to reduce your minimum spend.
+
+    Downgrading within 30 days of an upgrade incurs a one-time downgrade fee. See [Resize a Server](#resize-a-server) for details.
 
 ## Clusters
 
@@ -288,14 +356,47 @@ Click **`Actions`** to open the **Server Actions Menu**. The following actions a
 + Servers are deployed using consistent images.
 + Minimal state retention (no CDR data, persistent databases, or direct user interface access).
 
-### Resize Capacity
+### Resize Capacity (Resize a Server)
+
+You can **resize** a server to change its channel tier: **upgrade** to handle more concurrent calls, or **downgrade** to reduce your minimum spend.
+
+#### Resize Pricing
+
+When you resize a server, the new channel tier sets the server's **minimum monthly spend**. These are the same prices used when you [deploy a new server](#add-server).
+
+Usage above the minimum is billed per minute. For current pricing details, visit the [ConnexCS website](https://connexcs.com/pricing).
+
+#### Upgrades and Downgrades
+
+* **Upgrade**: Always free. There's no extra charge to move to a higher channel tier.
+* **Downgrade after 30 days**: Free, if your last upgrade was more than 30 days ago.
+* **Downgrade within 30 days**: A one-time **downgrade fee** is charged if you downgrade within 30 days of your last upgrade. The fee equals the minimum monthly spend of the server's current tier.
+
+!!! warning "Downgrade fee after upgrading"
+    If you upgrade a server and then downgrade it within 30 days, you pay a one-time downgrade fee. Only upgrade if you plan to keep the higher tier for at least 30 days.
+
+#### Server Resize Fields
+
+| Field | Description |
+| --- | --- |
+| **Last Resize** | How long ago the server was last resized. Use it to check whether you're still within the 30-day downgrade fee period. |
+| **Downgrade Fee** | The one-time charge you'd pay if you downgraded the server now. Shows zero once 30 days have passed since the last upgrade. |
+
+#### Account Balance Requirement
+
+To resize a server, your account balance must cover the total minimum monthly spend of **all your active servers**.
+
+!!! example "Example"
+    If you have three active servers, your account balance must be at least the combined minimum monthly spend of all three servers before you can resize any of them.
+
+If your balance is too low, top up your account in **Payments** before you resize.
 
 Use this to update the Channels for the selected server. The update will be active in 15 minutes.  
 
 !!! warning "Impact on services"
     If you increase Channels to 1001 or more, the server will reboot as soon as you click **`Save`**. All calls will stop, and the server can take up to 10 minutes to finish rebooting and begin services again.
 
-### Run Server Update
+#### Run Server Update
 
 **Update Mechanism**:
 
@@ -313,15 +414,11 @@ You can use **Ping** and **MTR**  to test network connectivity and performance.
 
 1. Navigate to **Setup :material-menu-right: Settings :material-menu-right: Servers**.
 2. Click on ![alt text](image.png) icon next to your IP address.
-3. A window will pop-up where you enter the Hostname or IP Address.
-
-<img src="/setup/img/server1.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-
-4.Click **Run** to see the results.
-
-<img src="/setup/img/ping.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-
-<img src="/setup/img/mtr.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+3. A window will pop-up where you enter the Hostname or IP Address. <br><img src="/setup/img/server1.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+4. A window will open and you select between `Ping` or `MTR`. Click on `Run`. <br><img src="/setup/img/servernt.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
+5. The results are visible on the **CLI Terminal**.
+6. **Ping Results**: <br><img src="/setup/img/ping.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;"></br><br><img src="/setup/img/ping1.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br><img src="/setup/img/ping2.png" style="border: 2px solid #4472C4; border-radius: 8px;">
+7. **MTR Results**: </br><img src="/setup/img/mtr.png" width= "600" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ## Server Clustering and User Location Registration
 

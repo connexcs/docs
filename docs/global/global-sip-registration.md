@@ -145,3 +145,17 @@ The SIP Registration section can be used to:
 * Review when the last outbound registration was sent.
 * Send a message to selected inbound registrations.
 * Customize the displayed registration fields using **Columns**.
+
+## Troubleshooting
+
+### Inbound calls to a SIP user fail with 480
+
+A **480 Temporarily Unavailable** on inbound calls to a SIP user (for example, a DID whose destination is a SIP user) usually means the SIP user isn't registered at the time of the call. ConnexCS has no registered contact to send the call to.
+
+1. Navigate to **Global :material-menu-right: SIP Registration** and open **Inbound Registrations**.
+2. Search for the SIP user and check that it has an active registration.
+3. If the user isn't listed, check the device or softphone: confirm it's online, uses the correct username, password, and server, and is re-registering before the registration expires.
+4. Place a test call again once the user shows as registered.
+
+!!! tip
+    Check the registration status before investigating routing or the carrier. If the SIP user is registered and calls still return 480, send the Call-ID and the time of the call to support.

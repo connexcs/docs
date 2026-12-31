@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-18T12:41:33.000Z",
+  "version": "1.0",
+  "examples": [
+    {
+      "name": "Introduction",
+      "path": "introduction.md",
+      "url": "introduction.md"
+    },
+    {
+      "name": "Control Panel",
+      "path": "control-panel.md",
+      "url": "control-panel.md"
+    },
+    {
+      "name": "Metrics Information",
+      "path": "metrics-information.md",
+      "url": "metrics-information.md"
+    },
+    {
+      "name": "ScriptForge Router Mode",
+      "path": "scriptforge-router-mode.md",
+      "url": "scriptforge-router-mode.md"
+    },
+    {
+      "name": "Call Debug Guide",
+      "path": "call-debug-guide.md",
+      "url": "call-debug-guide.md"
+    }
+  ],
+  "total": 5
+}

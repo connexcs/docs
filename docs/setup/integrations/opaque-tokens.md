@@ -76,6 +76,12 @@ The authentication process uses the token as a secure reference rather than embe
 
 5. **Token Revocation**: An opaque token can be revoked when it is no longer required or if it is suspected of being compromised. Once revoked, the token can no longer be used for authentication — revocation takes effect immediately, since ConnexCS is the single source of truth for the token's validity.
 
+!!! note "Token expiry notifications"
+    You are notified about your token in two cases:
+
+    * **Expiring soon**: The token will expire within the next 7 days. Renew or replace it before it expires to avoid interruption.
+    * **Recently expired**: The token expired within the last 7 days. Create a new token and update any integrations that use it.
+
 ## How to Add an Opaque Token
 
 1. Login to your account.

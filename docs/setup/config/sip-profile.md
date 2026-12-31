@@ -30,12 +30,11 @@ When someone logs into the [Web Phone](https://docs.connexcs.com/webphone/), the
 
       + **Name**: This is a required field that will display your SIP Profile's name.
       + **Profile Capacity**: This field enables you to add the number of people who can use this profile to access the features.
-      + **Flags**: This field allows you to select one or multiple features that the user can access.<img src= "/setup/img/sip3.jpg" style="border: 2px solid #4472C4; border-radius: 8px;">
+      + **Flags**: This field allows you to select one or multiple features that the user can access.
       + **Barge Group**: This feature allows you to add a group to a user. The user can then listen to conversations within the specified group using the Barge functionality in [ConneXML-Barge Groups](https://docs.connexcs.com/class5/connexml/#dial).
+      + **PBX Server**: A private phone system that connects internal extensions and routes calls to external networks.
+
+3. Click on `Save` to create a new profile.
 
 !!! Note
     The values entered should be plain text, **^[a-z_0-9]+$ only**.
-
-3.Click on `Save` to create a new profile.
-
-<img src="/setup/img/barge1.png" width="450" style="border: 2px solid #4472C4; border-radius: 8px;">

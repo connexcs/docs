@@ -1,4 +1,4 @@
-# Custom Reports
+# Extra Reports
 
 <details> <summary><strong>Document Metadata</strong></summary> <br>
 
@@ -8,19 +8,38 @@
 <strong>Time Required</strong>: Approximately 30–60 minutes<br>
 <strong>Prerequisites</strong>: Active ConnexCS account with access to the Customer module; familiarity with call-detail records (CDRs) and basic reporting metrics<br>
 <strong>Related Topics</strong>: <a href="https://docs.connexcs.com/customer/stats/">Customer – Stats</a>, <a href="https://docs.connexcs.com/report/">Reports</a><br>
-<strong>Next Steps</strong>: <a href="https://docs.connexcs.com/customer/custom-reports/#steps-to-generate-custom-reports">Generate a Custom Report</a>, <a href="https://docs.connexcs.com/customer/custom-reports/#types-of-report">Select Report Type: USA Rate Center / DID as CLI / Group by Tech Prefix</a><br>
+<strong>Next Steps</strong>: <a href="https://docs.connexcs.com/customer/custom-reports/#steps-to-generate-custom-reports">Generate a Custom Report</a>, <a href="https://docs.connexcs.com/customer/custom-reports/#types-of-report">Select Report Type: USA Rate Center / DID as CLI / DTMF</a><br>
 
 </details>
 
-**Management :material-menu-right: Customer :material-menu-right: [Customer Name] :material-menu-right: Custom Reports**
+**Management :material-menu-right: Customer :material-menu-right: [Customer Name] :material-menu-right: Extra Reports**
 
 ## Overview
 
-The **Custom Reports** section provides advanced reporting options for analyzing specific aspects of customer activity and call handling.
+The **Extra Reports** section provides advanced reporting options for analyzing specific aspects of customer activity and call handling.
 
 These reports go beyond standard CDRs, giving you targeted insights into areas such as DTMF input, Rate Center distribution, and Technical Routing Prefixes.
 
 ## Types of Report
+
+### DTMF
+
+The **DTMF** report shows DTMF (keypad tone) activity on a customer's calls, along with the customer and provider charges for those calls. Use it to check whether DTMF digits are being sent and received correctly, and to troubleshoot issues with IVRs, voicemail menus and calling-card services that rely on keypad input.
+
+* **Group**: The time period the records are grouped by. The number in brackets is the number of records in that group. Click **:material-chevron-right:** to expand a group and see its records.
+* **Date**: The date and time of the call.
+* **Provider**: The carrier (provider) the call was routed through. Use **Select Providers** to show only specific carriers.
+* **Customer Charge**: The amount charged to the customer for the calls.
+* **Provider Charge**: The amount charged by the provider (carrier) for the calls.
+* **DTMF Count**: The number of DTMF digits detected on the calls.
+
+**When to Use?**
+
+1. A customer reports that callers can't navigate an IVR or enter a PIN.
+2. You want to check whether a specific carrier passes DTMF correctly, by comparing DTMF counts across providers.
+3. You're investigating calls where DTMF is expected (such as calling-card or voicemail calls) but the DTMF count is `0`.
+
+<img src= "/customer/img/extrareportdtmf.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
 ### USA Rate Center Report
 
@@ -58,47 +77,17 @@ The report includes the following key fields:
 
 <img src="/customer/img/customrep2.png" style="border: 2px solid #4472C4; border-radius: 8px;">
 
-### Group By Tech Prefix
 
-The Group by Tech Prefix Report provides a breakdown of call statistics based on routing technical prefixes.
-
-It automatically calculates performance metrics such as:
-
-+ **ASR (Answer-Seizure Ratio)**: The percentage of successfully connected calls.
-
-+ **ACD (Average Call Duration)**: The average length of answered calls.
-
-This eliminates the need to calculate these values manually, saving time and reducing errors.
-
-!!! question "When to Use?"
-    1. Monitor call quality across different routing prefixes.
-    2. Identify underperforming routes or providers.
-    3. Optimize routing strategies for better efficiency and reliability.
-
-The report includes the following fields:
-
-+ **Tech_prefix**: The technical prefix used to identify a specific routing path or trunk.
-
-+ **ASR (Answer-Seizure Ratio)** : Percentage of successfully connected calls versus total attempts, measuring call success rate.
-
-+ **ACD (Average Call Duration)**: The average duration of connected calls, used to evaluate call quality and customer engagement.
-
-+ **Answered_calls**: The total number of calls that were successfully answered.
-
-+ **Total**: The total number of call attempts made through the prefix (answered + unanswered).
-
-<img src="/customer/img/customrep3.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-
-|**Report Type**|**Purpose**|**Use Case**|
-| --------------|-----------|------------|
+|Report Type|Purpose|Use Case|
+| ----------|-------|--------|
 |**USA Rate Center**| Groups calls by U.S. rate centers to analyze charges and call volume.| Helps compare customer billing vs. provider costs, identify high-volume rate centers, and margin analysis.|
 |**DID as CLI Report**| Shows calls where DIDs are used as Caller Line Identification (CLI).| Useful for compliance and ensuring proper CLI presentation per regulations or business rules.|
-|**Group by Tech Prefix** | Breaks down call statistics by routing **technical prefixes**.| Optimizes routing by analyzing quality/performance across prefixes. Helps detect failing routes.|
+| **DTMF** | Shows DTMF digit counts and charges per provider for a customer's calls. | Troubleshooting keypad input issues with IVRs, PINs and calling-card services. |
 
-## Steps to Generate Custom Reports
+## Steps to Generate Extra Reports
 
 1. Login to your **Control Panel**.
-2. Navigate to **Management :material-menu-right: Customer :material-menu-right: Customer [Name] :material-menu-right: Custom Reports**.
+2. Navigate to **Management :material-menu-right: Customer :material-menu-right: Customer [Name] :material-menu-right: Extra Reports**.
 3. Use the report selector to choose the desired report type, then click **Generate Report** to create it.
 4. Use the date selector to define the specific date range for which the report should be generated.
 

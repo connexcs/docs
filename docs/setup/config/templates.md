@@ -14,6 +14,8 @@
 
 </details>
 
+**Setup :material-menu-right: Config :material-menu-right: Templates**
+
 ## Overview
 
 The **Templates** feature in ConnexCS allows users to create and manage reusable message templates for different purposes, such as notifications, emails, and SMS messages.
