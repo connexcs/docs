@@ -121,12 +121,12 @@ Validate all entries against your intended numbering plan and calling rules befo
 
 ## Work with Large Number Lists
 
-A database can hold many more numbers than the page shows at once:
+A database can hold more numbers than the page shows at once:
 
 - **Scrolling**: The list loads 10,000 numbers at a time. Scroll down to load more.
 - **Number count**: The page shows **More than 10,000 numbers** until you reach the end of the list. This doesn't mean that numbers are missing.
 - **Search**: To check whether a number is in the list, search for the full number in international format, without the leading `+` or `00`. For example, `447700900123`.
-- **Duplicates**: When you upload to a large list, the page doesn't check for duplicates in advance. Numbers that are already in the list are skipped automatically.
+- **Duplicates**: When you upload to a large list, the page doesn't check for duplicates in advance. ConnexCS automatically skips numbers that are already in the list.
 
 ## Best Practices
 
