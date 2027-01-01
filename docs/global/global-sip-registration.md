@@ -157,5 +157,18 @@ A **480 Temporarily Unavailable** on inbound calls to a SIP user (for example, a
 3. If the user isn't listed, check the device or softphone: confirm it's online, uses the correct username, password, and server, and is re-registering before the registration expires.
 4. Place a test call again once the user shows as registered.
 
+#### Calls to a registered user still return 480
+
+If you have more than one server, the call may arrive on a different server from the one where the user registered. Share the registration details between your servers:
+
+1. Navigate to **Setup :material-menu-right: Settings :material-menu-right: Servers** and select the server.
+2. Open [**Server Config**](https://docs.connexcs.com/setup/settings/servers/#server-config) and select **Edit**.
+3. Set **UAC Location Array Sharing**, then select **`Save`**.
+4. Run **Install Server** from the server's actions menu to apply the change.
+5. Place a test call again.
+
+!!! warning
+    **Plan for downtime.** Installing the server interrupts service for about 10 minutes. Run it in a maintenance window.
+
 !!! tip
     Check the registration status before investigating routing or the carrier. If the SIP user is registered and calls still return 480, send the Call-ID and the time of the call to support.
