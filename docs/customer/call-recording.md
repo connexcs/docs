@@ -146,7 +146,7 @@ The Files section provides direct access to the stored call recordings.
 
 ### Let Customers Play Recordings in the Customer Portal
 
-Enabling Call Recording only stores the recordings. To let customers play them in the Customer Portal, turn on the portal permission as well:
+Enabling Call Recording stores the recordings, but customers can't play them yet. To let customers listen in the Customer Portal, turn on the portal permission as well:
 
 1. Navigate to **Setup :material-menu-right: Integrations :material-menu-right: Portal**.
 2. Open the portal domain that the customer uses.
