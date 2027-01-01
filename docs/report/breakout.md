@@ -123,6 +123,70 @@ For example, grouping by **Provider** and **Provider Destination** can be used t
 
 The report automatically aggregates the selected metrics for each group.
 
+## Get Breakout Figures for Your Own Reports
+
+To use the Breakout figures in your own reports, send a `QUERY` request to `/api/cp/breakout`. The report in the Control Panel uses the same request, so the figures match. You need an [**Opaque Token**](https://docs.connexcs.com/setup/integrations/opaque-tokens/), and the `API (Read)` scope is enough.
+
+This example returns one row per day for one customer:
+
+```bash
+curl -X QUERY https://app.connexcs.com/api/cp/breakout \
+  -H "Authorization: Bearer <opaque-token>" \
+  -H "Content-Type: application/json" \
+  --data '{
+    "startRow": 0,
+    "endRow": 1000,
+    "rowGroupCols": [{"id": "dt_day", "field": "dt_day"}],
+    "groupKeys": [],
+    "valueCols": [
+      {"id": "attempts", "field": "attempts", "aggFunc": "sum"},
+      {"id": "unique_attempts", "field": "unique_attempts", "aggFunc": "sum"},
+      {"id": "unique_connected", "field": "unique_connected", "aggFunc": "sum"}
+    ],
+    "filterModel": {
+      "customer_id": {"filterType": "number", "type": "equals", "filter": 1234},
+      "dt": {
+        "filterType": "date",
+        "type": "inRange",
+        "dateFrom": "2026-12-01 00:00:00",
+        "dateTo": "2026-12-07 23:59:59"
+      }
+    },
+    "sortModel": [{"colId": "dt_day", "sort": "asc"}]
+  }'
+```
+
+Replace `1234` with the customer's ID, and change the dates to the period you need.
+
+| Field | Description |
+| --- | --- |
+| `startRow`, `endRow` | The range of rows to return. |
+| `rowGroupCols` | The fields to group by. Each group returns one row. |
+| `valueCols` | The metrics to return for each group. |
+| `filterModel` | The filters to apply, such as the customer and the date range. |
+| `sortModel` | The order of the rows. |
+
+### Get a Separate Row for Each Customer
+
+To get figures for all customers, group by `customer_id` instead of filtering by it:
+
+1. Remove `customer_id` from `filterModel`.
+2. Set `rowGroupCols` to `[{"id": "customer_id", "field": "customer_id"}]`.
+3. Set `colId` in `sortModel` to `customer_id`.
+
+!!! tip
+    To build a different request, set up the report in the Control Panel. Then open your browser's developer tools (`F12`), select the **Network** tab, and refresh the report. Copy the structure of the request that the report sends.
+
+### Unique Attempts
+
+When a call fails over from one provider to another, each try adds to `attempts`, but the call adds one to `unique_attempts`. To work out the customer ASR, divide `unique_connected` by `unique_attempts`.
+
++ Unique attempts are available from July 28, 2026. Earlier periods show total attempts without unique attempts.
++ Over long periods, such as a full month, unique attempts are a close estimate. They can differ slightly from a count of your own call records.
+
+!!! warning
+    **Don't use the older `POST /api/cp/breakout` request.** It counts a call again for each provider the call fails over to. This makes unique attempts too high and customer ASR too low. ConnexCS is retiring this request, so move any existing integration to `QUERY`.
+
 ## Refreshing the Report
 
 The report should be refreshed whenever the reporting parameters or filters are changed.

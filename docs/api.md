@@ -30,6 +30,8 @@ This means that every function accomplished through our web interface is availab
 
 You can find API Specification here: <https://api-docs.connexcs.com/>
 
+To get call and billing totals for your reports, see [**Get Breakout Figures for Your Own Reports**](https://docs.connexcs.com/report/breakout/#get-breakout-figures-for-your-own-reports).
+
 ## Customer Administration
 
 The API lets you perform customer-facing operations like communicating with the switch, information about current balances, and managing Call Detail Records (CDRs).  
