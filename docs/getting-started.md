@@ -276,6 +276,10 @@ To access your profile, click your name in the upper right corner and select `Pr
     **Two-Factor Authentication (2FA):** This adds additional security against password guessing and theft, including brute force attacks (details [**here**](https://www.ncsc.gov.uk/guidance/multi-factor-authentication-online-services)). 
     
     To configure 2FA on ConnexCS, click `Enable` and follow the prompts to scan the QR code. You must install a 2FA/TFA app on your phone. 
+
+    Keep the recovery details or QR code somewhere safe when you enrol, so that you can set up 2FA again if you lose your phone.
+
+    If your codes don't work or you lose your device, see [**Two-Factor Authentication Problems**](https://docs.connexcs.com/setup/settings/users/#two-factor-authentication-problems).
     
     **Passkey (Web Auth N) / FIDO2**: 
     ConnexCS has full support for WebAuthN, enabling modern passwordless authentication mechanisms including Passkeys, hardware security keys, and biometric verification. [**Click here**](https://www.ncsc.gov.uk/collection/mobile-device-guidance/enterprise-authentication-policy) for more details.

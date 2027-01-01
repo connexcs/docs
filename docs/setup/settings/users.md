@@ -99,6 +99,27 @@ To change a user's password:
 !!! question "How should I inform the user about the password change?"
     When you change a user's password, ConnexCS doesn't send the new password to the user. You must email or text the new password to the user.
 
+### Two-Factor Authentication Problems
+
+**Codes are rejected**
+
+Two-factor authentication (2FA) codes depend on the time, so a phone with the wrong time generates codes that don't match.
+
+1. On the phone, set the date and time to update automatically.
+2. Check the authenticator app for more than one ConnexCS entry. If there are several, try the code from each one. Older entries stop working after you enrol again.
+
+**The device is lost, or codes still don't work**
+
+An account administrator can turn off 2FA for the user:
+
+1. Navigate to **Setup :material-menu-right: Settings :material-menu-right: User**.
+2. Select the user and turn off 2FA.
+3. Ask the user to log in with their password.
+4. The user can then set up 2FA again. Click the name in the upper right corner, select **Profile :material-menu-right: Basic**, and click `Enable`.
+
+!!! warning "Confirm who is asking"
+    Before you turn off 2FA, confirm that the request came from the user. Ask them to set it up again as soon as they log in.
+
 ## Groups
 
 Use a **Group** to assign a specific set of Control Panel access permissions to several users.
