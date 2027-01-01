@@ -113,6 +113,15 @@ From the same **Columns** panel, toggling **Pivot Mode** lets you reorganize the
 
 > **Important:** Because an opaque token does not contain readable claims, its value should be treated as a secret. Do not include tokens in source code, documentation, screenshots, tickets, chat messages, or publicly accessible repositories.
 
+## Manage Tokens for Other Users
+
+Administrators can view and revoke every opaque token on the account, including tokens created by other users. Use this to review which integrations have access, or to remove access when someone leaves.
+
+!!! warning "Disabling a user isn't instant for their tokens"
+    When you set a user to **Disabled**, their tokens stop working too. But because of caching, this can take up to 120 minutes.
+
+    To remove access straight away, revoke the user's tokens as well as disabling the user.
+
 ## Security Best Practices
 
 * **Store Tokens Securely**: Store tokens in a secure secrets-management system or protected environment variable. Do not store tokens directly in application source code.
