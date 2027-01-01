@@ -182,7 +182,9 @@ nav:
         - IVR: class5/creating-ivr.md
         - Groups: class5/creating-group.md
         - Voicemail: class5/voicemail.md
-        - Phonebook: class5/phonebook.md        
+        - Phonebook: class5/phonebook.md
+
+    - Magrathea: magrathea.md        
        
     - IDE: ide.md
            
