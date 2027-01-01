@@ -46,8 +46,8 @@ The Customer Portal API uses [**Opaque Tokens**](https://docs.connexcs.com/setup
 Authorization: Bearer <opaque-token>
 ```
 
-!!! warning "Basic Auth is no longer supported"
-    The Customer Portal API no longer accepts Basic Auth (a username and password sent with each request). Update any integration that still uses it to send an opaque token instead.
+!!! warning
+    **Basic Auth no longer works.** The Customer Portal API no longer accepts Basic Auth (a username and password sent with each request). Update any integration that still uses it to send an opaque token instead.
 
     This only affects API requests. Customers can still log in to the Customer Portal with their username and password.
 
