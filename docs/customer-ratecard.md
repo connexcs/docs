@@ -433,6 +433,14 @@ Within Origin Billing, **EEA** represents a **customer-defined country group** u
 
    Customer Cards generated from the Provider card use predetermined LCR (Least Cost Routing) based on the Parent card.
 
+!!! warning
+    **A rate card needs a route to a carrier.** A Customer Rate Card with rates but no routing has no carrier to send calls to, so calls fail. Where you set the routing depends on how you created the card:
+
+    + **Generated from Provider Rate Cards**: Add the provider cards in **Properties :material-menu-right: Basic :material-menu-right: Rate Card**.
+    + **Created manually, uploaded, or edited in-browser**: Select the routes in **Properties :material-menu-right: Advanced :material-menu-right: Dynamic Routing**.
+
+    Save your changes and build the card again so that they take effect.
+
 + **Default RTP**: If set and the customer adds the route themselves, then it deploys the Default RTP. Otherwise, this is an unused setting.
   
 + **Contract**: Specify a default contract that applies to a specific rate card. This only applies if the customer selects the rate card from the Customer Portal, not when it's added using the Dashboard. 
