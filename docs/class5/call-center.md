@@ -477,97 +477,43 @@ Agents are ranked by the **number of answered calls**, making it easy to compare
 ⚠️ Note: This is a basic PBX queueing feature.
 For advanced contact center capabilities (campaigns, scripts, leadsets), refer to the [Contact Center](/customer-portal/cp-contact-center/) (Apps Platform).
 
-## Call-Center Stats
+## List
 
-!!! note "Alternative path"
-    You can also see the Call-Center stats for an individual customer from **Management :material-menu-right: Customer :material-menu-right: [Customer Name] :material-menu-right: Class 5 :material-menu-right: Stats**.
+The **List** tab shows all the call-center queues on your account. Each row is one queue, so you can review its settings at a glance, open it to edit, or create a new one. <br><img src= "/class5/img/callcenterlist.png" style="border: 2px solid #4472C4; border-radius: 8px;"></br>
 
-!!! warning "Alpha version"
-    Call-Center **Stats** is currently in alpha. Features and data may change.
+* Click **:material-plus:** to create a new queue. [Click here](/class5/call-center/#steps-to-create-a-call-center) for all the steps.
+* Click a queue's **Name** to open and edit it.
+* Select one or more queues and click **:material-delete:** to delete them.
+* Click **:material-refresh:** to reload the list.
+* Use **Search**, the column **Filters** and the column menu (**⋮**) to find and sort queues.
 
-**Stats** shows how your call-center queues and agents are performing: how many agents are available, how many calls each queue answers or abandons, and how each agent is performing.
+!!! tip "Show or hide columns"
+    Click **Columns** on the right side of the grid to choose which columns are shown and drag them to change their order. Some columns are hidden by default.
 
-### Filters
+### Columns
 
-Use the filters at the top of the page to choose which data is shown. They apply to the **Overview** and **Agent Performance** tabs.
-
-| Filter | Description |
+| Column | Description |
 | --- | --- |
-| **Quick range** | Click **5m**, **15m**, **30m**, **1h**, **6h**, **24h**, **7d** or **30d** to show data for that period up to now. |
-| **All customers** | Select one or more customers to show only their call centers. |
-| **All call centers** | Select one or more call-center queues to show. |
-| **Date range** | Select a custom start and end date and time. |
-| `Auto-refresh` | Turn on to update the data automatically. |
-| **:material-refresh:** | Click to reload the data straight away. |
-
-!!! tip "Working with charts"
-    * Click **:material-magnify-plus-outline:** to zoom into a chart.
-    * Click **:material-fullscreen:** to expand a chart to full screen.
-    * Hover over a chart to see the exact values at that point.
-    * In charts with many queues or agents, click **Select All** or **Clear All** to show or hide all of them, click a name in the legend to show or hide it, and use **:material-chevron-left:** / **:material-chevron-right:** to page through the legend.
-
-### Stats Tabs
-
-=== "Overview"
-
-    The **Overview** tab summarises agent availability and queue performance.
-
-    <img src= "/class5/img/ccstatsoverview.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-
-    | Chart | Description |
-    | --- | --- |
-    | **Agents by Status** | The number of agents in each status over time, for example **Available** or **Logged Out**. |
-    | **Agents by State** | The number of agents in each state over time, for example **Receiving** (a call is being offered to them) or **Waiting** (ready for the next call). |
-    | **Calls Answered by Queue** | The number of calls answered by agents in each queue. |
-    | **Calls Abandoned by Queue** | The number of calls in each queue where the caller hung up before an agent answered. |
-    | **Abandon Rate by Queue** | The percentage of calls abandoned in each queue. |
-
-=== "Agent Performance (Top 10)"
-
-    The **Agent Performance** tab compares agents. By default, the charts show the top 10 agents.
-
-    <img src= "/class5/img/ccstatsagentperformance.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-
-    **Agent List**
-
-    * Use **Search agents or customers** to find an agent.
-    * Select one or more agents to show only them in the charts. With no selection, the charts show the top 10 agents.
-    * Click **Agent** to sort the list.
-
-    **Charts**
-
-    | Chart | Description |
-    | --- | --- |
-    | **Calls Answered** | The number of queue calls each agent answered. |
-    | **Missed Calls** | The number of calls offered to each agent that they didn't answer. |
-    | **External Calls** | The number of calls each agent made or received outside the queue. |
-    | **Talk Time** | The total time each agent spent on calls. |
-    | **Avg Talk Time per Call** | The average length of each agent's calls. |
-
-=== "Agent Status"
-
-    The **Agent Status** tab shows the latest status and settings reported for each agent.
-
-    <img src= "/class5/img/ccstatsagentstatus.png" style="border: 2px solid #4472C4; border-radius: 8px;">
-
-    !!! note
-        This tab shows the latest values reported in the last 30 days. It isn't affected by the date range or quick range filters.
-
-    Use **Search agents, customers or status** to find an agent. Click a column header with **:material-swap-vertical:** to sort the table.
-
-    | Group | Column | Description |
-    | --- | --- | --- |
-    | | **Agent** | The agent's name. |
-    | **Current** | **Status** | The agent's status, for example **Available**, **On Break** or **Logged Out**. |
-    | | **State** | What the agent is doing, for example **Waiting** for a call, **Receiving** a call, or **In a queue call**. |
-    | | **Status changed** | When the agent's status last changed. |
-    | | **Ready again** | When the agent will be ready for their next call, for example after wrap-up time. |
-    | **Last activity** | **Call offered** | When a call was last offered to the agent. |
-    | | **Bridge start** | When the agent's last call was connected. |
-    | | **Bridge end** | When the agent's last call ended. |
-    | **Settings** | **Max no answer** | How many calls the agent can miss in a row before their status is changed automatically. |
-    | | **Wrap-up** | The time, in seconds, the agent gets after each call before receiving the next one. |
-    | | **Busy delay** | How long, in seconds, to wait before offering another call if the agent was busy. |
-    | | **No-answer delay** | How long, in seconds, to wait before offering another call if the agent didn't answer. |
-    | | **Reject delay** | How long, in seconds, to wait before offering another call if the agent rejected the last one. |
-    | | **Servers** | The servers the agent is registered on. |
+| **Name** | The name of the queue. Click it to open the queue. |
+| **Customer** | The customer account the queue belongs to. |
+| **Extension** | The extension number callers dial to reach the queue. |
+| **PBX Server** | The Class 5 (PBX) server that hosts the queue, for example *London (UK)*. |
+| **Class 4 Server** | The Class 4 (SIP switch) server that carries calls to and from the queue. |
+| **Strategy** | How calls are distributed to agents, for example `ring-all` (ring every available agent at once), `longest-idle-agent`, `round-robin`, `top-down`, `agent-with-least-talk-time`, `agent-with-fewest-calls`, `sequentially-by-agent-order` or `random`. |
+| **MOH Sound** | The music on hold that callers hear while they wait in the queue. |
+| **Time Base Score** | Where a caller's waiting time is counted from. `queue` counts from when the caller entered this queue. `system` counts from when the call first reached the system, so callers transferred from another queue keep their place. |
+| **Max Wait Time** | The longest time, in seconds, a caller can wait in the queue before leaving it. `0` means no limit. |
+| **Max Wait Time With No Agent** | How long, in seconds, the queue can have no available agents before waiting callers are taken out of it. `0` means no limit. |
+| **Max Wait Time With No Agent (Time Reached)** | How long, in seconds, a new caller is allowed to stay in the queue after the *Max Wait Time With No Agent* limit has already been reached. |
+| **Agent No-Answer Status** | The status given to an agent who does not answer an offered call, for example *On Break*, so the queue stops offering them calls. |
+| **Tier Rules Apply** | Whether tier rules are used. When enabled, calls are offered to agents in higher tiers (levels) first, and to lower tiers only after a wait. |
+| **Tier Rule Wait Second** | How long, in seconds, a call waits before it is offered to agents in the next tier. |
+| **Tier Rule Wait Multiply Level** | When enabled, the *Tier Rule Wait Second* time is multiplied by the tier level, so lower tiers wait longer before receiving calls. |
+| **Tier Rule No Agent No Wait** | When enabled, a call skips the wait and moves straight to the next tier if the current tier has no available agents. |
+| **Discard Abandoned After** | How long, in seconds, an abandoned caller (one who hung up) is kept in the queue. A caller who calls back within this time can keep their original position. |
+| **Abandoned Resume Allowed** | Whether a caller who abandoned the queue and calls back within *Discard Abandoned After* gets their original position back. |
+| **Failover Destination** | Where a call is sent when it leaves the queue without being answered, for example after the maximum wait time is reached. |
+| **Failover Destination Type** | The type of failover destination, for example an extension, IVR, voicemail or external number. |
+| **Record Template** | The file path and naming pattern used to record queue calls. Leave it empty to turn recording off. |
+| **Created At** | When the queue was created. |
+| **Updated At** | When the queue was last changed. |
