@@ -26,11 +26,11 @@ The **Audit Log**, or Audit Trail, is a chronological set of records that shows 
 
 ### What the Audit Log Records
 
-+ **Changes only**: The Audit Log records actions that change something. It doesn't record when a user only views a record.
++ **Changes**: The Audit Log records actions that change something. It doesn't record when a user views a record without changing it.
 + **Full history**: Entries aren't limited to the last 30 days, so you can look up older changes.
 
-!!! tip "Find changes for one customer"
-    Enter the customer's ID in the Search box to list the changes made to that customer. Then click **View Difference** to see the values before and after each change.
+!!! tip
+    **Find changes for one customer.** Enter the customer's ID in the Search box to list the changes made to that customer. Then select **View Difference** to see the values before and after each change.
 
 !!!question "Why and when do you need to see audit logs"
     1. Provides proof of customer changes.
