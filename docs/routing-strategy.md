@@ -81,11 +81,11 @@ You can also block a call using routing strategy. To block a call,
 
 ## Troubleshooting
 
-### Routes Show "Removed by Strategy"
+### Routes Show as Removed by Strategy
 
 If a call trace shows **Removed by Strategy** against a provider, the Routing Strategy on the customer's route excluded that provider's rate card.
 
-A **Manual** strategy only allows the exact rate cards listed in it, and tries them in the listed order. If the customer's rate card uses different provider cards from the ones in the strategy, the strategy removes those routes. This can happen when you build the customer's rate card from a copy of a provider card, because the copy is a separate card with its own ID.
+A **Manual** strategy allows no rate cards except the ones listed in it, and tries them in the listed order. If the customer's rate card uses different provider cards from the ones in the strategy, the strategy removes those routes. This can happen when you build the customer's rate card from a copy of a provider card, because the copy is a separate card with its own ID.
 
 To fix this, make the cards match on both sides:
 
