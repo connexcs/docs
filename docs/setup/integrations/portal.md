@@ -242,6 +242,8 @@ Any Contact configured on the account can login to the Customer Portal.
 !!! note "Opaque Tokens"
     Opaque Tokens are now available in the Customer Portal as well. Enable **Opaque Tokens** to allow your customers to create and manage their own opaque API tokens.
 
+    Customers need an opaque token to use the Customer Portal API, because it no longer accepts Basic Auth. See [**Customer Administration**](https://docs.connexcs.com/api/#customer-administration) for details. Logging in to the portal with a username and password still works as before.
+
 ## Multi Brand Support
 
 By leveraging a single ConnexCS account, customers can seamlessly run multiple brands, each with its own distinct identity and customer base.

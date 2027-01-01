@@ -36,4 +36,19 @@ The API lets you perform customer-facing operations like communicating with the 
 
 You can find the specifications for the customer-facing API operations here: <https://portal.test.connexcs.com/api/docs/>
 
+Each Customer Portal also serves this documentation on its own domain, at `https://<portal-domain>/api/docs`.
+
+### Authentication
+
+The Customer Portal API uses [**Opaque Tokens**](https://docs.connexcs.com/setup/integrations/opaque-tokens/). Customers create a token in the Customer Portal and send it in the `Authorization` header of each request:
+
+```http
+Authorization: Bearer <opaque-token>
+```
+
+!!! warning
+    **Basic Auth no longer works.** The Customer Portal API no longer accepts Basic Auth (a username and password sent with each request). Update any integration that still uses it to send an opaque token instead.
+
+    This only affects API requests. Customers can still log in to the Customer Portal with their username and password.
+
 To view supported integrations, go to [**API Integrations**](https://docs.connexcs.com/setup/integrations/api/).
