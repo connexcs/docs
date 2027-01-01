@@ -28,6 +28,9 @@ To add or edit **Company information**, click the blue pencil icon. This allows 
 + FRN: It's the Firm Registration Number
 + VAT Registration ID
 
+!!! note
+    **Company email and login email are separate.** The **Email** under Company Information is a contact address. Changing it doesn't change the email address that any user logs in with. To manage login details, see [**User**](https://docs.connexcs.com/setup/settings/users/).
+
 Under **General Information**, you can check the following:
 
 + Currency
