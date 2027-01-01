@@ -99,4 +99,6 @@ It helps users:
 | The request can't be submitted. | Verify that the Spam Score package is available on your account and that the application is configured correctly. |
 | Results show `No data available`. | The service didn't return a score for that DID. Review the result and retry later if appropriate. |
 | The report isn't received. | Verify the configured default email address and, if an email address was entered in the request, check that address as well. Check the recipient's spam or junk folder. |
+| The app returns an error because no API user is configured. | Go to **Setup :material-menu-right: App Store :material-menu-right: Anvil Store :material-menu-right: Installed Apps**, open **DID Spam Score**, and click `Config`. Check that an API user is set. |
+| The Spam Score page keeps loading and shows no results. | Update the app to the latest version from the App Store, then try again. |
 | API access or configuration fails. | Check that the Default Email field contains the correct email address and that the configuration has been saved. |
