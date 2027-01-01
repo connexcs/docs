@@ -78,3 +78,18 @@ It allows you to simulate making a charge against the package:
 
 <img src= "/misc/img/runpackage.jpg" style="border: 2px solid #4472C4; border-radius: 8px;">
 
+!!! warning "Enable Auto Decrement Credit first"
+    Run Package only takes a charge if **Auto Decrement Credit** is enabled on the customer's package. If it's off, nothing is deducted from the customer's balance.
+
+### Apply a Missed Package Charge
+
+If a package charge is missing from a customer's account:
+
+1. Navigate to **Management :material-menu-right: Customer :material-menu-right: [Customer Name] :material-menu-right: Packages** and open the package.
+2. Enable **Auto Decrement Credit** and click **`Save`**. Future charges then apply automatically.
+3. Open **Run Package** and select the date of the missed charge.
+4. Set **Simulate** to `no` and run the package.
+5. Check that the charge appears in the customer's **Payments**.
+
+!!! note
+    Check **Payments** before you run the package, because running it again for the same date can charge the customer twice. If the charge still doesn't appear, contact support.
