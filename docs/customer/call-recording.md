@@ -144,6 +144,17 @@ This provides a convenient way to listen to a recording directly from the call's
 
 The Files section provides direct access to the stored call recordings.
 
+### Let Customers Play Recordings in the Customer Portal
+
+Enabling Call Recording stores the recordings, but customers can't play them yet. To let customers listen in the Customer Portal, turn on the portal permission as well:
+
+1. Navigate to **Setup :material-menu-right: Integrations :material-menu-right: Portal**.
+2. Open the portal domain that the customer uses.
+3. Enable **Recording** to let customers listen to recorded calls.
+4. Enable **Download Recording** if customers should also be able to download them.
+
+Customers can then play recordings from the CDR page in their portal. See [**Customer Portal**](https://docs.connexcs.com/setup/integrations/portal/) for all portal permissions.
+
 ## Call Recording Workflow
 
 The overall workflow is:
