@@ -78,3 +78,20 @@ You can also block a call using routing strategy. To block a call,
 5. Click **`Save`**.
 
 <img src= "/misc/img/routingdrop.png" width= "400" style="border: 2px solid #4472C4; border-radius: 8px;">
+
+## Troubleshooting
+
+### Routes Show "Removed by Strategy"
+
+If a call trace shows **Removed by Strategy** against a provider, the Routing Strategy on the customer's route excluded that provider's rate card.
+
+A **Manual** strategy only allows the exact rate cards listed in it, and tries them in the listed order. If the customer's rate card uses different provider cards from the ones in the strategy, the strategy removes those routes. This can happen when you build the customer's rate card from a copy of a provider card, because the copy is a separate card with its own ID.
+
+To fix this, make the cards match on both sides:
+
+1. Navigate to **Management :material-menu-right: Routing Strategy**, open the strategy, and note the rate cards it lists.
+2. Compare them with the provider cards used by the customer's rate card.
+3. Do one of the following:
+    + Edit the strategy so that it lists the same provider cards as the customer's rate card.
+    + Rebuild the customer's rate card from the provider cards listed in the strategy.
+4. Place a test call and check the **Providers** section of the trace to confirm the routes are available.
