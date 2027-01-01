@@ -101,24 +101,24 @@ To change a user's password:
 
 ### Two-Factor Authentication Problems
 
-**Codes are rejected**
+**Codes don't work**
 
 Two-factor authentication (2FA) codes depend on the time, so a phone with the wrong time generates codes that don't match.
 
 1. On the phone, set the date and time to update automatically.
-2. Check the authenticator app for more than one ConnexCS entry. If there are several, try the code from each one. Older entries stop working after you enrol again.
+2. Check the authenticator app for more than one ConnexCS entry. If there is more than one, try the code from each. Older entries stop working after you enrol again.
 
-**The device is lost, or codes still don't work**
+**You lost the device, or codes still don't work**
 
 An account administrator can turn off 2FA for the user:
 
 1. Navigate to **Setup :material-menu-right: Settings :material-menu-right: User**.
 2. Select the user and turn off 2FA.
 3. Ask the user to log in with their password.
-4. The user can then set up 2FA again. Click the name in the upper right corner, select **Profile :material-menu-right: Basic**, and click `Enable`.
+4. The user can then set up 2FA again. Select the name in the upper right corner, go to **Profile :material-menu-right: Basic**, and select `Enable`.
 
-!!! warning "Confirm who is asking"
-    Before you turn off 2FA, confirm that the request came from the user. Ask them to set it up again as soon as they log in.
+!!! warning
+    **Confirm who is asking.** Before you turn off 2FA, confirm that the request came from the user. Ask them to set it up again as soon as they log in.
 
 ## Groups
 
