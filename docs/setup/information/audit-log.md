@@ -24,6 +24,14 @@ The **Audit Log**, or Audit Trail, is a chronological set of records that shows 
 2. It displays all changes made, either directly by users or through the API. This includes all activity on the Control Panel and in the Customer Portal.
 3. You can search using Account ID, Ingress ID, etc.
 
+### What the Audit Log Records
+
++ **Changes**: The Audit Log records actions that change something. It doesn't record when a user views a record without changing it.
++ **Full history**: Entries aren't limited to the last 30 days, so you can look up older changes.
+
+!!! tip
+    **Find changes for one customer.** Enter the customer's ID in the Search box to list the changes made to that customer. Then select **View Difference** to see the values before and after each change.
+
 !!!question "Why and when do you need to see audit logs"
     1. Provides proof of customer changes.
     2. Prevents disputes about unauthorized setting modifications.
