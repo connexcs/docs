@@ -1,0 +1,62 @@
+# Telephony and networking terms
+[Rr]ingback
+[Cc]odecs?
+[Ff]ailover
+[Ss]oftphones?
+[Tt]eardown
+[Dd]atagram
+[Ll]ossy
+ulaw
+alaw
+[Dd]ialers?
+[Ss]ngrep
+Wireshark
+Smokeping
+Pingdom
+apiban
+UACs?
+IPs
+CDRs
+PINs
+DIDs
+APIs
+MSPs
+KPIs
+
+# Keyboard keys
+Ctrl
+[Ee]sc
+Cmd
+
+# Product and interface labels
+[Cc]onfigs?
+[Cc]ron
+[Ss]tacktraces?
+[Bb]ackoff
+Dedup
+Deps
+Leaderboard
+Untiered
+Unstaffed
+Tooltips?
+Alives
+[Rr]ecents
+[Ll]eadsets?
+Consec
+ScriptForge
+AnyEdge
+Hearth
+ConnexCS
+
+# Payment and integration partners
+Moneris
+Xero
+Paystack
+NOWPayments
+Razorpay
+Emetec
+
+# General
+[Cc]ryptocurrenc(y|ies)
+[Rr]einitializing
+[Hh]ostnames?

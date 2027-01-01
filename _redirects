@@ -1,3 +1,17 @@
 /.well-known/llms.txt /well-known/llms.txt 200
 /en/latest* / 301
 /cp-api https://api-docs.connexcs.com/ 301
+
+# Script Fire API reference moved from Apps > Architecture (PR #491)
+/apps/architecture/cxC5Server/ /setup/advanced/cxC5Server/ 301
+/apps/architecture/cxCallControl/ /setup/advanced/cxCallControl/ 301
+/apps/architecture/cxJob/ /setup/advanced/cxJob/ 301
+/apps/architecture/cxKV/ /setup/advanced/cxKV/ 301
+/apps/architecture/cxMcpServer/ /setup/advanced/cxMcpServer/ 301
+/apps/architecture/cxPubSub/ /setup/advanced/cxPubSub/ 301
+/apps/architecture/cxRegistry/ /setup/advanced/cxRegistry/ 301
+/apps/architecture/cxRest/ /setup/advanced/cxRest/ 301
+/apps/architecture/cxRouter/ /setup/advanced/cxRouter/ 301
+/apps/architecture/cxSend/ /setup/advanced/cxSend/ 301
+/apps/architecture/cxWebSocket/ /setup/advanced/cxWebSocket/ 301
+/apps/architecture/livetranscription/ /setup/advanced/livetranscription/ 301
