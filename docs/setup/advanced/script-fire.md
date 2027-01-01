@@ -114,7 +114,7 @@ The **Response** panel shows the result:
 * **Vars**: The variables available to the script.
 * **Docs**: Documentation for the script.
 
-### Run a Script on Inbound DID Calls
+### Run a Script on Inbound Calls
 
 You can run a script each time a call arrives on a DID, for example to notify another system or to change where the call goes.
 
@@ -129,15 +129,17 @@ You can run a script each time a call arrives on a DID, for example to notify an
     }
     ```
 
-3. Click **`Save`**.
+3. Select **`Save`**.
 4. Open the DID and select the script under [**Script Forge**](https://docs.connexcs.com/customer/did/#script-forge).
 5. Place a test call and check the **Console Output**.
 
 The script runs once at the start of the call, during the routing decision and before the call reaches its destination.
 
-!!! tip "If a script fails"
-    + **Only the first call fails**: The script may need longer to start than the **Timeout** set on the DID. Increase the timeout and test again.
-    + **An import fails**: Import paths are case-sensitive. Check that the module name matches exactly, for example `cxRest`.
+!!! tip
+    If a script fails:
+
+    + **The first call fails but later calls work**: The script may need longer to start than the **Timeout** set on the DID. Increase the timeout and test again.
+    + **An import fails**: Import paths are case-sensitive. Check the capital letters in the module name, for example `cxRest`.
 
 ### Console Output
 
