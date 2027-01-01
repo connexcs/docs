@@ -199,8 +199,15 @@ Run a custom script on calls to the DID to perform actions such as routing based
 
 Use ScriptForge for **Dynamic Call Management**.
 
+To create a script for a DID:
+
+1. Navigate to **Setup :material-menu-right: Advanced :material-menu-right: Script Fire** and create a script with the **Type** set to **App+**. See [**Run a Script on Inbound DID Calls**](https://docs.connexcs.com/setup/advanced/script-fire/#run-a-script-on-inbound-did-calls) for an example.
+2. Return to the DID and select the script in the **Script Forge** field.
+
+The script runs once for each call, before the call goes to its destination.
+
 + **Script Forge**: Select the script you wish to run for the **DID**.
-+ **Timeout**: Select the time for how long your script should.
++ **Timeout**: Select how long your script can run. Allow time for the script to start, as well as to run. If the timeout is too short, the first call can fail while later calls work.
 + **Timeout Action**: You can specify the timeout action if some issue occurs while the script runs. You can specify the action as: **[sip response code] [sip message]**, example: 200 OK.
 + **Vars** [**TOML**](https://en.wikipedia.org/wiki/TOML): This is a data storage mechanism for configuration, similar to INI files. It allows you to create advanced customization to set values, etc, for Script Forge to reference later.
 

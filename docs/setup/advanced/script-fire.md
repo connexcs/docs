@@ -114,6 +114,31 @@ The **Response** panel shows the result:
 * **Vars**: The variables available to the script.
 * **Docs**: Documentation for the script.
 
+### Run a Script on Inbound DID Calls
+
+You can run a script each time a call arrives on a DID, for example to notify another system or to change where the call goes.
+
+1. Create a script with the **Type** set to **App+**.
+2. Export a `main` function. It receives the routing data for the call, and must return that data so that the call can continue:
+
+    ```javascript
+    export async function main(data) {
+      // data.routing contains the routing data for the call
+      console.log(data.routing)
+      return data
+    }
+    ```
+
+3. Click **`Save`**.
+4. Open the DID and select the script under [**Script Forge**](https://docs.connexcs.com/customer/did/#script-forge).
+5. Place a test call and check the **Console Output**.
+
+The script runs once at the start of the call, during the routing decision and before the call reaches its destination.
+
+!!! tip "If a script fails"
+    + **Only the first call fails**: The script may need longer to start than the **Timeout** set on the DID. Increase the timeout and test again.
+    + **An import fails**: Import paths are case-sensitive. Check that the module name matches exactly, for example `cxRest`.
+
 ### Console Output
 
 The **Console Output** shows live debug output from every run of the script, such as messages from `console.log()`, each with a timestamp. **Process Complete** marks the end of each run.
